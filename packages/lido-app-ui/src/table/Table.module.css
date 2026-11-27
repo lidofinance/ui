@@ -155,6 +155,66 @@
   border-bottom: 0;
 }
 
+/* Inset: sits inside a card, so no surface of its own */
+.containerInset {
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.containerInset .head {
+  background-color: transparent;
+}
+
+/* 12px outer padding and 16px between columns, as in the design */
+.table.inset .headerCell,
+.table.inset .cell {
+  padding-inline: var(--lido-app-ui-space-8);
+  border-bottom-color: transparent;
+  color: var(--lido-app-ui-color-text-secondary);
+}
+
+.table.inset .headerCell:first-child,
+.table.inset .cell:first-child {
+  padding-left: var(--lido-app-ui-space-12);
+}
+
+.table.inset .headerCell:last-child,
+.table.inset .cell:last-child {
+  padding-right: var(--lido-app-ui-space-12);
+}
+
+.table.inset .headerCell {
+  padding-block: var(--lido-app-ui-space-8);
+  background-color: var(--lido-app-ui-color-background-default);
+
+  @mixin font-description;
+}
+
+/* 10px matches the design; there is no radius token for it */
+.table.inset .headerCell:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.table.inset .headerCell:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.table.inset .headerCell:only-child {
+  border-radius: 10px;
+}
+
+/* Header text is 12px here, so the sort control shrinks with it */
+.table.inset .sortIcon,
+.table.inset .sortIconActive {
+  width: 12px;
+  height: 12px;
+}
+
+.table.inset .cell {
+  height: 48px;
+  padding-block: var(--lido-app-ui-space-12);
+}
+
 .rowClickable {
   cursor: pointer;
 }
@@ -241,13 +301,13 @@
 }
 
 @container (--lido-app-ui-container-compact) {
-  .table:not(.dense) .headerCell:first-child,
-  .table:not(.dense) .cell:first-child {
+  .table:not(.dense, .inset) .headerCell:first-child,
+  .table:not(.dense, .inset) .cell:first-child {
     padding-left: var(--lido-app-ui-space-16);
   }
 
-  .table:not(.dense) .headerCell:last-child,
-  .table:not(.dense) .cell:last-child {
+  .table:not(.dense, .inset) .headerCell:last-child,
+  .table:not(.dense, .inset) .cell:last-child {
     padding-right: var(--lido-app-ui-space-16);
   }
 

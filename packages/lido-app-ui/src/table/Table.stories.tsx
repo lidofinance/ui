@@ -1,16 +1,16 @@
-import { useState } from 'react'
-
 import type { Meta, StoryObj } from '@storybook/react'
+import { type ReactNode, useState } from 'react'
 
 import { Address } from '../address'
-import { Drawer } from '../drawer'
 import { Button } from '../button'
+import { Drawer } from '../drawer'
 import { EmptyState } from '../empty-state'
 import { IconButton } from '../icon-button'
-import { IconLink, IconSearch } from '../icons'
+import { Ethena, IconLink, IconSearch, TokenAave } from '../icons'
 import { Input } from '../input'
 import { Pagination } from '../pagination'
 import { Select } from '../select'
+import { Stack } from '../stack'
 import { Tag } from '../tag'
 import {
   RankCell,
@@ -41,7 +41,10 @@ const meta: Meta<typeof Table> = {
     },
   },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['default', 'dense'] },
+    variant: {
+      control: 'inline-radio',
+      options: ['default', 'dense', 'inset'],
+    },
     minWidth: { control: 'number' },
     maxHeight: { control: 'number' },
   },
@@ -544,5 +547,110 @@ export const Composed: Story = {
         </TableRoot>
       </div>
     )
+  },
+}
+
+type StrategyRow = {
+  id: string
+  name: string
+  icon: ReactNode
+  /** Percent */
+  share: number
+  /** Millions of USD */
+  tvl: number
+}
+
+const strategies: StrategyRow[] = [
+  {
+    id: 'plasma-ethena',
+    name: 'Aave Plasma levered Ethena',
+    icon: <Ethena />,
+    share: 42,
+    tvl: 18.2,
+  },
+  {
+    id: 'pt-srusde',
+    name: 'Aave PT_srUSDe/USDC',
+    icon: <TokenAave />,
+    share: 35,
+    tvl: 15.1,
+  },
+  {
+    id: 'levered-ethena',
+    name: 'Aave levered Ethena',
+    icon: <TokenAave />,
+    share: 23,
+    tvl: 9.9,
+  },
+]
+
+export const Inset: Story = {
+  render: function Render() {
+    const [sort, setSort] = useState<TableSort>({
+      key: 'tvl',
+      direction: 'desc',
+    })
+    const rows = [...strategies].sort((a, b) => {
+      const order =
+        sort.key === 'name'
+          ? a.name.localeCompare(b.name)
+          : a[sort.key as 'share' | 'tvl'] - b[sort.key as 'share' | 'tvl']
+      return sort.direction === 'asc' ? order : -order
+    })
+
+    return (
+      <div style={{ width: '100%', maxWidth: 620 }}>
+        <Table
+          variant='inset'
+          rowKey={(row) => row.id}
+          rows={rows}
+          sort={sort}
+          onSortChange={setSort}
+          columns={[
+            {
+              key: 'name',
+              header: 'Strategy',
+              sortable: true,
+              render: (row) => (
+                <Stack direction='row' gap={8} align='center'>
+                  <span style={{ display: 'inline-flex', width: 24 }}>
+                    {row.icon}
+                  </span>
+                  {row.name}
+                </Stack>
+              ),
+            },
+            {
+              key: 'share',
+              header: 'Share',
+              align: 'right',
+              width: 90,
+              sortable: true,
+              render: (row) => `${row.share}%`,
+            },
+            {
+              key: 'tvl',
+              header: 'TVL',
+              align: 'right',
+              width: 76,
+              sortable: true,
+              render: (row) => `$${row.tvl}M`,
+            },
+          ]}
+        />
+      </div>
+    )
+  },
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=6545-12833',
+    },
+    docs: {
+      description: {
+        story:
+          '`variant="inset"` is a small table inside a card: no surface of its own, a tinted rounded header and compact 48px rows without dividers. Works on `TableRoot` too. Sortable headers get a 12px sort control.',
+      },
+    },
   },
 }
