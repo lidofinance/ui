@@ -128,12 +128,28 @@ export const BACKGROUND_COLOR: ColorToken[] = [
   { name: 'info-hover', cssVar: '--lido-app-ui-color-tint-info-hover' },
 ]
 
+export const CHART: ColorToken[] = [
+  { name: '01 blue', cssVar: '--lido-app-ui-color-chart-01' },
+  { name: '02 mint', cssVar: '--lido-app-ui-color-chart-02' },
+  { name: '03 violet', cssVar: '--lido-app-ui-color-chart-03' },
+  { name: '04 amber', cssVar: '--lido-app-ui-color-chart-04' },
+  { name: '05 pink', cssVar: '--lido-app-ui-color-chart-05' },
+  { name: '06 indigo', cssVar: '--lido-app-ui-color-chart-06' },
+  { name: '07 lime', cssVar: '--lido-app-ui-color-chart-07' },
+  { name: '08 coral', cssVar: '--lido-app-ui-color-chart-08' },
+  { name: '09 sky', cssVar: '--lido-app-ui-color-chart-09' },
+  { name: '10 teal', cssVar: '--lido-app-ui-color-chart-10' },
+  { name: '11 orchid', cssVar: '--lido-app-ui-color-chart-11' },
+  { name: '12 slate', cssVar: '--lido-app-ui-color-chart-12' },
+]
+
 export const ALL_COLOR_TOKENS: ColorToken[] = [
   ...TEXT,
   ...ICONS,
   ...BORDER,
   ...BACKGROUND_ELEMENTS,
   ...BACKGROUND_COLOR,
+  ...CHART,
 ]
 
 export const EXCLUDED_FROM_STORY: string[] = [

@@ -92,6 +92,8 @@ export type { DismissAttemptDetails, DismissReason } from './hooks'
 export {
   breakpoints,
   breakpointWidths,
+  chartColors,
+  chartColorValues,
   downQuery,
   upQuery,
   spaces,
