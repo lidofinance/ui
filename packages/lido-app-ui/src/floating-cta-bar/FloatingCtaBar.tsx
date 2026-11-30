@@ -1,87 +1,37 @@
 import { forwardRef } from 'react'
 
-import cn from 'classnames'
+import { IconQuestion } from '../icons'
+import { FloatingActions } from './FloatingActions'
+import type { FloatingActionsFaqProps, FloatingCtaBarProps } from './types'
 
-import { IconButton } from '../icon-button'
-import { mergeResponsive, responsiveVars } from '../utils'
-import styles from './FloatingCtaBar.module.css'
-import type { FloatingCtaBarProps } from './types'
+export type { FloatingCtaBarDataTestId, FloatingCtaBarProps } from './types'
 
-export type {
-  FloatingCtaBarDataTestId,
-  FloatingCtaBarFaqProps,
-  FloatingCtaBarProps,
-} from './types'
-
-/** Floating bar with a title, a muted detail and a primary action, plus the FAQ button at the bottom right; stops above the Footer like `Fab`. Render it in `Layout`/`SidebarInset` between `Main` and `Footer`. */
+/** Floating bar with a title, a muted detail and a primary action, plus the FAQ button at the bottom right; stops above the Footer. Without `title` and `action` it is the FAQ button alone (replaces `Fab`). Render it in `Layout`/`SidebarInset` between `Main` and `Footer`. */
 export const FloatingCtaBar = forwardRef<HTMLDivElement, FloatingCtaBarProps>(
   (
     {
-      title,
-      detail,
-      action,
-      faq,
-      showCta = true,
-      bottomOffset,
-      mobileBottomOffset,
-      className,
-      style,
+      faqIcon = <IconQuestion />,
+      faqLabel = 'FAQ',
+      onFaqClick,
+      faqHref,
+      faqRef,
       dataTestId,
       ...rest
     },
     ref,
   ) => {
+    const { faq: faqTestId, ...barTestIds } = dataTestId ?? {}
+    const faq: FloatingActionsFaqProps = {
+      icon: faqIcon,
+      'aria-label': faqLabel,
+      onClick: onFaqClick,
+      ...(faqHref === undefined ? {} : { href: faqHref }),
+      ref: faqRef,
+      dataTestId: faqTestId === undefined ? undefined : { root: faqTestId },
+    } as FloatingActionsFaqProps
+
     return (
-      <div
-        ref={ref}
-        className={cn(styles.root, showCta && styles.withCta, className)}
-        style={{
-          ...responsiveVars(
-            'bottomOffset',
-            mergeResponsive(
-              bottomOffset,
-              mobileBottomOffset === undefined
-                ? undefined
-                : { smDown: mobileBottomOffset },
-            ),
-            (value) => `${value}px`,
-          ),
-          ...style,
-        }}
-        data-testid={dataTestId?.root}
-        {...rest}
-      >
-        <div className={styles.actions}>
-          {showCta && (
-            <div className={styles.cta}>
-              <div className={styles.bar} data-testid={dataTestId?.bar}>
-                <div className={styles.content}>
-                  <span
-                    className={styles.title}
-                    data-testid={dataTestId?.title}
-                  >
-                    {title}
-                  </span>
-                  {detail != null && (
-                    <span
-                      className={styles.detail}
-                      data-testid={dataTestId?.detail}
-                    >
-                      {detail}
-                    </span>
-                  )}
-                </div>
-                <div className={styles.action}>{action}</div>
-              </div>
-            </div>
-          )}
-          <IconButton
-            variant='surface'
-            {...faq}
-            className={cn(styles.faq, faq.className)}
-          />
-        </div>
-      </div>
+      <FloatingActions ref={ref} faq={faq} dataTestId={barTestIds} {...rest} />
     )
   },
 )

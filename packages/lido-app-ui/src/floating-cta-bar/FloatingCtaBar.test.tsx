@@ -1,10 +1,8 @@
 import { createRef } from 'react'
-import { describe, expect, it } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
 
 import { FloatingCtaBar } from './FloatingCtaBar'
-
-const faq = { icon: '?', 'aria-label': 'FAQ' }
 
 describe('FloatingCtaBar', () => {
   it('renders the title, detail, action and FAQ button', () => {
@@ -13,7 +11,6 @@ describe('FloatingCtaBar', () => {
         title='EarnETH'
         detail='5.12% APY'
         action={<button type='button'>Deposit</button>}
-        faq={faq}
       />,
     )
     expect(screen.getByText('EarnETH')).toBeInTheDocument()
@@ -27,7 +24,6 @@ describe('FloatingCtaBar', () => {
       <FloatingCtaBar
         title='EarnETH'
         action={<button type='button'>Deposit</button>}
-        faq={faq}
         dataTestId={{ detail: 'detail' }}
       />,
     )
@@ -39,7 +35,6 @@ describe('FloatingCtaBar', () => {
       <FloatingCtaBar
         title='EarnETH'
         action={<button type='button'>Deposit</button>}
-        faq={faq}
         showCta={false}
         dataTestId={{ bar: 'bar' }}
       />,
@@ -54,7 +49,7 @@ describe('FloatingCtaBar', () => {
       <FloatingCtaBar
         title='EarnETH'
         action={<button type='button'>Deposit</button>}
-        faq={{ ...faq, href: '/faq' }}
+        faqHref='/faq'
       />,
     )
     expect(screen.getByRole('link', { name: 'FAQ' })).toHaveAttribute(
@@ -68,7 +63,6 @@ describe('FloatingCtaBar', () => {
       <FloatingCtaBar
         title='EarnETH'
         action={<button type='button'>Deposit</button>}
-        faq={faq}
         bottomOffset={96}
         mobileBottomOffset={72}
         dataTestId={{ root: 'root' }}
@@ -86,10 +80,36 @@ describe('FloatingCtaBar', () => {
         ref={ref}
         title='EarnETH'
         action={<button type='button'>Deposit</button>}
-        faq={faq}
         dataTestId={{ root: 'root' }}
       />,
     )
     expect(ref.current).toBe(screen.getByTestId('root'))
+  })
+
+  it('renders the FAQ button alone without a title and action', () => {
+    render(<FloatingCtaBar dataTestId={{ bar: 'bar' }} />)
+    expect(screen.queryByTestId('bar')).toBeNull()
+    expect(screen.getByRole('button', { name: 'FAQ' })).toBeInTheDocument()
+  })
+
+  it('forwards faqRef to the FAQ button', () => {
+    const faqRef = createRef<HTMLButtonElement>()
+    render(<FloatingCtaBar faqRef={faqRef} />)
+    expect(faqRef.current).toBe(screen.getByRole('button', { name: 'FAQ' }))
+  })
+
+  it('wires the FAQ label, click handler and test id', () => {
+    const onFaqClick = vi.fn()
+    render(
+      <FloatingCtaBar
+        faqLabel='Help'
+        onFaqClick={onFaqClick}
+        dataTestId={{ faq: 'faq' }}
+      />,
+    )
+    const button = screen.getByRole('button', { name: 'Help' })
+    expect(screen.getByTestId('faq')).toBe(button)
+    fireEvent.click(button)
+    expect(onFaqClick).toHaveBeenCalledOnce()
   })
 })

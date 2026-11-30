@@ -163,7 +163,6 @@ export const smokeCases: Array<[string, () => JSX.Element]> = [
       <FloatingCtaBar
         title='EarnETH'
         action={<button type='button'>Deposit</button>}
-        faq={{ 'aria-label': 'FAQ', icon: <span aria-hidden>?</span> }}
       />
     ),
   ],

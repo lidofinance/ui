@@ -12,6 +12,7 @@ type FabOwnProps = {
   mobileBottomOffset?: number
 }
 
+/** @deprecated Use `FloatingCtaBarProps`; see `Fab`. */
 export type FabProps = FabOwnProps &
   (
     | Omit<IconButtonAsButtonProps, Omitted>

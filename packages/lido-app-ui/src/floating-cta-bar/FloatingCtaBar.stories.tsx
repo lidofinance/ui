@@ -6,7 +6,6 @@ import { StoryContainer, StorySection } from '../../.storybook/components'
 import { Button } from '../button'
 import { Card } from '../card'
 import { Footer } from '../footer'
-import { IconQuestion } from '../icons'
 import { Layout, Main, PageContent } from '../page-layout'
 import { sections } from '../recipes/fixtures'
 import { Typography } from '../typography'
@@ -19,13 +18,15 @@ const meta = {
     title: 'EarnETH',
     detail: '5.12% APY',
     action: <Button size='small'>Deposit</Button>,
-    faq: { icon: <IconQuestion />, 'aria-label': 'FAQ' },
     showCta: true,
   },
   argTypes: {
     title: { control: { type: 'text' } },
     detail: { control: { type: 'text' } },
-    faq: { control: false },
+    faqIcon: { control: false },
+    faqLabel: { table: { defaultValue: { summary: 'FAQ' } } },
+    faqRef: { control: false },
+    faqHref: { control: { type: 'text' } },
     showCta: { type: 'boolean', table: { defaultValue: { summary: 'true' } } },
     bottomOffset: {
       control: { type: 'number', min: 0, step: 4 },
@@ -49,7 +50,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Floating bar with a title, a muted detail and a primary action, next to the FAQ button at the viewport's bottom-right. Above 600px the bar (up to 400px) is centred on the page; at 600px and below it fills the row beside the button. Floats and stops above the `Footer` like `Fab`; for the FAQ button alone use `Fab`.",
+          "Floating bar with a title, a muted detail and a primary action, next to the FAQ button at the viewport's bottom-right. Above 600px the bar (up to 400px) is centred on the page; at 600px and below it fills the row beside the button. Floats and stops above the `Footer`. Without `title` and `action` it is the FAQ button alone and replaces the deprecated `Fab`.",
       },
     },
   },
@@ -97,7 +98,20 @@ export const WithoutCta: Story = {
     docs: {
       description: {
         story:
-          'With `showCta={false}` only the FAQ button stays, in the same spot as `Fab`.',
+          'With `showCta={false}` only the FAQ button stays, in the same spot, so the bar can come and go without the button moving.',
+      },
+    },
+  },
+}
+
+export const FaqOnly: Story = {
+  args: { title: undefined, detail: undefined, action: undefined },
+  parameters: {
+    controls: { exclude: ['title', 'detail', 'action', 'showCta'] },
+    docs: {
+      description: {
+        story:
+          'Without `title` and `action` it is the FAQ button alone: the replacement for the deprecated `Fab`. Migrate `<Fab icon={<IconQuestion />} aria-label=\'FAQ\' onClick={open} ref={ref} />` to `<FloatingCtaBar onFaqClick={open} faqRef={ref} />` (the icon and label default to `IconQuestion` and "FAQ"); `href` becomes `faqHref`, `bottomOffset` and `mobileBottomOffset` stay as they are.',
       },
     },
   },

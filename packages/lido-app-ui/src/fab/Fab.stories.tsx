@@ -39,7 +39,7 @@ const meta: Meta<typeof Fab> = {
       story: { inline: false, iframeHeight: 360 },
       description: {
         component:
-          "Floating surface `IconButton` at the viewport's bottom-right (20px inset, 12px on mobile) that stops above the `Footer` at the page end. Opener pattern with a `Drawer`: Recipes/FAQ Drawer.",
+          "**Deprecated:** use `FloatingCtaBar` without `title` and `action` (see Buttons/FloatingCtaBar → Faq Only); `Fab` keeps working until the next major. Floating surface `IconButton` at the viewport's bottom-right (20px inset, 12px on mobile) that stops above the `Footer` at the page end. Opener pattern with a `Drawer`: Recipes/FAQ Drawer.",
       },
     },
   },

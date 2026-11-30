@@ -33,7 +33,9 @@ describe('Fab', () => {
 
   it('sets the bottom offset vars on the floating wrapper only when given', () => {
     const { rerender } = render(<Fab icon='?' aria-label='Help' />)
-    const wrapper = () => screen.getByRole('button').parentElement!
+    // the floating root wraps the FAQ row that holds the button
+    const wrapper = () =>
+      screen.getByRole('button').parentElement!.parentElement!
     expect(wrapper().style.getPropertyValue('--local-bottom-offset')).toBe('')
     rerender(<Fab bottomOffset={96} icon='?' aria-label='Help' />)
     expect(wrapper().style.getPropertyValue('--local-bottom-offset')).toBe(
@@ -50,7 +52,7 @@ describe('Fab', () => {
         aria-label='Help'
       />,
     )
-    const wrapper = screen.getByRole('button').parentElement!
+    const wrapper = screen.getByRole('button').parentElement!.parentElement!
     expect(wrapper.style.getPropertyValue('--local-bottom-offset')).toBe('96px')
     expect(wrapper.style.getPropertyValue('--local-bottom-offset-sm')).toBe(
       '72px',
