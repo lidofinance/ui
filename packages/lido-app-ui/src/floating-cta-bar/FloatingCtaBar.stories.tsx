@@ -3,11 +3,13 @@ import type { Meta, StoryObj } from '@storybook/react'
 
 import { StoryContainer, StorySection } from '../../.storybook/components'
 
+import { Accordion } from '../accordion'
 import { Button } from '../button'
 import { Card } from '../card'
+import { Drawer } from '../drawer'
 import { Footer } from '../footer'
 import { Layout, Main, PageContent } from '../page-layout'
-import { sections } from '../recipes/fixtures'
+import { faqItems, sections } from '../recipes/fixtures'
 import { Typography } from '../typography'
 import { FloatingCtaBar } from '.'
 
@@ -112,6 +114,51 @@ export const FaqOnly: Story = {
       description: {
         story:
           'Without `title` and `action` it is the FAQ button alone: the replacement for the deprecated `Fab`. Migrate `<Fab icon={<IconQuestion />} aria-label=\'FAQ\' onClick={open} ref={ref} />` to `<FloatingCtaBar onFaqClick={open} faqRef={ref} />` (the icon and label default to `IconQuestion` and "FAQ"); `href` becomes `faqHref`, `bottomOffset` and `mobileBottomOffset` stay as they are.',
+      },
+    },
+  },
+}
+
+export const FaqDrawer: Story = {
+  render: function Render(args, { viewMode }) {
+    const [open, setOpen] = useState(false)
+    const faqRef = useRef<HTMLButtonElement>(null)
+
+    return (
+      <DemoPage inDocs={viewMode === 'docs'}>
+        <FloatingCtaBar
+          {...args}
+          faqRef={faqRef}
+          onFaqClick={() => setOpen(true)}
+        />
+        <Drawer
+          open={open}
+          onClose={() => setOpen(false)}
+          title='FAQ'
+          width={500}
+          returnFocusTo={faqRef}
+        >
+          <div>
+            {faqItems.map(({ question, answer }, index) => (
+              <Accordion
+                key={question}
+                title={question}
+                border={index < faqItems.length - 1}
+              >
+                <Typography variant='body'>{answer}</Typography>
+              </Accordion>
+            ))}
+          </div>
+        </Drawer>
+      </DemoPage>
+    )
+  },
+  parameters: {
+    controls: { exclude: ['onFaqClick', 'faqRef', 'faqHref'] },
+    docs: {
+      description: {
+        story:
+          "The FAQ button opens a right-side `Drawer` of FAQ `Accordion`s: keep the open state next to the bar, open it from `onFaqClick` and pass `faqRef` to the drawer's `returnFocusTo`, because Safari does not focus a clicked button and focus would otherwise fall back to `<body>` on close. Full app shell: Recipes/FAQ Drawer.",
       },
     },
   },
