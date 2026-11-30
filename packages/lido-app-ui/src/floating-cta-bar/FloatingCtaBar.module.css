@@ -1,0 +1,119 @@
+/* Same floating behaviour as Fab, so the FAQ button stays put when switching between them */
+.root {
+  @mixin responsive-prop bottom-offset, --local-bottom,
+    var(--lido-app-ui-viewport-inset);
+
+  position: sticky;
+  bottom: calc(var(--local-bottom) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--lido-app-ui-z-index-fab);
+
+  /* the row's own width drives the 600px compact switch */
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-end;
+  height: 0;
+
+  /* rests one inset above the next sibling without adding page height */
+  margin-block: calc(-1 * var(--lido-app-ui-viewport-inset))
+    var(--lido-app-ui-viewport-inset);
+  pointer-events: none;
+}
+
+/* the FAQ button sits on the bar's vertical centre */
+.actions {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+  padding-inline: calc(
+      var(--lido-app-ui-viewport-inset) + env(safe-area-inset-left, 0px)
+    )
+    calc(var(--lido-app-ui-viewport-inset) + env(safe-area-inset-right, 0px));
+}
+
+/* a button-wide spacer on the left keeps the bar centred on the page */
+.withCta .actions::before {
+  content: '';
+  flex-shrink: 0;
+  width: 36px;
+}
+
+.cta {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  padding: var(--lido-app-ui-space-8) var(--lido-app-ui-space-8)
+    var(--lido-app-ui-space-8) var(--lido-app-ui-space-16);
+  border: 1px solid var(--lido-app-ui-color-border-default);
+  border-radius: var(--lido-app-ui-border-radius-xl);
+  background-color: var(--lido-app-ui-color-background-surface);
+  box-shadow: var(--lido-app-ui-shadow-default);
+  pointer-events: auto;
+}
+
+/* title and detail sit on one line and wrap to two when narrow, capped at two lines */
+.content {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--lido-app-ui-space-8);
+  min-width: 0;
+  max-height: 48px;
+  overflow: hidden;
+}
+
+.title {
+  @mixin font-body-semibold;
+
+  color: var(--lido-app-ui-color-text-default);
+  white-space: nowrap;
+}
+
+.detail {
+  @mixin font-body;
+
+  color: var(--lido-app-ui-color-text-tertiary);
+  white-space: nowrap;
+}
+
+.action {
+  display: flex;
+  flex-shrink: 0;
+  max-width: 132px;
+}
+
+.faq {
+  flex-shrink: 0;
+  pointer-events: auto;
+  box-shadow: var(--lido-app-ui-shadow-default);
+}
+
+/* compact: the bar fills the row next to the FAQ button */
+@container (--lido-app-ui-container-compact) {
+  .withCta .actions::before {
+    content: none;
+  }
+
+  .cta {
+    justify-content: flex-start;
+  }
+}
+
+@container (--lido-app-ui-container-narrow) {
+  .actions {
+    padding-inline: 0;
+  }
+}

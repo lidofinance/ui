@@ -14,6 +14,7 @@ import { Disclaimer } from './disclaimer'
 import { Divider } from './divider'
 import { ErrorPage } from './error-page'
 import { Fab } from './fab'
+import { FloatingCtaBar } from './floating-cta-bar'
 import { Footer } from './footer'
 import { Grid, GridItem } from './grid'
 import { Header, HeaderNav } from './header'
@@ -154,6 +155,16 @@ export const smokeCases: Array<[string, () => JSX.Element]> = [
     'Fab with href',
     () => (
       <Fab href='/faq' aria-label='Help' icon={<span aria-hidden>?</span>} />
+    ),
+  ],
+  [
+    'FloatingCtaBar',
+    () => (
+      <FloatingCtaBar
+        title='EarnETH'
+        action={<button type='button'>Deposit</button>}
+        faq={{ 'aria-label': 'FAQ', icon: <span aria-hidden>?</span> }}
+      />
     ),
   ],
   ['Footer', () => <Footer aside={<span>A</span>}>Left</Footer>],
