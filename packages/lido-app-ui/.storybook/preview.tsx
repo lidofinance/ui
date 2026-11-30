@@ -1,3 +1,4 @@
+import { WithCodePanelSource } from './codePanelSource'
 import {
   getInitialThemeOverride,
   WithThemeProvider,
@@ -17,6 +18,8 @@ export default {
     controls: { hideNoControlsWarning: true },
     docs: {
       source: { type: 'auto' },
+      // "Code" tab in the addon panel on story pages, same snippet as in Docs
+      codePanel: true,
     },
     viewport: { options: viewports },
   },
@@ -38,5 +41,5 @@ export default {
       },
     },
   },
-  decorators: [WithThemeProvider],
+  decorators: [WithThemeProvider, WithCodePanelSource],
 }
