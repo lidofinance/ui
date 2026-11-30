@@ -153,8 +153,12 @@ const counterVariants: CounterVariant[] = [
 export const WithCounter: Story = {
   render: () => (
     <StoryContainer>
-      <StorySection title='counts'>
-        {['1', '12', '99+'].map((count) => (
+      <StorySection
+        title='counts: wide values grow outwards'
+        row={false}
+        style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 24 }}
+      >
+        {['1', '12', '99+', '999+'].map((count) => (
           <IconButton
             key={count}
             icon={<IconBell />}
@@ -193,6 +197,18 @@ export const WithCounter: Story = {
             counter={<Counter variant={counterVariant}>3</Counter>}
             aria-label='Notifications'
             counterLabel='3 unread'
+          />
+        ))}
+      </StorySection>
+      <StorySection title='99+ across counter variants'>
+        {counterVariants.map((counterVariant) => (
+          <IconButton
+            key={counterVariant}
+            icon={<IconBell />}
+            variant='outline'
+            counter={<Counter variant={counterVariant}>99+</Counter>}
+            aria-label={`Notifications (${counterVariant})`}
+            counterLabel='99+ unread'
           />
         ))}
       </StorySection>

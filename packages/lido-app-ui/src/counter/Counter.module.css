@@ -1,5 +1,6 @@
 .counter {
   --local-bg: var(--lido-app-ui-color-icons-secondary);
+  --local-backdrop: var(--lido-app-ui-color-background-surface);
 
   @mixin font-description-semibold;
 
@@ -11,7 +12,10 @@
   height: 20px;
   padding: 0 5px;
   border-radius: var(--lido-app-ui-border-radius-pill);
-  background-color: var(--local-bg);
+
+  /* icon tokens are translucent; flatten them over the surface so whatever sits under the pill doesn't show through */
+  background: linear-gradient(var(--local-bg), var(--local-bg))
+    var(--local-backdrop);
   color: var(--lido-app-ui-color-text-inverse);
   white-space: nowrap;
 }
