@@ -12,9 +12,9 @@ export const Soneium = function (props: SVGProps<SVGSVGElement>) {
   return (
     <svg width={81} height={80} viewBox='0 0 81 80' fill='none' {...props}>
       <g filter={`url(#${_id5})`} opacity={0.7}>
-        <path fill={`url(#${_id})`} d='M68.003 13.996h-44v44h44v-44z' />
+        <path fill={`url(#${_id})`} d='M68.003 13.996h-44v44h44z' />
       </g>
-      <path fill={`url(#${_id2})`} d='M62.003 17.996h-44v44h44v-44z' />
+      <path fill={`url(#${_id2})`} d='M62.003 17.996h-44v44h44z' />
       <defs>
         <pattern
           id={_id}

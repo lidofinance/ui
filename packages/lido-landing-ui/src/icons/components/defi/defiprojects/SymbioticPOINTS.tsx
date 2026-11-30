@@ -14,14 +14,14 @@ export const SymbioticPOINTS = function (props: SVGProps<SVGSVGElement>) {
           <path
             fill='#000'
             fillRule='evenodd'
-            d='M24.007 45.775h28v5.389h-28v3.994h32V33.504H28.02v-4.8h27.987v-3.862h-32v20.933zm4.013-8.277v4.415h23.987v-4.415H28.02z'
+            d='M24.007 45.775h28v5.389h-28v3.994h32V33.504H28.02v-4.8h27.987v-3.862h-32zm4.013-8.277v4.415h23.987v-4.415z'
             clipRule='evenodd'
           />
         </g>
         <path
           fill='#000'
           fillRule='evenodd'
-          d='M24.007 45.775h28v5.389h-28v3.994h32V33.504H28.02v-4.8h27.987v-3.862h-32v20.933zm4.013-8.277v4.415h23.987v-4.415H28.02z'
+          d='M24.007 45.775h28v5.389h-28v3.994h32V33.504H28.02v-4.8h27.987v-3.862h-32zm4.013-8.277v4.415h23.987v-4.415z'
           clipRule='evenodd'
           opacity={0.6}
         />

@@ -13,7 +13,7 @@ export const IconArrowUp = (props: SVGProps<SVGSVGElement>) => {
       {...props}
     >
       <path
-        d='M13.54 9.375l-2.89-2.89v10.438h-1.3V6.485l-2.89 2.89-.92-.92 4-4 .46-.46.46.46 4 4-.92.92z'
+        d='m13.54 9.375-2.89-2.89v10.438h-1.3V6.485l-2.89 2.89-.92-.92 4-4 .46-.46.46.46 4 4z'
         fill='currentColor'
       />
     </svg>

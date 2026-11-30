@@ -9,19 +9,19 @@ export const InitCapital = function (props: SVGProps<SVGSVGElement>) {
   return (
     <svg width={80} height={80} viewBox='0 0 80 80' fill='none' {...props}>
       <g clipPath={`url(#${_id})`}>
-        <path fill='#BD8EFF' d='M30.695 20H19.999v10.696h10.696V20z' />
+        <path fill='#BD8EFF' d='M30.695 20H19.999v10.696h10.696z' />
         <path
           fill='#000'
           fillRule='evenodd'
-          d='M30.695 37.826H19.999V61h10.696V37.826zM36.042 20h24.955v41H48.52V31.736H36.042V20z'
+          d='M30.695 37.826H19.999V61h10.696zM36.042 20h24.955v41H48.52V31.736H36.042z'
           clipRule='evenodd'
         />
         <g filter={`url(#${_id2})`} opacity={0.4}>
-          <path fill='#BD8EFF' d='M37.694 14H26.998v10.696h10.696V14z' />
+          <path fill='#BD8EFF' d='M37.694 14H26.998v10.696h10.696z' />
           <path
             fill='#000'
             fillRule='evenodd'
-            d='M37.694 31.826H26.998V55h10.696V31.826zM43.041 14h24.956v41H55.519V25.736H43.042V14z'
+            d='M37.694 31.826H26.998V55h10.696zM43.041 14h24.956v41H55.519V25.736H43.042V14Z'
             clipRule='evenodd'
           />
         </g>

@@ -13,14 +13,11 @@ export const Taurus = function (props: SVGProps<SVGSVGElement>) {
           <path
             fill='#FA64FF'
             fillOpacity={0.6}
-            d='M43.547 20.383H21.02v7.383h14.985v29.582h7.543V20.383zM58.532 13H43.547v7.383h14.985V13z'
+            d='M43.547 20.383H21.02v7.383h14.985v29.582h7.543zM58.532 13H43.547v7.383h14.985z'
           />
         </g>
-        <path
-          fill='#000'
-          d='M43.547 25.383H21.02v7.383h14.985v29.582h7.543V25.383z'
-        />
-        <path fill='#FA64FF' d='M58.532 18H43.547v7.383h14.985V18z' />
+        <path fill='#000' d='M43.547 25.383H21.02v7.383h14.985v29.582h7.543z' />
+        <path fill='#FA64FF' d='M58.532 18H43.547v7.383h14.985z' />
       </g>
       <defs>
         <clipPath id={_id}>

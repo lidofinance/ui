@@ -15,23 +15,23 @@ export const Doc = function (props: SVGProps<SVGSVGElement>) {
       <g clipPath={`url(#${_id5})`} fillRule='evenodd' clipRule='evenodd'>
         <path
           fill={`url(#${_id})`}
-          d='M41.61 15H23.571v47.143h37.143v-28.04L41.61 15z'
+          d='M41.61 15H23.571v47.143h37.143v-28.04z'
           opacity={0.7}
         />
         <path
           fill={`url(#${_id2})`}
-          d='M41.61 15h-.181v19.286h19.285v-.182L41.611 15z'
+          d='M41.61 15h-.181v19.286h19.285v-.182z'
           opacity={0.8}
         />
         <g filter={`url(#${_id6})`}>
           <path
             fill={`url(#${_id3})`}
-            d='M38.04 17.857H20V65h37.143V36.96L38.039 17.858z'
+            d='M38.04 17.857H20V65h37.143V36.96L38.039 17.858Z'
             opacity={0.7}
           />
           <path
             fill={`url(#${_id4})`}
-            d='M38.04 17.857h-.183v19.286h19.286v-.182L38.04 17.857z'
+            d='M38.04 17.857h-.183v19.286h19.286v-.182z'
             opacity={0.8}
           />
         </g>

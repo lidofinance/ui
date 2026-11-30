@@ -36,30 +36,24 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
   return (
     <svg width={80} height={80} viewBox='0 0 80 80' fill='none' {...props}>
       <g filter={`url(#${_id27})`} opacity={0.5}>
-        <path
-          fill={`url(#${_id})`}
-          d='M29.577 37.276l12.539 7.167V18.1L29.577 37.276z'
-        />
-        <path
-          fill={`url(#${_id2})`}
-          d='M54.634 37.276l-12.518 7.167V18.1l12.518 19.176z'
-        />
+        <path fill={`url(#${_id})`} d='m29.577 37.276 12.539 7.167V18.1z' />
+        <path fill={`url(#${_id2})`} d='m54.634 37.276-12.518 7.167V18.1z' />
         <path
           fill={`url(#${_id25})`}
           fillOpacity={0.6}
-          d='M54.634 37.276l-12.518 7.167V18.1l12.518 19.176z'
+          d='m54.634 37.276-12.518 7.167V18.1z'
         />
         <path
           fill={`url(#${_id3})`}
-          d='M42.116 67.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.544 17.544 0 00-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7z'
+          d='M42.116 67.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.54 17.54 0 0 0-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7Z'
         />
         <path
           fill={`url(#${_id4})`}
-          d='M42.116 67.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.544 17.544 0 00-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7z'
+          d='M42.116 67.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.54 17.54 0 0 0-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7Z'
         />
         <path
           fill={`url(#${_id5})`}
-          d='M42.116 67.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.544 17.544 0 00-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7z'
+          d='M42.116 67.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.54 17.54 0 0 0-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7Z'
         />
         <g opacity={0.9} transform='rotate(1.977 41.507 57.114)'>
           <ellipse
@@ -130,30 +124,24 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           />
         </g>
       </g>
-      <path
-        fill={`url(#${_id12})`}
-        d='M27.577 34.276l12.539 7.167V15.1L27.577 34.276z'
-      />
-      <path
-        fill={`url(#${_id13})`}
-        d='M52.634 34.276l-12.518 7.167V15.1l12.518 19.176z'
-      />
+      <path fill={`url(#${_id12})`} d='m27.577 34.276 12.539 7.167V15.1z' />
+      <path fill={`url(#${_id13})`} d='m52.634 34.276-12.518 7.167V15.1z' />
       <path
         fill={`url(#${_id26})`}
         fillOpacity={0.6}
-        d='M52.634 34.276l-12.518 7.167V15.1l12.518 19.176z'
+        d='m52.634 34.276-12.518 7.167V15.1z'
       />
       <path
         fill={`url(#${_id14})`}
-        d='M40.116 64.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.544 17.544 0 00-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7z'
+        d='M40.116 64.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.54 17.54 0 0 0-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7Z'
       />
       <path
         fill={`url(#${_id15})`}
-        d='M40.116 64.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.544 17.544 0 00-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7z'
+        d='M40.116 64.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.54 17.54 0 0 0-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7Z'
       />
       <path
         fill={`url(#${_id16})`}
-        d='M40.116 64.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.544 17.544 0 00-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7z'
+        d='M40.116 64.9c9.834 0 17.805-7.925 17.805-17.7 0-3.752-1.174-7.23-3.176-10.094l-14.748 8.826-14.747-8.476a17.54 17.54 0 0 0-2.94 9.744c0 9.775 7.972 17.7 17.805 17.7Z'
       />
       <g opacity={0.9} transform='rotate(1.977 39.507 54.114)'>
         <ellipse
@@ -229,7 +217,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-146.949 26.94 15.894) scale(15.8294 39.7297)'
+          gradientTransform='rotate(-146.949 26.94 15.894)scale(15.8294 39.7297)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#5551FA' />
@@ -240,7 +228,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-74.42 47.61 -7.571) scale(28.4478 43.1445)'
+          gradientTransform='rotate(-74.42 47.61 -7.571)scale(28.4478 43.1445)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2238FF' />
@@ -273,7 +261,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(110.478 16.317 38.023) scale(22.4448 28.7567)'
+          gradientTransform='rotate(110.478 16.317 38.023)scale(22.4448 28.7567)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2A6BFF' />
@@ -284,7 +272,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-131.126 33.525 25.946) scale(11.7262 22.9804)'
+          gradientTransform='rotate(-131.126 33.525 25.946)scale(11.7262 22.9804)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2238FF' />
@@ -328,7 +316,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-128.596 33.03 22.721) scale(12.8839 24.8477)'
+          gradientTransform='rotate(-128.596 33.03 22.721)scale(12.8839 24.8477)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2238FF' />
@@ -350,7 +338,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-130.331 31.18 21.744) scale(12.3101 24.0242)'
+          gradientTransform='rotate(-130.331 31.18 21.744)scale(12.3101 24.0242)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2238FF' />
@@ -372,7 +360,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-146.949 25.494 14.691) scale(15.8294 39.7297)'
+          gradientTransform='rotate(-146.949 25.494 14.691)scale(15.8294 39.7297)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#5551FA' />
@@ -383,7 +371,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-74.42 44.634 -7.754) scale(28.4478 43.1445)'
+          gradientTransform='rotate(-74.42 44.634 -7.754)scale(28.4478 43.1445)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2238FF' />
@@ -416,7 +404,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(110.478 16.358 35.829) scale(22.4448 28.7567)'
+          gradientTransform='rotate(110.478 16.358 35.829)scale(22.4448 28.7567)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2A6BFF' />
@@ -427,7 +415,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-131.126 31.844 24.9) scale(11.7262 22.9804)'
+          gradientTransform='rotate(-131.126 31.844 24.9)scale(11.7262 22.9804)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2238FF' />
@@ -471,7 +459,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-128.596 31.308 21.703) scale(12.8839 24.8477)'
+          gradientTransform='rotate(-128.596 31.308 21.703)scale(12.8839 24.8477)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2238FF' />
@@ -493,7 +481,7 @@ export const MenuMulti = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-130.331 29.486 20.707) scale(12.3101 24.0242)'
+          gradientTransform='rotate(-130.331 29.486 20.707)scale(12.3101 24.0242)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2238FF' />

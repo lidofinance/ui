@@ -12,14 +12,14 @@ export const Fireblock = function (props: SVGProps<SVGSVGElement>) {
           fill='#141A2C'
           fillOpacity={0.4}
           fillRule='evenodd'
-          d='M60.01 15h-40v39h40V15zm-9.896 27.13L40.011 24.326 29.907 42.13h20.207z'
+          d='M60.01 15h-40v39h40zm-9.896 27.13L40.011 24.326 29.907 42.13z'
           clipRule='evenodd'
         />
       </g>
       <path
         fill='#141A2C'
         fillRule='evenodd'
-        d='M60.01 20h-40v39h40V20zm-9.896 27.13L40.011 29.326 29.907 47.13h20.207z'
+        d='M60.01 20h-40v39h40zm-9.896 27.13L40.011 29.326 29.907 47.13z'
         clipRule='evenodd'
       />
       <defs>

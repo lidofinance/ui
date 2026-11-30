@@ -1,5 +1,5 @@
 const { transform } = require('@svgr/core')
-const svgrSvgo = require('@svgr/plugin-svgo').default
+const svgrSvgo = require('@svgr/plugin-svgo')
 const svgrJsx = require('@svgr/plugin-jsx')
 const svgrPrettier = require('@svgr/plugin-prettier')
 const prettierConfig = require('../../../../../.prettierrc.cjs')
@@ -12,54 +12,38 @@ const BUILD_DIR = resolve(__dirname, '../.components-build')
 const MAPS_FILE = resolve(__dirname, '../iconMaps.tsx')
 const ICONS_FILE = resolve(__dirname, '../allIcons.tsx')
 
+// svgo 3 config reproducing the former svgo 1 output: preset-default minus the
+// plugins svgo 1 did not run here (sortAttrs, removeViewBox, removeTitle,
+// removeUnknownsAndDefaults), plus the ones it ran on top (convertStyleToAttrs,
+// prefixIds, removeAttrs, removeStyleElement, removeScriptElement)
 const svgoConfig = (convertAllToCurrentColor, prefix) => {
   return {
     plugins: [
       {
-        convertStopColorToCurrentColor: {
-          type: 'perItem',
-          fn: (item) => {
-            if (!convertAllToCurrentColor) {
-              return
-            }
-            if (item.isElem('stop')) {
-              item.removeAttr('stop-color')
-              item.removeAttr('stopColor')
-              item.addAttr({
-                name: 'stop-color',
-                value: 'currentColor',
-                prefix: '',
-                local: 'stop-color',
-              })
-            }
-          },
-        },
-      },
-      { removeStyleElement: true },
-      { removeScriptElement: true },
-      { removeViewBox: false },
-      { removeTitle: false },
-      {
-        prefixIds: {
-          prefix: prefix,
-        },
-      },
-      {
-        convertColors: {
-          currentColor: {
-            exec: (a) => {
-              if (a === 'none' || a.indexOf('url(#') === 0) {
-                return false
-              }
-              return convertAllToCurrentColor
+        name: 'preset-default',
+        params: {
+          overrides: {
+            removeViewBox: false,
+            removeTitle: false,
+            removeUnknownsAndDefaults: false,
+            sortAttrs: false,
+            convertColors: {
+              // every colour except none and gradient/pattern refs
+              currentColor: convertAllToCurrentColor
+                ? /^(?!none$|url\(#)/
+                : false,
             },
           },
         },
       },
-
-      { removeUnknownsAndDefaults: false },
+      'convertStyleToAttrs',
       {
-        removeAttrs: {
+        name: 'prefixIds',
+        params: { prefix },
+      },
+      {
+        name: 'removeAttrs',
+        params: {
           attrs: [
             '(class|style)',
             'svg:fill',
@@ -72,6 +56,23 @@ const svgoConfig = (convertAllToCurrentColor, prefix) => {
             'overflow',
           ],
         },
+      },
+      'removeStyleElement',
+      'removeScriptElement',
+      {
+        name: 'convertStopColorToCurrentColor',
+        fn: () => ({
+          element: {
+            enter: (node) => {
+              if (!convertAllToCurrentColor || node.name !== 'stop') {
+                return
+              }
+              delete node.attributes['stop-color']
+              delete node.attributes.stopColor
+              node.attributes['stop-color'] = 'currentColor'
+            },
+          },
+        }),
       },
     ],
     multipass: true,

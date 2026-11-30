@@ -10,7 +10,7 @@ export const ZkSync = function (props: SVGProps<SVGSVGElement>) {
       <path
         fill='#000'
         fillRule='evenodd'
-        d='M63.5 39.803L50.018 26.38v9.824l-13.38 9.843h13.38v7.176L63.5 39.803zM16 39.802l13.482 13.422V43.46l13.38-9.925h-13.38V26.36L16 39.802z'
+        d='M63.5 39.803 50.018 26.38v9.824l-13.38 9.843h13.38v7.176zM16 39.802l13.482 13.422V43.46l13.38-9.925h-13.38V26.36z'
         clipRule='evenodd'
       />
       <g filter={`url(#${_id})`}>
@@ -18,7 +18,7 @@ export const ZkSync = function (props: SVGProps<SVGSVGElement>) {
           fill='#000'
           fillOpacity={0.5}
           fillRule='evenodd'
-          d='M66 37.371L52.518 23.95v9.823l-13.38 9.844h13.38v7.175L66 37.371zm-47.5-.001l13.482 13.422v-9.763l13.38-9.924h-13.38v-7.176L18.5 37.371z'
+          d='M66 37.371 52.518 23.95v9.823l-13.38 9.844h13.38v7.175zm-47.5-.001 13.482 13.422v-9.763l13.38-9.924h-13.38v-7.176L18.5 37.371Z'
           clipRule='evenodd'
         />
       </g>

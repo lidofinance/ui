@@ -13,7 +13,7 @@ export const IconArrowNarrowDownLeft = (props: SVGProps<SVGSVGElement>) => {
       {...props}
     >
       <path
-        d='M7.055 7.939v4.086l7.38-7.38.92.92-7.38 7.38h4.086v1.301H5.754V7.938h1.3z'
+        d='M7.055 7.939v4.086l7.38-7.38.92.92-7.38 7.38h4.086v1.301H5.754V7.938z'
         fill='currentColor'
       />
     </svg>

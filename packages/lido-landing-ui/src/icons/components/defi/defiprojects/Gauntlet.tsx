@@ -13,20 +13,20 @@ export const Gauntlet = function (props: SVGProps<SVGSVGElement>) {
           <path
             fill='#7180F5'
             fillRule='evenodd'
-            d='M36.47 44h7.97v-8h-7.97v-8h15.942v24H28.498v-8h-7.971V12h31.885v8H28.498v24h7.971z'
+            d='M36.47 44h7.97v-8h-7.97v-8h15.942v24H28.498v-8h-7.971V12h31.885v8H28.498v24z'
             clipRule='evenodd'
           />
-          <path fill='#FF8099' d='M60.383 20h-7.971v8h7.971v-8z' />
-          <path fill='#1E1C2D' d='M28.498 52h-7.971v8h7.971v-8z' />
+          <path fill='#FF8099' d='M60.383 20h-7.971v8h7.971z' />
+          <path fill='#1E1C2D' d='M28.498 52h-7.971v8h7.971z' />
         </g>
         <path
           fill='#7180F5'
           fillRule='evenodd'
-          d='M37.943 50h7.971v-8h-7.971v-8h15.942v24H29.971v-8H22V18h31.885v8H29.971v24h7.972z'
+          d='M37.943 50h7.971v-8h-7.971v-8h15.942v24H29.971v-8H22V18h31.885v8H29.971v24z'
           clipRule='evenodd'
         />
-        <path fill='#FF8099' d='M61.856 26h-7.971v8h7.971v-8z' />
-        <path fill='#1E1C2D' d='M29.971 58H22v8h7.971v-8z' />
+        <path fill='#FF8099' d='M61.856 26h-7.971v8h7.971z' />
+        <path fill='#1E1C2D' d='M29.971 58H22v8h7.971z' />
       </g>
       <defs>
         <clipPath id={_id}>

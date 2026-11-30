@@ -48,141 +48,123 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
     <svg width={80} height={80} viewBox='0 0 80 80' fill='none' {...props}>
       <g clipPath={`url(#${_id37})`}>
         <g filter={`url(#${_id38})`} opacity={0.5}>
-          <path fill={`url(#${_id})`} d='M39 9v33.5L49.5 28 39 9z' />
-          <path fill={`url(#${_id2})`} d='M39 9v33.5L49.5 28 39 9z' />
-          <path fill={`url(#${_id3})`} d='M39 42.5L22 49 6 32.5l33 10z' />
-          <path fill={`url(#${_id4})`} d='M39 42.5L22 49 6 32.5l33 10z' />
-          <path fill={`url(#${_id5})`} d='M39 9v33.5L28 28 39 9z' />
-          <path fill={`url(#${_id6})`} d='M39 9v33.5L28 28 39 9z' />
-          <path fill={`url(#${_id7})`} d='M71.5 32.5L39 42.5 49.5 28l22 4.5z' />
-          <path fill={`url(#${_id8})`} d='M71.5 32.5L39 42.5 49.5 28l22 4.5z' />
-          <path fill={`url(#${_id9})`} d='M6 32.5l33 10L28 28 6 32.5z' />
-          <path fill={`url(#${_id0})`} d='M39 42.5l-20 28L22 49l17-6.5z' />
+          <path fill={`url(#${_id})`} d='M39 9v33.5L49.5 28z' />
+          <path fill={`url(#${_id2})`} d='M39 9v33.5L49.5 28z' />
+          <path fill={`url(#${_id3})`} d='M39 42.5 22 49 6 32.5z' />
+          <path fill={`url(#${_id4})`} d='M39 42.5 22 49 6 32.5z' />
+          <path fill={`url(#${_id5})`} d='M39 9v33.5L28 28z' />
+          <path fill={`url(#${_id6})`} d='M39 9v33.5L28 28z' />
+          <path fill={`url(#${_id7})`} d='M71.5 32.5 39 42.5 49.5 28z' />
+          <path fill={`url(#${_id8})`} d='M71.5 32.5 39 42.5 49.5 28z' />
+          <path fill={`url(#${_id9})`} d='m6 32.5 33 10L28 28z' />
+          <path fill={`url(#${_id0})`} d='m39 42.5-20 28L22 49z' />
           <path
             fill={`url(#${_id1})`}
             fillOpacity={0.4}
-            d='M39 42.5l-20 28L22 49l17-6.5z'
+            d='m39 42.5-20 28L22 49z'
           />
-          <path fill={`url(#${_id10})`} d='M71.5 32.5L56 48.5l-17-6 32.5-10z' />
+          <path fill={`url(#${_id10})`} d='M71.5 32.5 56 48.5l-17-6z' />
           <path
             fill={`url(#${_id11})`}
             fillOpacity={0.1}
-            d='M71.5 32.5L56 48.5l-17-6 32.5-10z'
+            d='M71.5 32.5 56 48.5l-17-6z'
           />
           <path
             fill={`url(#${_id12})`}
             fillOpacity={0.4}
-            d='M59 70.5l-3-22-17-6 20 28z'
+            d='m59 70.5-3-22-17-6z'
           />
           <path
             fill={`url(#${_id13})`}
             fillOpacity={0.1}
-            d='M59 70.5l-3-22-17-6 20 28z'
+            d='m59 70.5-3-22-17-6z'
           />
           <path
             fill={`url(#${_id14})`}
             fillOpacity={0.8}
-            d='M59 70.5L39 61V42.5l20 28z'
+            d='M59 70.5 39 61V42.5z'
           />
           <path
             fill={`url(#${_id15})`}
             fillOpacity={0.1}
-            d='M59 70.5L39 61V42.5l20 28z'
+            d='M59 70.5 39 61V42.5z'
           />
           <path
             fill={`url(#${_id16})`}
             fillOpacity={0.8}
-            d='M39 42.5l-20 28L39 61V42.5z'
+            d='m39 42.5-20 28L39 61z'
           />
           <path
             fill={`url(#${_id17})`}
             fillOpacity={0.5}
-            d='M39 42.5l-20 28L39 61V42.5z'
+            d='m39 42.5-20 28L39 61z'
           />
         </g>
-        <path
-          fill={`url(#${_id18})`}
-          d='M39.942 16.042V41.87l8.096-11.18-8.096-14.648z'
-        />
-        <path
-          fill={`url(#${_id19})`}
-          d='M39.942 16.042V41.87l8.096-11.18-8.096-14.648z'
-        />
+        <path fill={`url(#${_id18})`} d='M39.942 16.042V41.87l8.096-11.18z' />
+        <path fill={`url(#${_id19})`} d='M39.942 16.042V41.87l8.096-11.18z' />
         <path
           fill={`url(#${_id20})`}
-          d='M39.943 41.87l-13.107 5.012L14.5 34.16l25.443 7.71z'
+          d='m39.943 41.87-13.107 5.012L14.5 34.16z'
         />
         <path
           fill={`url(#${_id21})`}
-          d='M39.943 41.87l-13.107 5.012L14.5 34.16l25.443 7.71z'
+          d='m39.943 41.87-13.107 5.012L14.5 34.16z'
         />
-        <path
-          fill={`url(#${_id22})`}
-          d='M39.942 16.042V41.87l-8.48-11.18 8.48-14.648z'
-        />
-        <path
-          fill={`url(#${_id23})`}
-          d='M39.942 16.042V41.87l-8.48-11.18 8.48-14.648z'
-        />
-        <path
-          fill={`url(#${_id24})`}
-          d='M65 34.16l-25.057 7.71 8.095-11.18L65 34.16z'
-        />
-        <path
-          fill={`url(#${_id25})`}
-          d='M65 34.16l-25.057 7.71 8.095-11.18L65 34.16z'
-        />
+        <path fill={`url(#${_id22})`} d='M39.942 16.042V41.87l-8.48-11.18z' />
+        <path fill={`url(#${_id23})`} d='M39.942 16.042V41.87l-8.48-11.18z' />
+        <path fill={`url(#${_id24})`} d='m65 34.16-25.057 7.71 8.095-11.18z' />
+        <path fill={`url(#${_id25})`} d='m65 34.16-25.057 7.71 8.095-11.18z' />
         <path
           fill={`url(#${_id26})`}
-          d='M14.5 34.16l25.443 7.71-8.481-11.18L14.5 34.16z'
+          d='m14.5 34.16 25.443 7.71-8.481-11.18z'
         />
         <path
           fill={`url(#${_id27})`}
-          d='M39.942 41.87l-15.42 21.588 2.314-16.576 13.106-5.012z'
+          d='m39.942 41.87-15.42 21.588 2.314-16.576z'
         />
         <path
           fill={`url(#${_id28})`}
           fillOpacity={0.4}
-          d='M39.942 41.87l-15.42 21.588 2.314-16.576 13.106-5.012z'
+          d='m39.942 41.87-15.42 21.588 2.314-16.576z'
         />
         <path
           fill={`url(#${_id29})`}
-          d='M65 34.16L53.05 46.496 39.943 41.87 65 34.16z'
+          d='M65 34.16 53.05 46.496 39.943 41.87z'
         />
         <path
           fill={`url(#${_id30})`}
           fillOpacity={0.1}
-          d='M65 34.16L53.05 46.496 39.943 41.87 65 34.16z'
+          d='M65 34.16 53.05 46.496 39.943 41.87z'
         />
         <path
           fill={`url(#${_id31})`}
           fillOpacity={0.4}
-          d='M55.362 63.458L53.05 46.496 39.943 41.87l15.42 21.588z'
+          d='M55.362 63.458 53.05 46.496 39.943 41.87z'
         />
         <path
           fill={`url(#${_id32})`}
           fillOpacity={0.1}
-          d='M55.362 63.458L53.05 46.496 39.943 41.87l15.42 21.588z'
+          d='M55.362 63.458 53.05 46.496 39.943 41.87z'
         />
         <path
           fill={`url(#${_id33})`}
           fillOpacity={0.8}
-          d='M55.362 63.458l-15.42-7.324V41.87l15.42 21.588z'
+          d='m55.362 63.458-15.42-7.324V41.87z'
         />
         <path
           fill={`url(#${_id34})`}
           fillOpacity={0.1}
-          d='M55.362 63.458l-15.42-7.324V41.87l15.42 21.588z'
+          d='m55.362 63.458-15.42-7.324V41.87z'
         />
         <path
           fill={`url(#${_id35})`}
           fillOpacity={0.8}
-          d='M39.942 41.87l-15.42 21.588 15.42-7.324V41.87z'
+          d='m39.942 41.87-15.42 21.588 15.42-7.324z'
         />
         <path
           fill={`url(#${_id36})`}
           fillOpacity={0.5}
-          d='M39.942 41.87l-15.42 21.588 15.42-7.324V41.87z'
+          d='m39.942 41.87-15.42 21.588 15.42-7.324z'
         />
       </g>
       <defs>
@@ -191,7 +173,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(93.838 20.574 28.793) scale(55.3679 15.1283)'
+          gradientTransform='rotate(93.838 20.574 28.793)scale(55.3679 15.1283)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#FFBFAB' />
@@ -214,7 +196,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(174.156 18.425 21.357) scale(35.9944 26.0467)'
+          gradientTransform='rotate(174.156 18.425 21.357)scale(35.9944 26.0467)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -237,7 +219,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -30.898 61.816) scale(14.065 45.1115)'
+          gradientTransform='rotate(31.939 -30.898 61.816)scale(14.065 45.1115)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -248,7 +230,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(97.418 10.692 20.754) scale(22.5759 28.1004)'
+          gradientTransform='rotate(97.418 10.692 20.754)scale(22.5759 28.1004)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#FF7272' />
@@ -260,7 +242,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -62.084 104.766) scale(14.065 45.1115)'
+          gradientTransform='rotate(31.939 -62.084 104.766)scale(14.065 45.1115)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -271,7 +253,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(142.927 32.059 24.655) scale(28.2002 79.2827)'
+          gradientTransform='rotate(142.927 32.059 24.655)scale(28.2002 79.2827)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#5200FF' />
@@ -294,7 +276,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -102.293 63.343) scale(14.065 45.1115)'
+          gradientTransform='rotate(31.939 -102.293 63.343)scale(14.065 45.1115)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -305,7 +287,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(142.927 15.544 27.46) scale(28.2002 79.2827)'
+          gradientTransform='rotate(142.927 15.544 27.46)scale(28.2002 79.2827)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#5200FF' />
@@ -316,7 +298,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -84.798 111.266) scale(14.065 45.1115)'
+          gradientTransform='rotate(31.939 -84.798 111.266)scale(14.065 45.1115)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -327,7 +309,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(142.927 29.88 31.155) scale(28.2002 79.2827)'
+          gradientTransform='rotate(142.927 29.88 31.155)scale(28.2002 79.2827)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00FFF0' />
@@ -338,7 +320,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -85.672 111.516) scale(14.065 45.1115)'
+          gradientTransform='rotate(31.939 -85.672 111.516)scale(14.065 45.1115)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -349,7 +331,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(142.927 29.795 31.405) scale(28.2002 79.2827)'
+          gradientTransform='rotate(142.927 29.795 31.405)scale(28.2002 79.2827)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00FFF0' />
@@ -360,7 +342,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -89.172 99.285) scale(14.065 45.1115)'
+          gradientTransform='rotate(31.939 -89.172 99.285)scale(14.065 45.1115)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -371,7 +353,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(142.927 26.295 30.231) scale(28.2002 79.2827)'
+          gradientTransform='rotate(142.927 26.295 30.231)scale(28.2002 79.2827)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00FFF0' />
@@ -382,7 +364,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -96.672 73.077) scale(14.065 45.1115)'
+          gradientTransform='rotate(31.939 -96.672 73.077)scale(14.065 45.1115)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -404,7 +386,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(93.838 16.543 31.367) scale(42.6883 11.6638)'
+          gradientTransform='rotate(93.838 16.543 31.367)scale(42.6883 11.6638)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#FFBFAB' />
@@ -427,7 +409,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(174.156 18.91 21.27) scale(27.7514 20.0818)'
+          gradientTransform='rotate(174.156 18.91 21.27)scale(27.7514 20.0818)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -438,7 +420,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(51.585 -22.258 48) scale(10.85 51.3557)'
+          gradientTransform='rotate(51.585 -22.258 48)scale(10.85 51.3557)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#FF7272' />
@@ -473,7 +455,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -58.835 102.578) scale(10.844 34.7806)'
+          gradientTransform='rotate(31.939 -58.835 102.578)scale(10.844 34.7806)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -484,7 +466,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(142.927 28.128 25.216) scale(21.7421 61.1264)'
+          gradientTransform='rotate(142.927 28.128 25.216)scale(21.7421 61.1264)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#5200FF' />
@@ -495,7 +477,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(30.044 -51.158 55.01) scale(25.8291 13.0113)'
+          gradientTransform='rotate(30.044 -51.158 55.01)scale(25.8291 13.0113)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#FFBFAB' />
@@ -507,7 +489,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -89.835 70.64) scale(10.844 34.7806)'
+          gradientTransform='rotate(31.939 -89.835 70.64)scale(10.844 34.7806)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -518,7 +500,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(142.927 15.395 27.379) scale(21.7421 61.1263)'
+          gradientTransform='rotate(142.927 15.395 27.379)scale(21.7421 61.1263)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#5200FF' />
@@ -529,7 +511,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -76.347 107.589) scale(10.844 34.7806)'
+          gradientTransform='rotate(31.939 -76.347 107.589)scale(10.844 34.7806)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -540,7 +522,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(142.927 26.448 30.227) scale(21.7421 61.1264)'
+          gradientTransform='rotate(142.927 26.448 30.227)scale(21.7421 61.1264)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00FFF0' />
@@ -551,7 +533,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -77.02 107.781) scale(10.844 34.7806)'
+          gradientTransform='rotate(31.939 -77.02 107.781)scale(10.844 34.7806)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -562,7 +544,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(142.927 26.383 30.42) scale(21.7421 61.1264)'
+          gradientTransform='rotate(142.927 26.383 30.42)scale(21.7421 61.1264)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00FFF0' />
@@ -573,7 +555,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -79.72 98.352) scale(10.844 34.7806)'
+          gradientTransform='rotate(31.939 -79.72 98.352)scale(10.844 34.7806)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -584,7 +566,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(142.927 23.684 29.515) scale(21.7421 61.1264)'
+          gradientTransform='rotate(142.927 23.684 29.515)scale(21.7421 61.1264)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00FFF0' />
@@ -595,7 +577,7 @@ export const Rewards = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(31.939 -85.502 78.145) scale(10.844 34.7806)'
+          gradientTransform='rotate(31.939 -85.502 78.145)scale(10.844 34.7806)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />

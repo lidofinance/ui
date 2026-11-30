@@ -20,7 +20,7 @@ export const Ecosystem = function (props: SVGProps<SVGSVGElement>) {
         <path
           fill={`url(#${_id3})`}
           fillRule='evenodd'
-          d='M40 24a7.5 7.5 0 100-15 7.5 7.5 0 000 15zm0 29c6.904 0 12.5-5.596 12.5-12.5S46.904 28 40 28s-12.5 5.596-12.5 12.5S33.096 53 40 53zm30-1.25a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0zm-52.5 7.5a7.5 7.5 0 100-15 7.5 7.5 0 000 15z'
+          d='M40 24a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15m0 29c6.904 0 12.5-5.596 12.5-12.5S46.904 28 40 28s-12.5 5.596-12.5 12.5S33.096 53 40 53m30-1.25a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0m-52.5 7.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15'
           clipRule='evenodd'
           data-figma-bg-blur-radius={4}
         />
@@ -30,7 +30,7 @@ export const Ecosystem = function (props: SVGProps<SVGSVGElement>) {
           <path
             fill={`url(#${_id6})`}
             fillRule='evenodd'
-            d='M40 24a7.5 7.5 0 100-15 7.5 7.5 0 000 15zm0 29c6.904 0 12.5-5.596 12.5-12.5S46.904 28 40 28s-12.5 5.596-12.5 12.5S33.096 53 40 53zm30-1.25a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0zm-52.5 7.5a7.5 7.5 0 100-15 7.5 7.5 0 000 15z'
+            d='M40 24a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15m0 29c6.904 0 12.5-5.596 12.5-12.5S46.904 28 40 28s-12.5 5.596-12.5 12.5S33.096 53 40 53m30-1.25a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0m-52.5 7.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15'
             clipRule='evenodd'
             data-figma-bg-blur-radius={4}
           />
@@ -42,7 +42,7 @@ export const Ecosystem = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(91.835 .307 42.205) scale(23.8812 22.6266)'
+          gradientTransform='rotate(91.835 .307 42.205)scale(23.8812 22.6266)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#0085FF' />
@@ -53,7 +53,7 @@ export const Ecosystem = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(88.457 .46 41.067) scale(23.8711)'
+          gradientTransform='rotate(88.457 .46 41.067)scale(23.8711)'
           gradientUnits='userSpaceOnUse'
         >
           <stop offset={0.748} stopColor='#00A3FF' stopOpacity={0} />
@@ -64,7 +64,7 @@ export const Ecosystem = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-152.65 22.96 18.18) scale(40.8121 36.1741)'
+          gradientTransform='rotate(-152.65 22.96 18.18)scale(40.8121 36.1741)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />
@@ -75,7 +75,7 @@ export const Ecosystem = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(91.835 .307 42.205) scale(23.8812 22.6266)'
+          gradientTransform='rotate(91.835 .307 42.205)scale(23.8812 22.6266)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#0085FF' />
@@ -86,7 +86,7 @@ export const Ecosystem = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(88.457 .46 41.067) scale(23.8711)'
+          gradientTransform='rotate(88.457 .46 41.067)scale(23.8711)'
           gradientUnits='userSpaceOnUse'
         >
           <stop offset={0.748} stopColor='#00A3FF' stopOpacity={0} />
@@ -97,7 +97,7 @@ export const Ecosystem = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-152.65 22.96 18.18) scale(40.8121 36.1741)'
+          gradientTransform='rotate(-152.65 22.96 18.18)scale(40.8121 36.1741)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00A3FF' />

@@ -51,70 +51,64 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
         />
         <path
           fill={`url(#${_id2})`}
-          d='M215.245 425.323c73.397 0 132.897-59.151 132.897-132.118 0-28.001-8.762-53.967-23.709-75.337l-110.078 65.878-110.079-63.268c-13.86 20.859-21.93 45.856-21.93 72.727 0 72.967 59.501 132.118 132.899 132.118z'
+          d='M215.245 425.323c73.397 0 132.897-59.151 132.897-132.118 0-28.001-8.762-53.967-23.709-75.337l-110.078 65.878-110.079-63.268c-13.86 20.859-21.93 45.856-21.93 72.727 0 72.967 59.501 132.118 132.899 132.118'
         />
-        <path
-          fill={`url(#${_id3})`}
-          d='M121.143 197.128l93.59 53.499V54l-93.59 143.128z'
-        />
-        <path
-          fill={`url(#${_id4})`}
-          d='M308.166 197.128l-93.434 53.499V54l93.434 143.128z'
-        />
+        <path fill={`url(#${_id3})`} d='m121.143 197.128 93.59 53.499V54z' />
+        <path fill={`url(#${_id4})`} d='m308.166 197.128-93.434 53.499V54z' />
         <path
           fill={`url(#${_id31})`}
           fillOpacity={0.6}
-          d='M308.166 197.128l-93.434 53.499V54l93.434 143.128z'
+          d='m308.166 197.128-93.434 53.499V54z'
         />
         <path
           fill={`url(#${_id5})`}
-          d='M211.155 281.701L119.644 229.5l76.602 76.834 14.909-24.633z'
+          d='M211.155 281.701 119.644 229.5l76.602 76.834z'
         />
         <path
           fill={`url(#${_id6})`}
-          d='M211.155 281.701l-3.511 39.799-11.397-15.166 14.908-24.633z'
+          d='m211.155 281.701-3.511 39.799-11.397-15.166z'
         />
         <path
           fill={`url(#${_id7})`}
-          d='M152.273 319.465L120.144 230l76.102 76.333-43.973 13.132z'
+          d='M152.273 319.465 120.144 230l76.102 76.333z'
         />
         <path
           fill={`url(#${_id8})`}
-          d='M152.273 319.466L207.144 321l-10.898-14.667-43.973 13.133z'
+          d='M152.273 319.466 207.144 321l-10.898-14.667z'
         />
         <g opacity={0.5}>
           <path
             fill={`url(#${_id9})`}
-            d='M171.129 352.6l30.267 61.165 14.204-61.253-44.471.088z'
+            d='m171.129 352.6 30.267 61.165 14.204-61.253z'
           />
           <path
             fill={`url(#${_id0})`}
-            d='M171.129 352.6l53.75-39.311-9.279 39.224-44.471.087z'
+            d='m171.129 352.6 53.75-39.311-9.279 39.224z'
           />
           <path
             fill={`url(#${_id1})`}
-            d='M232.021 363.237l-30.696 50.831 14.275-61.556 16.421 10.725z'
+            d='m232.021 363.237-30.696 50.831 14.275-61.556z'
           />
           <path
             fill={`url(#${_id10})`}
-            d='M231.229 364.985l-5.936-53.145-9.693 40.673 15.629 12.472z'
+            d='m231.229 364.985-5.936-53.145-9.693 40.673z'
           />
         </g>
         <path
           fill={`url(#${_id11})`}
-          d='M301.789 319.798l1.015-87.556-36.918 86.369 35.903 1.187z'
+          d='m301.789 319.798 1.015-87.556-36.918 86.369z'
         />
         <path
           fill={`url(#${_id12})`}
-          d='M301.788 319.797l-58.93 52.688 23.028-53.874 35.902 1.186z'
+          d='m301.788 319.797-58.93 52.688 23.028-53.874z'
         />
         <path
           fill={`url(#${_id13})`}
-          d='M224.757 278.781l78.229-46.967-37.1 86.797-41.129-39.83z'
+          d='m224.757 278.781 78.229-46.967-37.1 86.797z'
         />
         <path
           fill={`url(#${_id14})`}
-          d='M224.757 278.78l17.736 94.56 23.393-54.729-41.129-39.831z'
+          d='m224.757 278.78 17.736 94.56 23.393-54.729z'
         />
       </g>
       <circle
@@ -126,70 +120,64 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
       />
       <path
         fill={`url(#${_id16})`}
-        d='M250.245 435.323c73.397 0 132.897-59.151 132.897-132.118 0-28.001-8.762-53.967-23.709-75.337l-110.078 65.878-110.079-63.268c-13.86 20.859-21.929 45.856-21.929 72.727 0 72.967 59.5 132.118 132.898 132.118z'
+        d='M250.245 435.323c73.397 0 132.897-59.151 132.897-132.118 0-28.001-8.762-53.967-23.709-75.337l-110.078 65.878-110.079-63.268c-13.86 20.859-21.929 45.856-21.929 72.727 0 72.967 59.5 132.118 132.898 132.118'
       />
-      <path
-        fill={`url(#${_id17})`}
-        d='M156.143 207.128l93.59 53.499V64l-93.59 143.128z'
-      />
-      <path
-        fill={`url(#${_id18})`}
-        d='M343.166 207.128l-93.434 53.499V64l93.434 143.128z'
-      />
+      <path fill={`url(#${_id17})`} d='m156.143 207.128 93.59 53.499V64z' />
+      <path fill={`url(#${_id18})`} d='m343.166 207.128-93.434 53.499V64z' />
       <path
         fill={`url(#${_id32})`}
         fillOpacity={0.6}
-        d='M343.166 207.128l-93.434 53.499V64l93.434 143.128z'
+        d='m343.166 207.128-93.434 53.499V64z'
       />
       <path
         fill={`url(#${_id19})`}
-        d='M246.155 291.701L154.644 239.5l76.602 76.834 14.909-24.633z'
+        d='M246.155 291.701 154.644 239.5l76.602 76.834z'
       />
       <path
         fill={`url(#${_id20})`}
-        d='M246.155 291.701l-3.511 39.799-11.397-15.166 14.908-24.633z'
+        d='m246.155 291.701-3.511 39.799-11.397-15.166z'
       />
       <path
         fill={`url(#${_id21})`}
-        d='M187.273 329.465L155.144 240l76.102 76.333-43.973 13.132z'
+        d='M187.273 329.465 155.144 240l76.102 76.333z'
       />
       <path
         fill={`url(#${_id22})`}
-        d='M187.273 329.466L242.144 331l-10.898-14.667-43.973 13.133z'
+        d='M187.273 329.466 242.144 331l-10.898-14.667z'
       />
       <g opacity={0.5}>
         <path
           fill={`url(#${_id23})`}
-          d='M206.129 362.6l30.267 61.165 14.204-61.253-44.471.088z'
+          d='m206.129 362.6 30.267 61.165 14.204-61.253z'
         />
         <path
           fill={`url(#${_id24})`}
-          d='M206.129 362.6l53.75-39.311-9.279 39.224-44.471.087z'
+          d='m206.129 362.6 53.75-39.311-9.279 39.224z'
         />
         <path
           fill={`url(#${_id25})`}
-          d='M267.021 373.237l-30.696 50.831 14.275-61.556 16.421 10.725z'
+          d='m267.021 373.237-30.696 50.831 14.275-61.556z'
         />
         <path
           fill={`url(#${_id26})`}
-          d='M266.229 374.985l-5.936-53.145-9.693 40.673 15.629 12.472z'
+          d='m266.229 374.985-5.936-53.145-9.693 40.673z'
         />
       </g>
       <path
         fill={`url(#${_id27})`}
-        d='M336.789 329.798l1.015-87.556-36.918 86.369 35.903 1.187z'
+        d='m336.789 329.798 1.015-87.556-36.918 86.369z'
       />
       <path
         fill={`url(#${_id28})`}
-        d='M336.788 329.797l-58.93 52.688 23.028-53.874 35.902 1.186z'
+        d='m336.788 329.797-58.93 52.688 23.028-53.874z'
       />
       <path
         fill={`url(#${_id29})`}
-        d='M259.757 288.781l78.229-46.967-37.1 86.797-41.129-39.83z'
+        d='m259.757 288.781 78.229-46.967-37.1 86.797z'
       />
       <path
         fill={`url(#${_id30})`}
-        d='M259.757 288.78l17.736 94.56 23.393-54.729-41.129-39.831z'
+        d='m259.757 288.78 17.736 94.56 23.393-54.729z'
       />
       <defs>
         <radialGradient
@@ -197,7 +185,7 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-107.086 223.257 85.481) scale(127.633 177.793)'
+          gradientTransform='rotate(-107.086 223.257 85.481)scale(127.633 177.793)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00F0FF' />
@@ -242,7 +230,7 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(46.264 -213.015 311) scale(83.2245 70.4974)'
+          gradientTransform='rotate(46.264 -213.015 311)scale(83.2245 70.4974)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2A6BFF' />
@@ -264,7 +252,7 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(27.53 -495.73 396.37) scale(65.7052 86.9265)'
+          gradientTransform='rotate(27.53 -495.73 396.37)scale(65.7052 86.9265)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2A6BFF' />
@@ -330,7 +318,7 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(106.973 62.091 234.522) scale(103.83 87.9516)'
+          gradientTransform='rotate(106.973 62.091 234.522)scale(103.83 87.9516)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2A6BFF' />
@@ -341,7 +329,7 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(143.222 116.424 203.376) scale(118.755 116.676)'
+          gradientTransform='rotate(143.222 116.424 203.376)scale(118.755 116.676)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#3B52FC' />
@@ -374,7 +362,7 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-107.086 244.451 77.552) scale(127.633 177.793)'
+          gradientTransform='rotate(-107.086 244.451 77.552)scale(127.633 177.793)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00F0FF' />
@@ -419,7 +407,7 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(46.264 -207.22 356.965) scale(83.2245 70.4974)'
+          gradientTransform='rotate(46.264 -207.22 356.965)scale(83.2245 70.4974)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2A6BFF' />
@@ -441,7 +429,7 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(27.53 -498.64 472.805) scale(65.7052 86.9265)'
+          gradientTransform='rotate(27.53 -498.64 472.805)scale(65.7052 86.9265)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2A6BFF' />
@@ -507,7 +495,7 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(106.973 75.89 252.478) scale(103.83 87.9516)'
+          gradientTransform='rotate(106.973 75.89 252.478)scale(103.83 87.9516)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2A6BFF' />
@@ -518,7 +506,7 @@ export const TREASURY = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(143.222 132.262 214.193) scale(118.755 116.676)'
+          gradientTransform='rotate(143.222 132.262 214.193)scale(118.755 116.676)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#3B52FC' />

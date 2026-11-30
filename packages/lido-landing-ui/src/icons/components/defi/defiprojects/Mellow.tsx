@@ -16,28 +16,28 @@ export const Mellow = function (props: SVGProps<SVGSVGElement>) {
       <g filter={`url(#${_id7})`} opacity={0.5}>
         <path
           fill={`url(#${_id})`}
-          d='M46.311 53.52c9.916 0 17.955-8.053 17.955-17.988 0-9.935-8.039-17.988-17.955-17.988-9.916 0-17.955 8.053-17.955 17.988 0 9.935 8.039 17.988 17.955 17.988z'
+          d='M46.311 53.52c9.916 0 17.955-8.053 17.955-17.988s-8.039-17.988-17.955-17.988-17.955 8.053-17.955 17.988S36.395 53.52 46.311 53.52'
         />
         <path
           fill={`url(#${_id2})`}
-          d='M38.268 42.574a7.042 7.042 0 100-14.084 7.042 7.042 0 000 14.084z'
+          d='M38.268 42.574a7.042 7.042 0 1 0 0-14.084 7.042 7.042 0 0 0 0 14.084'
         />
       </g>
       <path
         fill={`url(#${_id3})`}
-        d='M40.007 60.991C51.601 60.991 61 51.592 61 39.998s-9.399-20.992-20.993-20.992-20.992 9.398-20.992 20.992c0 11.594 9.398 20.993 20.992 20.993z'
+        d='M40.007 60.991C51.601 60.991 61 51.592 61 39.998s-9.399-20.992-20.993-20.992-20.992 9.398-20.992 20.992 9.398 20.993 20.992 20.993'
       />
       <path
         fill={`url(#${_id4})`}
-        d='M42.745 57.601c9.686 0 17.538-7.866 17.538-17.57 0-9.703-7.852-17.57-17.538-17.57-9.685 0-17.537 7.867-17.537 17.57 0 9.704 7.852 17.57 17.537 17.57z'
+        d='M42.745 57.601c9.686 0 17.538-7.866 17.538-17.57 0-9.703-7.852-17.57-17.538-17.57s-17.537 7.867-17.537 17.57c0 9.704 7.852 17.57 17.537 17.57'
       />
       <path
         fill={`url(#${_id5})`}
-        d='M39.649 53.102c7.255 0 13.137-5.866 13.137-13.104 0-7.237-5.882-13.104-13.137-13.104-7.255 0-13.137 5.867-13.137 13.104 0 7.238 5.882 13.105 13.137 13.105z'
+        d='M39.649 53.102c7.255 0 13.137-5.866 13.137-13.104s-5.882-13.104-13.137-13.104-13.137 5.867-13.137 13.104c0 7.238 5.882 13.105 13.137 13.105Z'
       />
       <path
         fill={`url(#${_id6})`}
-        d='M34.89 46.909a6.878 6.878 0 100-13.756 6.878 6.878 0 000 13.756z'
+        d='M34.89 46.909a6.878 6.878 0 1 0 0-13.756 6.878 6.878 0 0 0 0 13.756'
       />
       <defs>
         <radialGradient
@@ -57,7 +57,7 @@ export const Mellow = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(90 1.368 36.9) scale(7.04186)'
+          gradientTransform='rotate(90 1.368 36.9)scale(7.04186)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#BB2354' />
@@ -69,7 +69,7 @@ export const Mellow = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(90 .004 40.003) scale(20.9927)'
+          gradientTransform='rotate(90 .004 40.003)scale(20.9927)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#0E122B' />
@@ -83,7 +83,7 @@ export const Mellow = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='matrix(0 17.57 -17.5374 0 42.745 40.031)'
+          gradientTransform='matrix(0 17.57 -17.5374 0 42.756 40.024)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#F85F97' />
@@ -108,7 +108,7 @@ export const Mellow = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(90 -2.57 37.46) scale(6.87804)'
+          gradientTransform='rotate(90 -2.57 37.46)scale(6.87804)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#BB2354' />

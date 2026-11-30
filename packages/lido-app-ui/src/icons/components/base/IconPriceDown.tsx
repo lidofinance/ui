@@ -13,7 +13,7 @@ export const IconPriceDown = (props: SVGProps<SVGSVGElement>) => {
       {...props}
     >
       <path
-        d='M10.83 14.769a1 1 0 01-1.66 0l-4.182-6.21A1 1 0 015.818 7h8.365a1 1 0 01.83 1.559l-4.184 6.21z'
+        d='M10.83 14.769a1 1 0 0 1-1.66 0l-4.182-6.21A1 1 0 0 1 5.818 7h8.365a1 1 0 0 1 .83 1.559z'
         fill='currentColor'
       />
     </svg>
