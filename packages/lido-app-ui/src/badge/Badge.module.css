@@ -1,30 +1,74 @@
 .badge {
+  --local-bg: var(--lido-app-ui-color-background-default);
+  --local-border: var(--lido-app-ui-color-border-default);
+  --local-color: var(--lido-app-ui-color-text-default);
+  --local-icon-color: var(--lido-app-ui-color-icons-secondary);
+
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   box-sizing: border-box;
   max-width: 100%;
-  padding: 6px 12px;
-  border: 0.5px solid var(--lido-app-ui-color-border-default);
+  padding: 6px 8px;
+  border: 0.5px solid var(--local-border);
   border-radius: var(--lido-app-ui-border-radius-pill);
-  background-color: var(--lido-app-ui-color-background-default);
-  color: var(--lido-app-ui-color-text-default);
+  background-color: var(--local-bg);
+  color: var(--local-color);
 
   @mixin font-body;
 
   white-space: nowrap;
 }
 
+.info {
+  --local-bg: var(--lido-app-ui-color-tint-info);
+  --local-border: var(--lido-app-ui-color-border-info);
+  --local-color: var(--lido-app-ui-color-text-info);
+  --local-icon-color: var(--lido-app-ui-color-icons-info);
+}
+
+.success {
+  --local-bg: var(--lido-app-ui-color-tint-success);
+  --local-border: var(--lido-app-ui-color-border-success);
+  --local-color: var(--lido-app-ui-color-text-success);
+  --local-icon-color: var(--lido-app-ui-color-icons-success);
+}
+
+.active {
+  --local-bg: var(--lido-app-ui-color-tint-active);
+  --local-border: var(--lido-app-ui-color-border-active);
+  --local-color: var(--lido-app-ui-color-text-active);
+  --local-icon-color: var(--lido-app-ui-color-icons-active);
+}
+
+.warning {
+  --local-bg: var(--lido-app-ui-color-tint-warning);
+  --local-border: var(--lido-app-ui-color-border-warning);
+  --local-color: var(--lido-app-ui-color-text-warning);
+  --local-icon-color: var(--lido-app-ui-color-icons-warning);
+}
+
+.error {
+  --local-bg: var(--lido-app-ui-color-tint-error);
+  --local-border: var(--lido-app-ui-color-border-error);
+  --local-color: var(--lido-app-ui-color-text-error);
+  --local-icon-color: var(--lido-app-ui-color-icons-error);
+}
+
 .label {
+  padding-inline: 6px;
+
   @mixin truncate;
 }
 
+/* 20px glyph centred in a 24px box, as in the design */
 .icon {
   display: inline-flex;
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  color: var(--lido-app-ui-color-icons-success);
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--local-icon-color);
 }
 
 .icon svg {

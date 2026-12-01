@@ -1,0 +1,22 @@
+import type { Decorator } from '@storybook/react'
+import { SNIPPET_RENDERED } from 'storybook/internal/docs-tools'
+import { addons, useEffect } from 'storybook/internal/preview-api'
+
+// The "Code" panel only gets a snippet from React's jsxDecorator, which skips
+// stories that opt into `source: { type: 'code' }` (or set `source.code`).
+// For those, send the same code the Docs "Show code" block displays.
+export const WithCodePanelSource: Decorator = (storyFn, context) => {
+  const source = context.parameters.docs?.source ?? {}
+  const skippedByJsx = source.code !== undefined || source.type === 'code'
+
+  useEffect(() => {
+    if (!skippedByJsx) return
+    addons.getChannel().emit(SNIPPET_RENDERED, {
+      id: context.id,
+      source: source.code ?? source.originalSource ?? '',
+      args: context.unmappedArgs,
+    })
+  })
+
+  return storyFn()
+}

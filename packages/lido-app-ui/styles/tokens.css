@@ -87,6 +87,20 @@
   --lido-app-ui-palette-black-a800: rgb(12 12 13 / 90%);
   --lido-app-ui-palette-black-a900: #0c0c0d;
 
+  /* Primitives - chart series, same in both themes */
+  --lido-app-ui-palette-chart-blue: #0085ff;
+  --lido-app-ui-palette-chart-mint: #00c6a2;
+  --lido-app-ui-palette-chart-violet: #9747ff;
+  --lido-app-ui-palette-chart-amber: #ffb020;
+  --lido-app-ui-palette-chart-pink: #f53696;
+  --lido-app-ui-palette-chart-indigo: #5046e5;
+  --lido-app-ui-palette-chart-lime: #85d448;
+  --lido-app-ui-palette-chart-coral: #ff7160;
+  --lido-app-ui-palette-chart-sky: #46bfff;
+  --lido-app-ui-palette-chart-teal: #009daa;
+  --lido-app-ui-palette-chart-orchid: #d04ce0;
+  --lido-app-ui-palette-chart-slate: #94a3b8;
+
   /* Typography */
   --lido-app-ui-font-family:
     'Manrope', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto,
@@ -365,6 +379,20 @@
   --lido-app-ui-color-tint-warning-hover: var(--lido-app-ui-palette-orange-200);
   --lido-app-ui-color-tint-error: var(--lido-app-ui-palette-red-100);
   --lido-app-ui-color-tint-error-hover: var(--lido-app-ui-palette-red-200);
+
+  /* Chart series, in order; same values in both themes */
+  --lido-app-ui-color-chart-01: var(--lido-app-ui-palette-chart-blue);
+  --lido-app-ui-color-chart-02: var(--lido-app-ui-palette-chart-mint);
+  --lido-app-ui-color-chart-03: var(--lido-app-ui-palette-chart-violet);
+  --lido-app-ui-color-chart-04: var(--lido-app-ui-palette-chart-amber);
+  --lido-app-ui-color-chart-05: var(--lido-app-ui-palette-chart-pink);
+  --lido-app-ui-color-chart-06: var(--lido-app-ui-palette-chart-indigo);
+  --lido-app-ui-color-chart-07: var(--lido-app-ui-palette-chart-lime);
+  --lido-app-ui-color-chart-08: var(--lido-app-ui-palette-chart-coral);
+  --lido-app-ui-color-chart-09: var(--lido-app-ui-palette-chart-sky);
+  --lido-app-ui-color-chart-10: var(--lido-app-ui-palette-chart-teal);
+  --lido-app-ui-color-chart-11: var(--lido-app-ui-palette-chart-orchid);
+  --lido-app-ui-color-chart-12: var(--lido-app-ui-palette-chart-slate);
 }
 
 /* Dark theme. Follows the `data-lido-theme` attribute set by ThemeProvider /
@@ -499,6 +527,20 @@
   --lido-app-ui-color-tint-warning-hover: var(--lido-app-ui-palette-orange-800);
   --lido-app-ui-color-tint-error: var(--lido-app-ui-palette-red-900);
   --lido-app-ui-color-tint-error-hover: var(--lido-app-ui-palette-red-800);
+
+  /* Chart series, in order; same values in both themes */
+  --lido-app-ui-color-chart-01: var(--lido-app-ui-palette-chart-blue);
+  --lido-app-ui-color-chart-02: var(--lido-app-ui-palette-chart-mint);
+  --lido-app-ui-color-chart-03: var(--lido-app-ui-palette-chart-violet);
+  --lido-app-ui-color-chart-04: var(--lido-app-ui-palette-chart-amber);
+  --lido-app-ui-color-chart-05: var(--lido-app-ui-palette-chart-pink);
+  --lido-app-ui-color-chart-06: var(--lido-app-ui-palette-chart-indigo);
+  --lido-app-ui-color-chart-07: var(--lido-app-ui-palette-chart-lime);
+  --lido-app-ui-color-chart-08: var(--lido-app-ui-palette-chart-coral);
+  --lido-app-ui-color-chart-09: var(--lido-app-ui-palette-chart-sky);
+  --lido-app-ui-color-chart-10: var(--lido-app-ui-palette-chart-teal);
+  --lido-app-ui-color-chart-11: var(--lido-app-ui-palette-chart-orchid);
+  --lido-app-ui-color-chart-12: var(--lido-app-ui-palette-chart-slate);
 }
 
 /* var() in a custom property resolves where declared, so redeclare on every theme root */

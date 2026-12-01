@@ -1,5 +1,4 @@
 {
-  "badge": { "test": "covered by smoke render only" },
   "colors": { "export": "token docs; tokens ship as CSS custom properties" },
   "foundations": { "export": "Storybook foundation docs, not a component" },
   "identicon": { "test": "covered by smoke render only" },

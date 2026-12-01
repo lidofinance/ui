@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
-import { ContainerWidths } from '../../.storybook/components'
-import { IconCheck } from '../icons'
+import { ContainerWidths, StorySection } from '../../.storybook/components'
+import { IconShield } from '../icons'
 import { Badge } from '.'
 
 const meta: Meta<typeof Badge> = {
@@ -9,10 +9,21 @@ const meta: Meta<typeof Badge> = {
   component: Badge,
   args: {
     children: 'Badge text',
-    icon: <IconCheck />,
+    icon: <IconShield />,
   },
   argTypes: {
     children: { control: { type: 'text' } },
+    variant: {
+      control: { type: 'select' },
+      options: ['default', 'info', 'success', 'active', 'warning', 'error'],
+      table: { defaultValue: { summary: 'default' } },
+    },
+  },
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=6568-23462',
+    },
   },
 }
 
@@ -24,6 +35,29 @@ export const Basic: Story = {
     docs: {
       description: {
         story: 'With a leading icon.',
+      },
+    },
+  },
+}
+
+export const Variants: Story = {
+  render: (args) => (
+    <StorySection>
+      {(
+        ['default', 'info', 'success', 'active', 'warning', 'error'] as const
+      ).map((variant) => (
+        <Badge key={variant} {...args} variant={variant}>
+          {variant}
+        </Badge>
+      ))}
+    </StorySection>
+  ),
+  parameters: {
+    controls: { include: ['icon'] },
+    docs: {
+      description: {
+        story:
+          '`variant` tints the fill, border, label and icon: neutral `default` or one of the status colours.',
       },
     },
   },

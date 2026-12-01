@@ -16,11 +16,13 @@ addons.setConfig({
   },
 })
 
-// Actions are off globally (preview.tsx), so a story that also disables
-// controls leaves the addon panel empty — collapse it for those stories and
-// bring it back for the next story that has something to show.
+// Actions are off globally (preview.tsx), so a story that disables both
+// controls and the code panel leaves the addon panel empty — collapse it for
+// those stories and bring it back for the next story that has something to show.
 addons.register('lido/collapse-empty-panel', (api) => {
   api.on(STORY_PREPARED, ({ parameters }) => {
-    api.togglePanel(!parameters?.controls?.disable)
+    api.togglePanel(
+      !parameters?.controls?.disable || !!parameters?.docs?.codePanel,
+    )
   })
 })

@@ -511,6 +511,8 @@ export const InertOthers: Story = {
         story:
           '`inertOthers` makes every other body child inert, including the app root. Mark body-level toast or live-region roots with `data-lido-overlay-keep` so they stay live.',
       },
+      // jsxDecorator can't serialize the portal child; show the story code instead.
+      source: { type: 'code' },
     },
   },
 }

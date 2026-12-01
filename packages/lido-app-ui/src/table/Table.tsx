@@ -23,7 +23,8 @@ const renderCellValue = (value: unknown) =>
 
 export type TableAlign = 'left' | 'center' | 'right'
 export type TableSortDirection = 'asc' | 'desc'
-export type TableVariant = 'default' | 'dense'
+/** `dense` tightens spacing; `inset` drops the surface for use inside a card, with a tinted rounded header and compact borderless rows. */
+export type TableVariant = 'default' | 'dense' | 'inset'
 
 export type TableRootProps = ComponentPropsWithoutRef<'table'> & {
   variant?: TableVariant
@@ -39,6 +40,7 @@ export const TableRoot = forwardRef<HTMLTableElement, TableRootProps>(
         styles.table,
         fixed && styles.fixed,
         variant === 'dense' && styles.dense,
+        variant === 'inset' && styles.inset,
         className,
       )}
       {...rest}
@@ -346,7 +348,11 @@ const TableInner = <Row,>(
   return (
     <div
       ref={ref}
-      className={cn(styles.container, className)}
+      className={cn(
+        styles.container,
+        variant === 'inset' && styles.containerInset,
+        className,
+      )}
       data-testid={dataTestId?.root}
       {...rest}
     >
