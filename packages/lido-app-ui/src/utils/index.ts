@@ -4,6 +4,7 @@ export type {
   ActionAsLinkProps,
   ActionElementProps,
 } from './ActionElement'
+export { chartColors, chartColorValues } from './chartColors'
 export { joinAriaLabel } from './joinAriaLabel'
 export {
   breakpoints,

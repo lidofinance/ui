@@ -5,8 +5,11 @@
   top: calc(
     -1 * var(--local-counter-offset, 4px) - var(--local-border-width, 0px)
   );
-  inset-inline-end: calc(
-    -1 * var(--local-counter-offset, 4px) - var(--local-border-width, 0px)
+
+  /* pin the start edge where a 20px counter would sit, so wider values (99+) grow outwards instead of over the icon */
+  inset-inline-start: calc(
+    100% + var(--local-counter-offset, 4px) + var(--local-border-width, 0px) -
+      20px
   );
 }
 

@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { InfoTooltip } from '../info-tooltip'
 import { RankCell, Table, TableRow, type TableColumn } from './Table'
+import styles from './Table.module.css'
 
 type Row = { id: string; name: string; value: number }
 
@@ -24,6 +25,20 @@ describe('Table', () => {
     render(<Table columns={columns} rows={rows} rowKey={(row) => row.id} />)
     expect(screen.getByText('Operator A')).toBeDefined()
     expect(screen.getByText('Operator B')).toBeDefined()
+  })
+
+  it('drops the surface and marks the table for the inset variant', () => {
+    render(
+      <Table
+        variant='inset'
+        columns={columns}
+        rows={rows}
+        rowKey={(row) => row.id}
+        dataTestId={{ root: 'root' }}
+      />,
+    )
+    expect(screen.getByTestId('root')).toHaveClass(styles.containerInset)
+    expect(screen.getByRole('table')).toHaveClass(styles.inset)
   })
 
   it('renders bigint values in default cells', () => {

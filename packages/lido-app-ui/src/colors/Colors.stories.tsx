@@ -7,6 +7,7 @@ import {
 import { StorySection } from '../../.storybook/components'
 import {
   BACKGROUND_COLOR,
+  CHART,
   BACKGROUND_ELEMENTS,
   BORDER,
   ICONS,
@@ -194,4 +195,24 @@ export const BackgroundColor: Story = {
       <TokenTable tokens={BACKGROUND_COLOR} Preview={BackgroundPreview} />
     </StorySection>
   ),
+}
+
+export const Chart: Story = {
+  render: () => (
+    <StorySection row={false} title='Chart'>
+      <TokenTable tokens={CHART} Preview={BackgroundPreview} />
+    </StorySection>
+  ),
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=6566-22992',
+    },
+    docs: {
+      description: {
+        story:
+          'Default series colours for charts, in order; identical in light and dark. Use the `--lido-app-ui-color-chart-01…12` tokens, or `chartColors` / `chartColorValues` from the package in JS. Override the tokens in your CSS, or pass your own colours to the chart, to change them.',
+      },
+    },
+  },
 }
