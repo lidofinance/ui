@@ -120,8 +120,9 @@ empty one is worse than no verdict at all.
 
 ## 4. Apply, then isolate
 
-Make **every** version change first, then verify once: `yarn install`, then the same gate commands
-as the baseline. Compare each against its baseline. Clean → done, and that is the common case.
+Make **every** version change first — manifest edits, then `yarn install`, then one
+`yarn up -R <pkg> <pkg> ...` for all `refresh-lockfile` groups — then verify once with the same gate
+commands as the baseline, plus `yarn install --immutable` (what CI runs). Compare each against its baseline. Clean → done, and that is the common case.
 
 Dirty → find the culprit by halving, not by inspection:
 
@@ -227,8 +228,9 @@ copy survived, say which alerts stay open and what pulls the old copy in (`yarn 
 ## 9. Browser smoke, if it is worth it
 
 Only when a **shipped** dependency or the Storybook toolchain changed and the gates are clean. Start
-the matching Storybook through the session's preview tools (`.claude/launch.json` has
-`storybook-ui`, `storybook-landing`, `storybook-app`) — never via Bash — open the stories of the
+the matching Storybook through the session's preview tools — never via Bash. If the developer's
+local `.claude/launch.json` (git-ignored) has no config for it, the commands are
+`yarn storybook:ui` (5555), `yarn storybook:landing` (5556), `yarn storybook:app` (5557). Open the stories of the
 components that use the changed package, read the console, move on.
 
 **This is a smoke check** — did it come up, is the console clean. No screenshots, no visual

@@ -25,7 +25,12 @@ Alerts that can only be closed by touching one of these get "Needs a human", nev
 
 ### Known bad fixes
 
-None recorded yet. When a run finds one, add it here with the error it produced.
+- **`vitest` bump re-resolving `vite`** — vitest 4 declares `vite ^6 || ^7 || ^8`, so a fresh
+  resolution picks vite 8, which `@vitejs/plugin-react` 4 does not support. Keep vite on 7.x with
+  `yarn set resolution "vite@npm:^6.0.0 || ^7.0.0 || ^8.0.0" npm:7.3.8` until plugin-react moves on.
+- **`NodeJS.*` types in browser source** — vitest 3's `vitest/globals` leaked Node typings into
+  `lido-ui`'s production declaration build; vitest 4 does not. Use `ReturnType<typeof setTimeout>`
+  and similar instead of adding Node types to a browser package.
 
 ### Checks that rewrite files
 
@@ -58,7 +63,12 @@ packages/lido-app-ui/package.json
 packages/lido-shared-ui/package.json
 ```
 
-Lockfiles are never hand-edited — they follow from the manifests when the install runs.
+Plus **source files under `packages/*/src`**, only in the fix wave and only to adapt to a bump
+(e.g. a type that moved), never to silence a gate. Workflows, configs, `.nvmrc` and the
+`Dockerfile` are out of scope for a triage run — a needed change there goes to "Needs a human".
+
+Lockfiles are never hand-edited — they follow from the manifests when the install runs (`yarn
+install`, `yarn up -R`, `yarn set resolution` are all fine; editing `yarn.lock` text is not).
 
 ## What actually ships
 

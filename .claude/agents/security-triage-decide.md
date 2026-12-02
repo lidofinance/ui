@@ -57,7 +57,7 @@ specific advisory in front of you.
 > later one applies. A verdict is worth nothing if the tree moved while it was being formed.
 
 > **Never put an install, a lockfile regeneration, a type-check, a lint run, a unit test or a build
-> into `manual_check`.** All of those run anyway, in both projects. That field is only for what a
+> into `manual_check`.** All of those run anyway. That field is only for what a
 > person has to do by hand: look at a page, eyeball some output, run a command that rewrites files
 > and therefore cannot be a gate.
 
@@ -75,7 +75,7 @@ One fenced JSON block, nothing after it:
 ```json
 {
   "group_key": "<copied from what you were given, unchanged>",
-  "action": "bump-direct | add-resolution | raise-resolution | no-action | needs-human",
+  "action": "bump-direct | refresh-lockfile | add-resolution | raise-resolution | no-action | needs-human",
   "target_version": "exact version to move to, empty string when the action changes no version",
   "reachability": "reachable | not-reachable | unknown",
   "risk": "low | medium | high",
@@ -88,6 +88,8 @@ One fenced JSON block, nothing after it:
 }
 ```
 
-`bump-direct` when the package is declared directly, `add-resolution` when it is transitive with no
-entry yet, `raise-resolution` when an entry exists and needs a higher version. A dismissal only
+`bump-direct` when the package is declared directly, `refresh-lockfile` when it is transitive and
+the patch fits every declared range (`yarn up -R`, no resolution), `add-resolution` when it is
+transitive, the patch is outside some parent's range but within the floors, and no entry exists yet,
+`raise-resolution` when an entry exists and needs a higher version. A dismissal only
 belongs on `no-action`.
