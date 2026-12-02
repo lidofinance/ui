@@ -15,6 +15,7 @@ import { Disclaimer } from './disclaimer'
 import { Divider } from './divider'
 import { ErrorPage } from './error-page'
 import { Fab } from './fab'
+import { FloatingActions } from './floating-actions'
 import { Footer } from './footer'
 import { Grid, GridItem } from './grid'
 import { Header, HeaderNav } from './header'
@@ -161,6 +162,20 @@ export const smokeCases: Array<[string, () => JSX.Element]> = [
     'Fab with href',
     () => (
       <Fab href='/faq' aria-label='Help' icon={<span aria-hidden>?</span>} />
+    ),
+  ],
+  [
+    'FloatingActions',
+    () => (
+      <FloatingActions
+        button={<IconButton icon='?' aria-label='FAQ' />}
+        bar={
+          <CtaBar
+            title='EarnETH'
+            action={<button type='button'>Deposit</button>}
+          />
+        }
+      />
     ),
   ],
   ['Footer', () => <Footer aside={<span>A</span>}>Left</Footer>],
