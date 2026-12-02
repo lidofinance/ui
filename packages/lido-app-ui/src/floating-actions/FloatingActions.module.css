@@ -1,0 +1,102 @@
+/* Same floating behaviour as Fab (which renders through it), so the button stays put when switching between them */
+.root {
+  @mixin responsive-prop bottom-offset, --local-bottom,
+    var(--lido-app-ui-viewport-inset);
+
+  position: sticky;
+  bottom: calc(var(--local-bottom) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--lido-app-ui-z-index-fab);
+  display: flex;
+  align-items: flex-end;
+  height: 0;
+
+  /* rests one inset above the next sibling without adding page height */
+  margin-block: calc(-1 * var(--lido-app-ui-viewport-inset))
+    var(--lido-app-ui-viewport-inset);
+  pointer-events: none;
+}
+
+/* the button sits on the bar's vertical centre */
+.actions {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+  padding-inline: var(--lido-app-ui-viewport-inset);
+}
+
+/* with both a bar and the button, a button-wide spacer on the left keeps the bar centred on the page */
+.balanced .actions::before {
+  content: '';
+  flex-shrink: 0;
+  width: 36px;
+}
+
+/* a hidden bar keeps its space, so the button does not move when it shows or hides */
+.bar {
+  --local-motion-shift: 8px;
+
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  transition:
+    opacity var(--lido-app-ui-duration-fast) var(--lido-app-ui-easing-out),
+    transform var(--lido-app-ui-duration-fast) var(--lido-app-ui-easing-out),
+    visibility 0s;
+
+  &[data-state='closed'] {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(var(--local-motion-shift));
+    transition-duration:
+      var(--lido-app-ui-duration-fast-exit),
+      var(--lido-app-ui-duration-fast-exit), 0s;
+    transition-delay: 0s, 0s, var(--lido-app-ui-duration-fast-exit);
+    transition-timing-function: var(--lido-app-ui-easing-exit);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-state='closed'] {
+      transform: none;
+    }
+  }
+}
+
+/* the row lets clicks through to the page; its contents take them */
+.bar > *,
+.button {
+  pointer-events: auto;
+}
+
+.button {
+  display: flex;
+  flex-shrink: 0;
+  border-radius: var(--lido-app-ui-border-radius-button);
+  box-shadow: var(--lido-app-ui-shadow-default);
+}
+
+/* by default the bar is a tablet/mobile pattern: above 1024px only the button stays, in its Fab spot */
+@media (--lido-app-ui-breakpoint-lg-up) {
+  .root:not(.barOnAllScreens) .bar {
+    display: none;
+  }
+
+  .root:not(.barOnAllScreens).balanced .actions::before {
+    content: none;
+  }
+}
+
+/* compact, by the viewport width: at 600px and below the bar stops centring
+   and sits at the start of the row, next to the button */
+@media (--lido-app-ui-breakpoint-sm-down) {
+  .balanced .actions::before {
+    content: none;
+  }
+
+  .bar {
+    justify-content: flex-start;
+  }
+}

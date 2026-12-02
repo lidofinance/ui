@@ -9,11 +9,13 @@ import { Card } from './card'
 import { Checkbox } from './checkbox'
 import { Copy } from './copy'
 import { Counter } from './counter'
+import { CtaBar } from './cta-bar'
 import { DataList, DataListRow } from './data-list'
 import { Disclaimer } from './disclaimer'
 import { Divider } from './divider'
 import { ErrorPage } from './error-page'
 import { Fab } from './fab'
+import { FloatingActions } from './floating-actions'
 import { Footer } from './footer'
 import { Grid, GridItem } from './grid'
 import { Header, HeaderNav } from './header'
@@ -138,6 +140,12 @@ export const smokeCases: Array<[string, () => JSX.Element]> = [
   ['Copy', () => <Copy text='0x56f4a7b2c9d1e8f3a6b5c4d3e2f1a0b9c8d7c12e' />],
   ['Counter', () => <Counter>1</Counter>],
   [
+    'CtaBar',
+    () => (
+      <CtaBar title='EarnETH' action={<button type='button'>Deposit</button>} />
+    ),
+  ],
+  [
     'DataList',
     () => (
       <DataList>
@@ -154,6 +162,20 @@ export const smokeCases: Array<[string, () => JSX.Element]> = [
     'Fab with href',
     () => (
       <Fab href='/faq' aria-label='Help' icon={<span aria-hidden>?</span>} />
+    ),
+  ],
+  [
+    'FloatingActions',
+    () => (
+      <FloatingActions
+        button={<IconButton icon='?' aria-label='FAQ' />}
+        bar={
+          <CtaBar
+            title='EarnETH'
+            action={<button type='button'>Deposit</button>}
+          />
+        }
+      />
     ),
   ],
   ['Footer', () => <Footer aside={<span>A</span>}>Left</Footer>],

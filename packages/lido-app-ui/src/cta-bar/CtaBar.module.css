@@ -1,0 +1,54 @@
+/* Only for the bar slot of FloatingActions: up to 400px wide and fills a narrower parent */
+.root {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  padding: var(--lido-app-ui-space-8) var(--lido-app-ui-space-8)
+    var(--lido-app-ui-space-8) var(--lido-app-ui-space-16);
+  border: 1px solid var(--lido-app-ui-color-border-default);
+  border-radius: var(--lido-app-ui-border-radius-xl);
+  background-color: var(--lido-app-ui-color-background-surface);
+  box-shadow: var(--lido-app-ui-shadow-default);
+}
+
+/* title and detail sit on one line and wrap to two when narrow, capped at two lines */
+.content {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--lido-app-ui-space-8);
+  min-width: 0;
+  max-height: 48px;
+  overflow: hidden;
+}
+
+.title,
+.detail {
+  /* one line each, truncated with an ellipsis when wider than the bar */
+  overflow: hidden;
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.title {
+  @mixin font-body-semibold;
+
+  color: var(--lido-app-ui-color-text-default);
+}
+
+.detail {
+  @mixin font-body;
+
+  color: var(--lido-app-ui-color-text-tertiary);
+}
+
+.action {
+  display: flex;
+  flex-shrink: 0;
+  max-width: 132px;
+}

@@ -113,6 +113,7 @@ describe('viewport media in content components', () => {
   // shell/page chrome stays on viewport breakpoints; content components use @container
   const allowed = [
     'drawer/Drawer.module.css',
+    'floating-actions/FloatingActions.module.css',
     'hidden/Hidden.module.css',
     'modal/Modal.module.css',
     'sidebar/Sidebar.module.css',

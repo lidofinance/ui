@@ -245,35 +245,4 @@ export const faqItems: { question: string; answer: ReactNode }[] = [
     answer:
       'Lido is a liquid staking protocol for Ethereum. Users stake ETH and receive stETH, a token that accrues staking rewards and stays usable across DeFi.',
   },
-  {
-    question: 'How does Lido work?',
-    answer:
-      'Staked ETH is distributed across a set of professional node operators who run validators. Rewards are reflected in the stETH balance, so users do not run any infrastructure themselves.',
-  },
-  {
-    question: 'What security measures does the Lido protocol have in place?',
-    answer: (
-      <>
-        The protocol code is open source, audited multiple times and covered by
-        a bug bounty program. See the{' '}
-        <TextLink href='https://docs.lido.fi'>documentation</TextLink> for
-        details.
-      </>
-    ),
-  },
-  {
-    question: 'What are the risks of engaging with the Lido protocol?',
-    answer:
-      'Risks include smart contract bugs, validator penalties, stETH price deviation from ETH and governance risks. Staking is not risk-free.',
-  },
-  {
-    question: 'What is Lido staking APR for Ethereum?',
-    answer:
-      'The APR depends on network participation and consensus and execution layer rewards. The current value is shown on the staking page and changes over time.',
-  },
-  {
-    question: 'What fee is applied by Lido?',
-    answer:
-      'Lido applies a 10% fee on staking rewards, split between node operators and the DAO treasury. It is taken from rewards only, never from the principal.',
-  },
 ]

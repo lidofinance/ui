@@ -9,8 +9,9 @@ import { sections } from '../recipes/fixtures'
 import { Typography } from '../typography'
 
 const meta: Meta<typeof Fab> = {
-  title: 'Buttons/Fab',
+  title: 'Buttons/FloatingActions/Fab',
   component: Fab,
+  tags: ['deprecated'],
   args: {
     icon: <IconQuestion />,
     'aria-label': 'Help',
@@ -19,13 +20,10 @@ const meta: Meta<typeof Fab> = {
   argTypes: {
     disabled: { control: { type: 'boolean' } },
     bottomOffset: {
-      control: { type: 'number', min: 0, step: 4 },
-      table: { defaultValue: { summary: '20' } },
+      control: 'object',
+      table: { defaultValue: { summary: '{ base: 20, smDown: 12 }' } },
     },
-    mobileBottomOffset: {
-      control: { type: 'number', min: 0, step: 4 },
-      table: { defaultValue: { summary: '12' } },
-    },
+    mobileBottomOffset: { table: { disable: true } },
     href: { control: { type: 'text' } },
     type: { table: { disable: true } },
     linkProps: { table: { disable: true } },
@@ -36,10 +34,12 @@ const meta: Meta<typeof Fab> = {
       url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=6191-3737',
     },
     docs: {
+      subtitle:
+        'DEPRECATED: use FloatingActions. Will be removed in the next major.',
       story: { inline: false, iframeHeight: 360 },
       description: {
         component:
-          "Floating surface `IconButton` at the viewport's bottom-right (20px inset, 12px on mobile) that stops above the `Footer` at the page end. Opener pattern with a `Drawer`: Recipes/FAQ Drawer.",
+          "**Deprecated:** use `FloatingActions` with only `button` (see Buttons/FloatingActions/FloatingActions → Button Only); `Fab` keeps working until the next major. Floating surface `IconButton` at the viewport's bottom-right (20px inset, 12px on mobile) that stops above the `Footer` at the page end. Opener pattern with a `Drawer`: Recipes/FAQ Drawer.",
       },
     },
   },
@@ -62,12 +62,12 @@ const DemoPage = ({ fab }: { fab: ReactNode }) => (
 export const Basic: Story = {}
 
 export const BottomOffset: Story = {
-  args: { bottomOffset: 96, mobileBottomOffset: 72 },
+  args: { bottomOffset: { base: 96, smDown: 72 } },
   parameters: {
     docs: {
       description: {
         story:
-          '`bottomOffset` lifts the floating button, e.g. above a fixed bottom bar or a cookie banner. It applies at every width; `mobileBottomOffset` overrides it at 600px and below. At the page end it still rests one viewport inset above the `Footer`.',
+          '`bottomOffset` lifts the floating button, e.g. above a fixed bottom bar or a cookie banner. Pass a responsive object for a different value on mobile: `{ base: 96, smDown: 72 }` (the old `mobileBottomOffset` still works but is deprecated). At the page end it still rests one viewport inset above the `Footer`.',
       },
     },
   },
