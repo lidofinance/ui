@@ -7,7 +7,12 @@ import {
 export default {
   title: 'Overview',
   tags: ['!autodocs'],
-  parameters: { controls: { disable: true }, actions: { disable: true } },
+  parameters: {
+    controls: { disable: true },
+    actions: { disable: true },
+    // a gallery, not a component: no "Code" tab
+    docs: { codePanel: false },
+  },
 } satisfies Meta
 
 // Contexts must mirror the `stories` globs in main.ts; the arguments have to be
