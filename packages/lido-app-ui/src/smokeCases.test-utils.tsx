@@ -9,6 +9,7 @@ import { Card } from './card'
 import { Checkbox } from './checkbox'
 import { Copy } from './copy'
 import { Counter } from './counter'
+import { CtaBar } from './cta-bar'
 import { DataList, DataListRow } from './data-list'
 import { Disclaimer } from './disclaimer'
 import { Divider } from './divider'
@@ -137,6 +138,12 @@ export const smokeCases: Array<[string, () => JSX.Element]> = [
   ['CloseButton', () => <CloseButton />],
   ['Copy', () => <Copy text='0x56f4a7b2c9d1e8f3a6b5c4d3e2f1a0b9c8d7c12e' />],
   ['Counter', () => <Counter>1</Counter>],
+  [
+    'CtaBar',
+    () => (
+      <CtaBar title='EarnETH' action={<button type='button'>Deposit</button>} />
+    ),
+  ],
   [
     'DataList',
     () => (
