@@ -75,7 +75,6 @@
     "@storybook/manager-api": "^7.2.3",
     "@storybook/react": "^7.2.3",
     "@storybook/react-webpack5": "^7.2.3",
-    "@storybook/storybook-deployer": "^2.8.16",
     "@storybook/theming": "^7.2.3",
     "@svgr/core": "5.5.0",
     "@svgr/plugin-jsx": "5.5.0",
@@ -106,7 +105,7 @@
     "storybook-dark-mode": "^3.0.1",
     "styled-components": "^5.3.5",
     "tslib": "2.3.1",
-    "vitest": "^3.0.0",
+    "vitest": "^4.1.12",
     "vitest-styled-components": "^1.0.0",
     "zx": "^8.8.5"
   },

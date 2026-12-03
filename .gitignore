@@ -16,7 +16,11 @@ gh-pages
 **/.storybook/**/*.d.ts
 **/.storybook/**/*.d.ts.map
 .claude/*
-!.claude/skills/**
+!.claude/skills/
+!.claude/agents/
+
+# security triage run reports
+/.security-triage
 
 # Icons converter temp dir
 packages/lido-app-ui/src/icons/.components-build
