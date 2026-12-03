@@ -32,8 +32,19 @@ export type ButtonOwnProps = {
   dataTestId?: ButtonDataTestId
 }
 
-export type ButtonAsButtonProps = ButtonOwnProps & ActionAsButtonProps
+export type ButtonAsButtonProps = ButtonOwnProps &
+  ActionAsButtonProps & {
+    /**
+     * Disables the button while `loading` (default `true`). Pass `false` to
+     * keep it clickable with the spinner showing, e.g. to reopen a closed
+     * transaction modal; `onClick` then fires during loading too.
+     */
+    disableOnLoading?: boolean
+  }
 
-export type ButtonAsLinkProps = ButtonOwnProps & ActionAsLinkProps
+export type ButtonAsLinkProps = ButtonOwnProps &
+  ActionAsLinkProps & {
+    disableOnLoading?: never
+  }
 
 export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps

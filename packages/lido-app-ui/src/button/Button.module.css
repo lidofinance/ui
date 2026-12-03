@@ -34,7 +34,7 @@
   cursor: not-allowed;
 }
 
-.button.loading {
+.button.loading:disabled {
   cursor: wait;
 }
 
