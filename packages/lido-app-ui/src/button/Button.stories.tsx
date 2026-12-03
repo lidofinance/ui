@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { useState } from 'react'
 import { Button, type ButtonProps, type ButtonVariant } from '.'
 
 import { StoryContainer, StorySection } from '../../.storybook/components'
@@ -23,6 +24,7 @@ const meta: Meta<typeof Button> = {
     },
     disabled: { control: { type: 'boolean' } },
     loading: { control: { type: 'boolean' } },
+    disableOnLoading: { control: { type: 'boolean' } },
     counter: { control: { type: 'text' } },
     href: { control: { type: 'text' } },
     type: { table: { disable: true } },
@@ -110,6 +112,46 @@ export const States: Story = {
       description: {
         story:
           'Loading keeps the default look and swaps the leading icon slot for a spinner; the button is inert. Disabled dims the label and drops the fill, and disabled with loading shows that look with a dimmed spinner.',
+      },
+    },
+  },
+}
+
+export const ClickableWhileLoading: Story = {
+  render: function Render() {
+    const [loading, setLoading] = useState(false)
+    const [reopened, setReopened] = useState(0)
+
+    return (
+      <StorySection>
+        <Button
+          loading={loading}
+          disableOnLoading={false}
+          onClick={() =>
+            loading ? setReopened((count) => count + 1) : setLoading(true)
+          }
+        >
+          {loading ? 'Confirm in wallet' : 'Stake'}
+        </Button>
+        <Button
+          variant='ghost'
+          onClick={() => {
+            setLoading(false)
+            setReopened(0)
+          }}
+        >
+          Reset
+        </Button>
+        <span>Modal reopened: {reopened}</span>
+      </StorySection>
+    )
+  },
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          'By default `loading` disables the button. `disableOnLoading={false}` keeps it clickable with the spinner showing, so a pending transaction can reopen its closed modal; `onClick` decides what a click does while loading.',
       },
     },
   },

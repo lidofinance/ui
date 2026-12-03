@@ -25,7 +25,7 @@ export type {
   ButtonVariant,
 }
 
-/** Fully rounded call to action; `size` is big (52px) or small (36px), `loading` swaps the icon slot for a spinner and disables it. With `href` it renders a link that routes through `LinkProvider`. */
+/** Fully rounded call to action; `size` is big (52px) or small (36px), `loading` swaps the icon slot for a spinner and disables it (unless `disableOnLoading={false}`). With `href` it renders a link that routes through `LinkProvider`. */
 export const Button = forwardRef<
   HTMLButtonElement | HTMLAnchorElement,
   ButtonProps
@@ -38,6 +38,7 @@ export const Button = forwardRef<
       size = 'big',
       fullWidth = false,
       loading = false,
+      disableOnLoading = true,
       disabled = false,
       iconLeft,
       iconRight,
@@ -62,7 +63,7 @@ export const Button = forwardRef<
       data-testid={dataTestId?.root}
       aria-label={joinAriaLabel(ariaLabel, counterLabel)}
       aria-busy={loading || undefined}
-      disabled={disabled || loading}
+      disabled={disabled || (loading && disableOnLoading)}
       {...rest}
     >
       {loading ? (

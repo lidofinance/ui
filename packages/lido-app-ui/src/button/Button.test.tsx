@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { createRef } from 'react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import counterStyles from '../counter/Counter.module.css'
 import { LinkProvider } from '../link-provider'
@@ -82,6 +82,30 @@ describe('Button loading', () => {
     expect(screen.queryByTestId('right')).not.toBeInTheDocument()
   })
 
+  it('stays clickable while loading with disableOnLoading={false}', () => {
+    const onClick = vi.fn()
+    render(
+      <Button loading disableOnLoading={false} onClick={onClick}>
+        A
+      </Button>,
+    )
+    const button = screen.getByRole('button')
+    expect(button).toBeEnabled()
+    expect(button).toHaveAttribute('aria-busy', 'true')
+    expect(button.querySelector('svg')).not.toBeNull()
+    fireEvent.click(button)
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('still respects disabled with disableOnLoading={false}', () => {
+    render(
+      <Button loading disableOnLoading={false} disabled>
+        A
+      </Button>,
+    )
+    expect(screen.getByRole('button')).toBeDisabled()
+  })
+
   it('shows icons when not loading', () => {
     render(
       <Button
@@ -157,6 +181,8 @@ describe('Button with href', () => {
   it('rejects invalid prop combinations', () => {
     // @ts-expect-error loading is button-only
     void (<Button href='/keys' loading />)
+    // @ts-expect-error disableOnLoading is button-only
+    void (<Button href='/keys' disableOnLoading={false} />)
     // @ts-expect-error type is button-only
     void (<Button href='/keys' type='submit' />)
     // @ts-expect-error Button takes no external
