@@ -20,7 +20,7 @@ export const Tooltip = forwardRef(
     ref?: ForwardedRef<HTMLDivElement>,
   ) => {
     const [state, setState] = useState(false)
-    const keepTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+    const keepTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
     const child = Children.only(children)
     if (!isElement(child)) throw new Error('Child must be a React element')
