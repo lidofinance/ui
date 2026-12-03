@@ -13,7 +13,7 @@ export const IconPlus = (props: SVGProps<SVGSVGElement>) => {
       {...props}
     >
       <path
-        d='M10.553 4.004V9.35h5.345v1.3h-5.345v5.354h-1.3V10.65H3.898v-1.3h5.355V4.004h1.3z'
+        d='M10.553 4.004V9.35h5.345v1.3h-5.345v5.354h-1.3V10.65H3.898v-1.3h5.355V4.004z'
         fill='currentColor'
       />
     </svg>

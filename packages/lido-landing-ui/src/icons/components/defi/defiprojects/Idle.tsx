@@ -10,14 +10,14 @@ export const Idle = function (props: SVGProps<SVGSVGElement>) {
       <path
         fill='#1300D3'
         fillRule='evenodd'
-        d='M37.903 17v37.816H23V26.168L37.903 17zm3.194 47V26.184H56v28.703L41.097 64z'
+        d='M37.903 17v37.816H23V26.168zm3.194 47V26.184H56v28.703z'
         clipRule='evenodd'
       />
       <g filter={`url(#${_id})`} opacity={0.26}>
         <path
           fill='#1300D3'
           fillRule='evenodd'
-          d='M42.903 13v37.816H28V22.168L42.903 13zm3.194 47V22.184H61v28.703L46.097 60z'
+          d='M42.903 13v37.816H28V22.168zm3.194 47V22.184H61v28.703z'
           clipRule='evenodd'
         />
       </g>

@@ -24,7 +24,7 @@ export const AgniFinance = function (props: SVGProps<SVGSVGElement>) {
           height={1}
           patternContentUnits='objectBoundingBox'
         >
-          <use href={`#${_id5}`} transform='translate(-.006) scale(.00633)' />
+          <use href={`#${_id5}`} transform='translate(-.006)scale(.00633)' />
         </pattern>
         <pattern
           id={_id2}
@@ -32,7 +32,7 @@ export const AgniFinance = function (props: SVGProps<SVGSVGElement>) {
           height={1}
           patternContentUnits='objectBoundingBox'
         >
-          <use href={`#${_id5}`} transform='translate(-.006) scale(.00633)' />
+          <use href={`#${_id5}`} transform='translate(-.006)scale(.00633)' />
         </pattern>
         <clipPath id={_id3}>
           <path fill='#fff' d='M.07 0h80v80h-80z' />

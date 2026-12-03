@@ -57,7 +57,7 @@ export const Image = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(167.593 13.864 26.043) scale(25.5979)'
+          gradientTransform='rotate(167.593 13.864 26.043)scale(25.5979)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00D9FF' />
@@ -90,7 +90,7 @@ export const Image = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(167.593 14.082 24.043) scale(25.5979)'
+          gradientTransform='rotate(167.593 14.082 24.043)scale(25.5979)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#00D9FF' />

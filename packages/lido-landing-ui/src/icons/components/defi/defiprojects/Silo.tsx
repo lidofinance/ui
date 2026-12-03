@@ -10,7 +10,7 @@ export const Silo = function (props: SVGProps<SVGSVGElement>) {
       <path
         fill='#000'
         fillRule='evenodd'
-        d='M43.944 17v19.01h-8.146v8.145h-2.716a13.578 13.578 0 010-27.155h10.862zm0 19.01h2.716a13.578 13.578 0 010 27.155H35.798v-19.01h8.146V36.01z'
+        d='M43.944 17v19.01h-8.146v8.145h-2.716a13.578 13.578 0 0 1 0-27.155zm0 19.01h2.716a13.578 13.578 0 0 1 0 27.155H35.798v-19.01h8.146z'
         clipRule='evenodd'
       />
       <g filter={`url(#${_id})`}>
@@ -18,7 +18,7 @@ export const Silo = function (props: SVGProps<SVGSVGElement>) {
           fill='#000'
           fillOpacity={0.2}
           fillRule='evenodd'
-          d='M44.473 17v19.01h-8.146v8.145h-2.716a13.578 13.578 0 010-27.155h10.862zm0 19.01h2.717a13.578 13.578 0 010 27.155H36.327v-19.01h8.146V36.01z'
+          d='M44.473 17v19.01h-8.146v8.145h-2.716a13.578 13.578 0 0 1 0-27.155zm0 19.01h2.717a13.578 13.578 0 0 1 0 27.155H36.327v-19.01h8.146z'
           clipRule='evenodd'
         />
       </g>

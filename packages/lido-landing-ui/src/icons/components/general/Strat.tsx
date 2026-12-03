@@ -44,7 +44,7 @@ export const Strat = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(91.835 2.97 39.455) scale(23.8812 22.6266)'
+          gradientTransform='rotate(91.835 2.97 39.455)scale(23.8812 22.6266)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#FF7D94' />
@@ -55,7 +55,7 @@ export const Strat = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(91.835 .307 42.205) scale(23.8812 22.6266)'
+          gradientTransform='rotate(91.835 .307 42.205)scale(23.8812 22.6266)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#FF7D94' />
@@ -66,7 +66,7 @@ export const Strat = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(88.457 .24 41.182) scale(22.2797)'
+          gradientTransform='rotate(88.457 .24 41.182)scale(22.2797)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#FF7D94' stopOpacity={0} />
@@ -77,7 +77,7 @@ export const Strat = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(88.457 -.38 41.117) scale(11.6703)'
+          gradientTransform='rotate(88.457 -.38 41.117)scale(11.6703)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#FF7D94' stopOpacity={0} />

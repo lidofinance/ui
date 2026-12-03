@@ -21,34 +21,34 @@ export const TokenStrEth = function (props: SVGProps<SVGSVGElement>) {
       {...props}
     >
       <path
-        d='M24 12c0 6.627-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0s12 5.373 12 12z'
+        d='M24 12c0 6.627-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0s12 5.373 12 12'
         fill={`url(#${_id})`}
       />
       <path
-        d='M12 13.524l-4.414-2.477-.12.18c-1.358 2.05-1.055 4.734.729 6.455 2.1 2.023 5.507 2.023 7.61 0 1.788-1.721 2.09-4.405.73-6.454l-.12-.181L12 13.524z'
+        d='m12 13.524-4.414-2.477-.12.18c-1.358 2.05-1.055 4.734.729 6.455 2.1 2.023 5.507 2.023 7.61 0 1.788-1.721 2.09-4.405.73-6.454l-.12-.181z'
         fill={`url(#${_id2})`}
       />
       <path
-        d='M12 13.524l-4.414-2.477-.12.18c-1.358 2.05-1.055 4.734.729 6.455 2.1 2.023 5.507 2.023 7.61 0 1.788-1.721 2.09-4.405.73-6.454l-.12-.181L12 13.524z'
+        d='m12 13.524-4.414-2.477-.12.18c-1.358 2.05-1.055 4.734.729 6.455 2.1 2.023 5.507 2.023 7.61 0 1.788-1.721 2.09-4.405.73-6.454l-.12-.181z'
         fill={`url(#${_id3})`}
       />
       <path
-        d='M12.002 18.993a4.34 4.34 0 100-8.678 4.34 4.34 0 000 8.678z'
+        d='M12.002 18.993a4.34 4.34 0 1 0 0-8.678 4.34 4.34 0 0 0 0 8.678'
         fill={`url(#${_id4})`}
       />
       <path
-        d='M12.002 18.993a4.34 4.34 0 100-8.678 4.34 4.34 0 000 8.678z'
+        d='M12.002 18.993a4.34 4.34 0 1 0 0-8.678 4.34 4.34 0 0 0 0 8.678'
         fill={`url(#${_id5})`}
         fillOpacity={0.9}
       />
       <path
-        d='M12.002 18.342a2.453 2.453 0 100-4.907 2.453 2.453 0 000 4.907z'
+        d='M12.002 18.342a2.453 2.453 0 1 0 0-4.907 2.453 2.453 0 0 0 0 4.907'
         fill={`url(#${_id6})`}
       />
       <path
         fillRule='evenodd'
         clipRule='evenodd'
-        d='M12 4.2l3.75 5.704L12 12.026 8.25 9.904 12 4.2zM9.397 9.633L12 5.675l2.603 3.958L12 11.105 9.397 9.633z'
+        d='m12 4.2 3.75 5.704L12 12.026 8.25 9.904zM9.397 9.633 12 5.675l2.603 3.958L12 11.105z'
         fill={`url(#${_id7})`}
       />
       <defs>
@@ -93,7 +93,7 @@ export const TokenStrEth = function (props: SVGProps<SVGSVGElement>) {
           cy={0}
           r={1}
           gradientUnits='userSpaceOnUse'
-          gradientTransform='rotate(90 -1.326 13.328) scale(4.33927)'
+          gradientTransform='rotate(90 -1.326 13.328)scale(4.33927)'
         >
           <stop stopColor='#23164B' />
           <stop offset={0.49} stopColor='#15105D' />
@@ -106,7 +106,7 @@ export const TokenStrEth = function (props: SVGProps<SVGSVGElement>) {
           cy={0}
           r={1}
           gradientUnits='userSpaceOnUse'
-          gradientTransform='rotate(90 .943 11.203) scale(3.75189)'
+          gradientTransform='rotate(90 .943 11.203)scale(3.75189)'
         >
           <stop offset={0.474} stopColor='#061458' />
           <stop offset={1} stopColor='#061458' stopOpacity={0} />
@@ -117,7 +117,7 @@ export const TokenStrEth = function (props: SVGProps<SVGSVGElement>) {
           cy={0}
           r={1}
           gradientUnits='userSpaceOnUse'
-          gradientTransform='rotate(90 -1.943 13.945) scale(2.45316)'
+          gradientTransform='rotate(90 -1.943 13.945)scale(2.45316)'
         >
           <stop stopColor='#BB2354' />
           <stop offset={0.557} stopColor='#CE2C65' />

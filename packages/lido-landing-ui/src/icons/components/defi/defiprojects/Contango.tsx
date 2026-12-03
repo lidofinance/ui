@@ -21,7 +21,7 @@ export const Contango = function (props: SVGProps<SVGSVGElement>) {
           height={1}
           patternContentUnits='objectBoundingBox'
         >
-          <use href={`#${_id4}`} transform='translate(-.001) scale(.0025)' />
+          <use href={`#${_id4}`} transform='translate(-.001)scale(.0025)' />
         </pattern>
         <pattern
           id={_id2}
@@ -29,7 +29,7 @@ export const Contango = function (props: SVGProps<SVGSVGElement>) {
           height={1}
           patternContentUnits='objectBoundingBox'
         >
-          <use href={`#${_id4}`} transform='translate(-.001) scale(.0025)' />
+          <use href={`#${_id4}`} transform='translate(-.001)scale(.0025)' />
         </pattern>
         <filter
           id={_id3}

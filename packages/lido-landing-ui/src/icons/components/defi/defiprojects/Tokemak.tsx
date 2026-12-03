@@ -11,14 +11,14 @@ export const Tokemak = function (props: SVGProps<SVGSVGElement>) {
         <path
           fill='#C5FD50'
           fillRule='evenodd'
-          d='M30.01 25v14h34v3h-13v13h-3V42h-34v-3h13V25h3z'
+          d='M30.01 25v14h34v3h-13v13h-3V42h-34v-3h13V25z'
           clipRule='evenodd'
         />
       </g>
       <path
         fill='#000'
         fillRule='evenodd'
-        d='M30.01 27v14h34v3h-13v13h-3V44h-34v-3h13V27h3z'
+        d='M30.01 27v14h34v3h-13v13h-3V44h-34v-3h13V27z'
         clipRule='evenodd'
       />
       <defs>

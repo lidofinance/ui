@@ -1,7 +1,8 @@
-const svgr = require('@svgr/core').default
-const svgrSvgo = require('@svgr/plugin-svgo').default
-const svgrJsx = require('@svgr/plugin-jsx').default
-const svgrPrettier = require('@svgr/plugin-prettier').default
+const { transform } = require('@svgr/core')
+const svgrSvgo = require('@svgr/plugin-svgo')
+const svgrJsx = require('@svgr/plugin-jsx')
+const svgrPrettier = require('@svgr/plugin-prettier')
+const prettierConfig = require('../../../../../.prettierrc.cjs')
 const indexTemplate = require('./template.index.cjs')
 
 const fs = require('fs/promises')
@@ -10,15 +11,33 @@ const { extname, resolve } = require('path')
 const SRC_DIR = resolve(__dirname, '../svg')
 const DEST_FILE = resolve(__dirname, '../index.tsx')
 
-const svgoConfig = {
+// svgo 3 config reproducing the former svgo 1 output: preset-default minus the
+// plugins svgo 1 did not run here (sortAttrs, removeViewBox, removeTitle,
+// removeUnknownsAndDefaults), plus the ones it ran on top (convertStyleToAttrs,
+// prefixIds, removeAttrs, removeStyleElement, removeScriptElement)
+// ids are prefixed per icon: svgo 3 shortens them to `a`, `b`..., which would
+// clash between icons on one page under a shared prefix
+const svgoConfig = (prefix) => ({
   plugins: [
-    { removeStyleElement: true },
-    { removeScriptElement: true },
-    { removeViewBox: false },
-    { removeTitle: false },
-    { removeUnknownsAndDefaults: false },
     {
-      removeAttrs: {
+      name: 'preset-default',
+      params: {
+        overrides: {
+          removeViewBox: false,
+          removeTitle: false,
+          removeUnknownsAndDefaults: false,
+          sortAttrs: false,
+        },
+      },
+    },
+    'convertStyleToAttrs',
+    {
+      name: 'prefixIds',
+      params: { prefix },
+    },
+    {
+      name: 'removeAttrs',
+      params: {
         attrs: [
           '(class|style)',
           'svg:fill',
@@ -30,9 +49,11 @@ const svgoConfig = {
         ],
       },
     },
+    'removeStyleElement',
+    'removeScriptElement',
   ],
   multipass: true,
-}
+})
 
 const upperFirst = (string) => {
   return string.charAt(0).toUpperCase() + string.slice(1)
@@ -68,14 +89,16 @@ const convertFiles = async () => {
     svgData.map(async ({ code, name }) => {
       const componentName = convertToPascalCase(name)
 
-      return await svgr(
+      return await transform(
         code,
         {
           icon: false,
           ref: true,
           svgo: true,
           typescript: true,
-          svgoConfig,
+          prettier: true,
+          prettierConfig,
+          svgoConfig: svgoConfig(componentName),
           svgProps: {
             fill: 'currentColor',
           },

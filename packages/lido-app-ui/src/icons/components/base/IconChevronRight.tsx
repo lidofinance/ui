@@ -13,7 +13,7 @@ export const IconChevronRight = (props: SVGProps<SVGSVGElement>) => {
       {...props}
     >
       <path
-        d='M12.904 9.605l.46.46-.46.46-5 5-.92-.92 4.54-4.54-4.54-4.54.92-.92 5 5z'
+        d='m12.904 9.605.46.46-.46.46-5 5-.92-.92 4.54-4.54-4.54-4.54.92-.92z'
         fill='currentColor'
       />
     </svg>

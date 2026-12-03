@@ -14,14 +14,14 @@ export const Symbiotic = function (props: SVGProps<SVGSVGElement>) {
         fillRule='evenodd'
         clipRule='evenodd'
       >
-        <path d='M21.01 22h38v4.586H25.777V42.27h30.852v4.586H21.011V22z' />
-        <path d='M59.01 58h-38v-4.743h33.25V37.029H25.387v-4.743H59.01V58z' />
+        <path d='M21.01 22h38v4.586H25.777V42.27h30.852v4.586H21.011z' />
+        <path d='M59.01 58h-38v-4.743h33.25V37.029H25.387v-4.743H59.01z' />
       </g>
       <g filter={`url(#${_id2})`} opacity={0.6}>
         <path
           fill='#C6FD63'
           fillRule='evenodd'
-          d='M59.01 22h-38v24.857h33.25v6.4H21.01V58h38V32.286H25.777v-5.7h33.235V22zM25.777 37.03v5.241h28.485V37.03H25.776z'
+          d='M59.01 22h-38v24.857h33.25v6.4H21.01V58h38V32.286H25.777v-5.7h33.235V22ZM25.777 37.03v5.241h28.485V37.03H25.776Z'
           clipRule='evenodd'
         />
       </g>

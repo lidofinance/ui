@@ -9,7 +9,7 @@ export const PendleDark = function (props: SVGProps<SVGSVGElement>) {
   return (
     <svg width={24} height={24} viewBox='0 0 24 24' fill='none' {...props}>
       <path
-        d='M12 24c6.627 0 12-5.373 12-12S18.627 0 12 0 0 5.373 0 12s5.373 12 12 12z'
+        d='M12 24c6.627 0 12-5.373 12-12S18.627 0 12 0 0 5.373 0 12s5.373 12 12 12'
         fill='#002B54'
       />
       <mask
@@ -21,13 +21,13 @@ export const PendleDark = function (props: SVGProps<SVGSVGElement>) {
         height={24}
       >
         <path
-          d='M12 24c6.627 0 12-5.373 12-12S18.627 0 12 0 0 5.373 0 12s5.373 12 12 12z'
+          d='M12 24c6.627 0 12-5.373 12-12S18.627 0 12 0 0 5.373 0 12s5.373 12 12 12'
           fill='#fff'
         />
       </mask>
       <g mask={`url(#${_id})`}>
         <path
-          d='M6.601 29.999a6.602 6.602 0 100-13.203 6.602 6.602 0 000 13.203z'
+          d='M6.601 29.999a6.602 6.602 0 1 0 0-13.203 6.602 6.602 0 0 0 0 13.203'
           fill='#fff'
         />
         <mask
@@ -41,13 +41,13 @@ export const PendleDark = function (props: SVGProps<SVGSVGElement>) {
           <path
             fillRule='evenodd'
             clipRule='evenodd'
-            d='M5.874 18.373V.68h1.472v17.693H5.874z'
+            d='M5.874 18.373V.68h1.472v17.693z'
             fill='#fff'
           />
         </mask>
         <g mask={`url(#${_id2})`}>
           <path
-            d='M24 12c0 6.627-5.373 12-12 12-6.628 0-12-5.373-12-12S5.371 0 12 0c6.627 0 12 5.373 12 12z'
+            d='M24 12c0 6.627-5.373 12-12 12-6.628 0-12-5.373-12-12S5.371 0 12 0c6.627 0 12 5.373 12 12'
             fill='#fff'
           />
         </g>

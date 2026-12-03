@@ -20,30 +20,24 @@ export const Multichain = function (props: SVGProps<SVGSVGElement>) {
   const _id = useUniqueInlineId()
   return (
     <svg width={501} height={500} viewBox='0 0 501 500' fill='none' {...props}>
-      <path
-        fill={`url(#${_id})`}
-        d='M158.233 197.468l93.159 53.252V55l-93.159 142.468z'
-      />
-      <path
-        fill={`url(#${_id2})`}
-        d='M344.395 197.468l-93.004 53.252V55l93.004 142.468z'
-      />
+      <path fill={`url(#${_id})`} d='m158.233 197.468 93.159 53.252V55z' />
+      <path fill={`url(#${_id2})`} d='m344.395 197.468-93.004 53.252V55z' />
       <path
         fill={`url(#${_id12})`}
         fillOpacity={0.6}
-        d='M344.395 197.468l-93.004 53.252V55l93.004 142.468z'
+        d='m344.395 197.468-93.004 53.252V55z'
       />
       <path
         fill={`url(#${_id3})`}
-        d='M251.391 425c73.059 0 132.285-58.879 132.285-131.509 0-27.872-8.721-53.719-23.6-74.99l-109.57 65.574-109.571-62.976c-13.797 20.763-21.829 45.645-21.829 72.392 0 72.63 59.226 131.509 132.285 131.509z'
+        d='M251.391 425c73.059 0 132.285-58.879 132.285-131.509 0-27.872-8.721-53.719-23.6-74.99l-109.57 65.574-109.571-62.976c-13.797 20.763-21.829 45.645-21.829 72.392 0 72.63 59.226 131.509 132.285 131.509'
       />
       <path
         fill={`url(#${_id4})`}
-        d='M251.391 425c73.059 0 132.285-58.879 132.285-131.509 0-27.872-8.721-53.719-23.6-74.99l-109.57 65.574-109.571-62.976c-13.797 20.763-21.829 45.645-21.829 72.392 0 72.63 59.226 131.509 132.285 131.509z'
+        d='M251.391 425c73.059 0 132.285-58.879 132.285-131.509 0-27.872-8.721-53.719-23.6-74.99l-109.57 65.574-109.571-62.976c-13.797 20.763-21.829 45.645-21.829 72.392 0 72.63 59.226 131.509 132.285 131.509'
       />
       <path
         fill={`url(#${_id5})`}
-        d='M251.391 425c73.059 0 132.285-58.879 132.285-131.509 0-27.872-8.721-53.719-23.6-74.99l-109.57 65.574-109.571-62.976c-13.797 20.763-21.829 45.645-21.829 72.392 0 72.63 59.226 131.509 132.285 131.509z'
+        d='M251.391 425c73.059 0 132.285-58.879 132.285-131.509 0-27.872-8.721-53.719-23.6-74.99l-109.57 65.574-109.571-62.976c-13.797 20.763-21.829 45.645-21.829 72.392 0 72.63 59.226 131.509 132.285 131.509'
       />
       <g opacity={0.9} transform='rotate(1.977 246.86 344.863)'>
         <ellipse
@@ -130,7 +124,7 @@ export const Multichain = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-74.42 270.633 -55.483) scale(211.359 320.55)'
+          gradientTransform='rotate(-74.42 270.633 -55.483)scale(211.359 320.55)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2238FF' />
@@ -196,7 +190,7 @@ export const Multichain = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-127.051 209.099 154.335) scale(101.962 193.946)'
+          gradientTransform='rotate(-127.051 209.099 154.335)scale(101.962 193.946)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2238FF' />
@@ -207,7 +201,7 @@ export const Multichain = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(81.053 -14.486 299.488) scale(120.576 378.894)'
+          gradientTransform='rotate(81.053 -14.486 299.488)scale(120.576 378.894)'
           gradientUnits='userSpaceOnUse'
         >
           <stop offset={0.211} stopColor='#5F5BFF' stopOpacity={0} />
@@ -218,7 +212,7 @@ export const Multichain = function (props: SVGProps<SVGSVGElement>) {
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(-128.596 195.517 143.878) scale(95.7233 184.611)'
+          gradientTransform='rotate(-128.596 195.517 143.878)scale(95.7233 184.611)'
           gradientUnits='userSpaceOnUse'
         >
           <stop stopColor='#2238FF' />
