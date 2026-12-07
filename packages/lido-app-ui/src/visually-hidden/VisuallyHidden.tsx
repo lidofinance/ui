@@ -18,7 +18,7 @@ export type VisuallyHiddenProps<E extends ElementType = never> = [E] extends [
 /** Hides content visually but keeps it in the accessibility tree. Renders a `span` (valid inside text); use `as='div'` around block content. */
 export const VisuallyHidden = polymorphic<'span', object>(
   'VisuallyHidden',
-  ({ as: Tag = 'span', className, ...rest }, ref) => (
+  ({ as: Tag = 'span', className, ...rest }: VisuallyHiddenImplProps, ref) => (
     <Tag ref={ref} className={cn(styles.root, className)} {...rest} />
   ),
 )

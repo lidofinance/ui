@@ -34,7 +34,7 @@ type GridOwnProps = {
   dataTestId?: GridDataTestId
 }
 
-type GridImplProps = HTMLAttributes<HTMLElement> &
+type GridImplProps = Omit<HTMLAttributes<HTMLElement>, keyof GridOwnProps> &
   GridOwnProps & { as?: ElementType }
 
 export type GridProps<E extends ElementType = never> = [E] extends [never]
@@ -60,7 +60,7 @@ export const Grid = polymorphic<'div', GridOwnProps>(
       style,
       dataTestId,
       ...rest
-    },
+    }: GridImplProps,
     ref,
   ) => {
     const minWidth =

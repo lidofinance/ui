@@ -20,17 +20,27 @@ type HiddenOwnProps = {
   dataTestId?: HiddenDataTestId
 }
 
-type HiddenImplProps = HTMLAttributes<HTMLElement> &
+type HiddenImplProps = Omit<HTMLAttributes<HTMLElement>, keyof HiddenOwnProps> &
   HiddenOwnProps & { as?: ElementType }
 
 export type HiddenProps<E extends ElementType = never> = [E] extends [never]
   ? HiddenImplProps
   : PolymorphicProps<E, HiddenOwnProps>
 
-/** CSS-only responsive visibility, safe for SSR. Wrapper is a `span` (valid inside text); use `as='div'` around block content. Wrapper is `display: contents` while visible. Inside a `<p>` (Typography `body`, `description`...) children must be phrasing content too: a block child closes the paragraph in server HTML and breaks hydration. */
+/** CSS-only responsive visibility, safe for SSR. Wrapper is a `span` (valid inside text); use `as='div'` around block content. Wrapper is `display: contents` while visible, so use non-semantic tags (span/div): semantic elements (li, a, button, headings) lose their role in some browsers. Inside a `<p>` (Typography `body`, `description`...) children must be phrasing content too: a block child closes the paragraph in server HTML and breaks hydration. */
 export const Hidden = polymorphic<'span', HiddenOwnProps>(
   'Hidden',
-  ({ as: Tag = 'span', below, above, className, dataTestId, ...rest }, ref) => (
+  (
+    {
+      as: Tag = 'span',
+      below,
+      above,
+      className,
+      dataTestId,
+      ...rest
+    }: HiddenImplProps,
+    ref,
+  ) => (
     <Tag
       ref={ref}
       className={cn(

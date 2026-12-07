@@ -40,7 +40,10 @@ type MessageBoxOwnProps = {
   dataTestId?: MessageBoxDataTestId
 }
 
-type MessageBoxImplProps = HTMLAttributes<HTMLElement> &
+type MessageBoxImplProps = Omit<
+  HTMLAttributes<HTMLElement>,
+  keyof MessageBoxOwnProps
+> &
   MessageBoxOwnProps & { as?: ElementType }
 
 export type MessageBoxProps<E extends ElementType = never> = [E] extends [never]
@@ -61,7 +64,7 @@ export const MessageBox = polymorphic<'div', MessageBoxOwnProps>(
       children,
       dataTestId,
       ...rest
-    },
+    }: MessageBoxImplProps,
     ref,
   ) => {
     const Icon = variantIcons[variant]

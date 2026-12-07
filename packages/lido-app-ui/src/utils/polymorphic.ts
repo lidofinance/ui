@@ -28,7 +28,7 @@ export type PolymorphicComponent<D extends ElementType, P> = (<
       P & { as?: ElementType; ref?: Ref<HTMLElement> },
   ) => ReactElement | null) & { displayName?: string }
 
-/** `forwardRef` that types the result by its `as` prop; keep the default tag in the render's `as: Tag = 'div'`. */
+/** `forwardRef` that types the result by its `as` prop; keep the default tag in the render's `as: Tag = 'div'`. Annotate the render's props with an in-file `Omit<HTMLAttributes<HTMLElement>, keyof Own> & Own` alias: react-docgen can't resolve a shared generic one. */
 export const polymorphic = <D extends ElementType, P>(
   displayName: string,
   render: ForwardRefRenderFunction<

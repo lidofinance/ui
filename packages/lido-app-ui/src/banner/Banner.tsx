@@ -47,7 +47,7 @@ export const Banner = polymorphic<'div', BannerOwnProps>(
       className,
       dataTestId,
       ...rest
-    },
+    }: BannerImplProps,
     ref,
   ) => (
     <Tag

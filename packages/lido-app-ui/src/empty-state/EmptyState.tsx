@@ -48,7 +48,7 @@ export const EmptyState = polymorphic<'div', EmptyStateOwnProps>(
       className,
       dataTestId,
       ...rest
-    },
+    }: EmptyStateImplProps,
     ref,
   ) => (
     <Tag

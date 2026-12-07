@@ -45,7 +45,10 @@ type StatItemOwnProps = {
   dataTestId?: StatItemDataTestId
 }
 
-type StatItemImplProps = HTMLAttributes<HTMLElement> &
+type StatItemImplProps = Omit<
+  HTMLAttributes<HTMLElement>,
+  keyof StatItemOwnProps
+> &
   StatItemOwnProps & { as?: ElementType }
 
 export type StatItemProps<E extends ElementType = never> = [E] extends [never]
@@ -71,7 +74,7 @@ export const StatItem = polymorphic<'div', StatItemOwnProps>(
       className,
       dataTestId,
       ...rest
-    },
+    }: StatItemImplProps,
     ref,
   ) => (
     <Tag

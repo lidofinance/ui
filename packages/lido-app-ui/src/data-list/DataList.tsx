@@ -39,7 +39,7 @@ export const DataList = polymorphic<'div', DataListOwnProps>(
       flush = false,
       dataTestId,
       ...rest
-    },
+    }: DataListImplProps,
     ref,
   ) => (
     <Tag

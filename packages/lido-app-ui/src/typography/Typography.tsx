@@ -61,7 +61,10 @@ type TypographyOwnProps = {
   dataTestId?: TypographyDataTestId
 }
 
-type TypographyImplProps = Omit<HTMLAttributes<HTMLElement>, 'color'> &
+type TypographyImplProps = Omit<
+  HTMLAttributes<HTMLElement>,
+  keyof TypographyOwnProps
+> &
   TypographyOwnProps & {
     /** Overrides the rendered tag or component without changing the style. */
     as?: ElementType
@@ -106,7 +109,7 @@ export const Typography = polymorphic<'p', TypographyOwnProps>(
       children,
       dataTestId,
       ...rest
-    },
+    }: TypographyImplProps,
     ref,
   ) => {
     const resolved = resolveVariant(variant)

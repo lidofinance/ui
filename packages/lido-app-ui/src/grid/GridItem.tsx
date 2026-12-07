@@ -20,7 +20,10 @@ type GridItemOwnProps = {
   dataTestId?: GridItemDataTestId
 }
 
-type GridItemImplProps = HTMLAttributes<HTMLElement> &
+type GridItemImplProps = Omit<
+  HTMLAttributes<HTMLElement>,
+  keyof GridItemOwnProps
+> &
   GridItemOwnProps & { as?: ElementType }
 
 export type GridItemProps<E extends ElementType = never> = [E] extends [never]
@@ -42,7 +45,7 @@ export const GridItem = polymorphic<'div', GridItemOwnProps>(
       style,
       dataTestId,
       ...rest
-    },
+    }: GridItemImplProps,
     ref,
   ) => {
     return (

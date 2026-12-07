@@ -66,7 +66,7 @@ type StackOwnProps = {
   dataTestId?: StackDataTestId
 }
 
-type StackImplProps = HTMLAttributes<HTMLElement> &
+type StackImplProps = Omit<HTMLAttributes<HTMLElement>, keyof StackOwnProps> &
   StackOwnProps & { as?: ElementType }
 
 export type StackProps<E extends ElementType = never> = [E] extends [never]
@@ -92,7 +92,7 @@ export const Stack = polymorphic<'div', StackOwnProps>(
       style,
       dataTestId,
       ...rest
-    },
+    }: StackImplProps,
     ref,
   ) => (
     <Component

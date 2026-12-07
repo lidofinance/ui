@@ -34,7 +34,7 @@ type CardOwnProps = {
   dataTestId?: CardDataTestId
 }
 
-type CardImplProps = HTMLAttributes<HTMLElement> &
+type CardImplProps = Omit<HTMLAttributes<HTMLElement>, keyof CardOwnProps> &
   CardOwnProps & { as?: ElementType }
 
 export type CardProps<E extends ElementType = never> = [E] extends [never]
@@ -57,7 +57,7 @@ export const Card = polymorphic<'div', CardOwnProps>(
       children,
       dataTestId,
       ...rest
-    },
+    }: CardImplProps,
     ref,
   ) => (
     <Tag
