@@ -1,10 +1,10 @@
-import { forwardRef, type ElementType, type HTMLAttributes } from 'react'
+import type { ElementType, HTMLAttributes } from 'react'
 
 import cn from 'classnames'
 
 import {
   responsiveVars,
-  type PolymorphicComponent,
+  polymorphic,
   type PolymorphicProps,
   type Responsive,
 } from '../utils'
@@ -31,7 +31,8 @@ const spanToCss = (span: number | 'full') =>
   span === 'full' ? '1 / -1' : `span ${span} / span ${span}`
 
 /** Grid child that can span columns or sit in a named area. */
-export const GridItem = forwardRef<HTMLElement, GridItemImplProps>(
+export const GridItem = polymorphic<'div', GridItemOwnProps>(
+  'GridItem',
   (
     {
       as: Component = 'div',
@@ -58,6 +59,4 @@ export const GridItem = forwardRef<HTMLElement, GridItemImplProps>(
       />
     )
   },
-) as PolymorphicComponent<'div', GridItemOwnProps>
-
-GridItem.displayName = 'GridItem'
+)

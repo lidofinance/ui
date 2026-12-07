@@ -10,4 +10,16 @@ describe('VisuallyHidden', () => {
     render(<VisuallyHidden ref={ref}>10 of 15</VisuallyHidden>)
     expect(screen.getByText('10 of 15')).toBe(ref.current)
   })
+
+  it('renders the `as` element and forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+    render(
+      <VisuallyHidden as='div' ref={ref} data-testid='r'>
+        x
+      </VisuallyHidden>,
+    )
+    const el = screen.getByTestId('r')
+    expect(el.tagName).toBe('DIV')
+    expect(ref.current).toBe(el)
+  })
 })

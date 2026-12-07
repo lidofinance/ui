@@ -1,16 +1,24 @@
-import { forwardRef, type HTMLAttributes } from 'react'
+import type { ElementType, HTMLAttributes } from 'react'
 
 import cn from 'classnames'
 
+import { polymorphic, type PolymorphicProps } from '../utils'
 import styles from './VisuallyHidden.module.css'
 
-export type VisuallyHiddenProps = HTMLAttributes<HTMLSpanElement>
+type VisuallyHiddenImplProps = HTMLAttributes<HTMLElement> & {
+  as?: ElementType
+}
 
-/** Hides content visually but keeps it in the accessibility tree. */
-export const VisuallyHidden = forwardRef<HTMLSpanElement, VisuallyHiddenProps>(
-  ({ className, ...rest }, ref) => (
-    <span ref={ref} className={cn(styles.root, className)} {...rest} />
+export type VisuallyHiddenProps<E extends ElementType = never> = [E] extends [
+  never,
+]
+  ? VisuallyHiddenImplProps
+  : PolymorphicProps<E, object>
+
+/** Hides content visually but keeps it in the accessibility tree. Renders a `span` (valid inside text); use `as='div'` around block content. */
+export const VisuallyHidden = polymorphic<'span', object>(
+  'VisuallyHidden',
+  ({ as: Tag = 'span', className, ...rest }, ref) => (
+    <Tag ref={ref} className={cn(styles.root, className)} {...rest} />
   ),
 )
-
-VisuallyHidden.displayName = 'VisuallyHidden'

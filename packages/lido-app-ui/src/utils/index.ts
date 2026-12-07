@@ -13,6 +13,7 @@ export {
   upQuery,
 } from './breakpoints'
 export type { Breakpoint } from './breakpoints'
+export { polymorphic } from './polymorphic'
 export type { PolymorphicComponent, PolymorphicProps } from './polymorphic'
 export {
   capitalize,

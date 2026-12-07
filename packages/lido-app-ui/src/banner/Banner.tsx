@@ -1,8 +1,9 @@
-import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import type { ElementType, HTMLAttributes, ReactNode } from 'react'
 
 import type { MessageBoxVariant } from '../message-box'
 import cn from 'classnames'
 
+import { polymorphic, type PolymorphicProps } from '../utils'
 import styles from './Banner.module.css'
 
 export type BannerDataTestId = {
@@ -15,7 +16,7 @@ export type BannerDataTestId = {
 
 export type BannerVariant = MessageBoxVariant
 
-export type BannerProps = Omit<ComponentPropsWithoutRef<'div'>, 'title'> & {
+type BannerOwnProps = {
   /** `default` neutral, `info` blue, `warning` orange, `error` red, `success` green. */
   variant?: BannerVariant
   icon?: ReactNode
@@ -25,50 +26,63 @@ export type BannerProps = Omit<ComponentPropsWithoutRef<'div'>, 'title'> & {
   dataTestId?: BannerDataTestId
 }
 
-/** Compact card row: icon, title and description, with an optional `action` slot on the right (usually a `Button`). Needs a definite-width parent (it fills it). */
-export const Banner = ({
-  variant = 'default',
-  icon,
-  title,
-  description,
-  action,
-  className,
-  dataTestId,
-  ...rest
-}: BannerProps) => (
-  <div
-    className={cn(styles.banner, styles[variant], className)}
-    data-testid={dataTestId?.root}
-    {...rest}
-  >
-    <div className={styles.inner}>
-      <div className={styles.content}>
-        {icon ? (
-          <span className={styles.icon} data-testid={dataTestId?.icon}>
-            {icon}
-          </span>
-        ) : null}
-        <div className={styles.text}>
-          <p className={styles.title} data-testid={dataTestId?.title}>
-            {title}
-          </p>
-          {description ? (
-            <p
-              className={styles.description}
-              data-testid={dataTestId?.description}
-            >
-              {description}
-            </p>
-          ) : null}
-        </div>
-      </div>
-      {action ? (
-        <div className={styles.action} data-testid={dataTestId?.action}>
-          {action}
-        </div>
-      ) : null}
-    </div>
-  </div>
-)
+type BannerImplProps = Omit<HTMLAttributes<HTMLElement>, keyof BannerOwnProps> &
+  BannerOwnProps & { as?: ElementType }
 
-Banner.displayName = 'Banner'
+export type BannerProps<E extends ElementType = never> = [E] extends [never]
+  ? BannerImplProps
+  : PolymorphicProps<E, BannerOwnProps>
+
+/** Compact card row: icon, title and description, with an optional `action` slot on the right (usually a `Button`). Needs a definite-width parent (it fills it). */
+export const Banner = polymorphic<'div', BannerOwnProps>(
+  'Banner',
+  (
+    {
+      as: Tag = 'div',
+      variant = 'default',
+      icon,
+      title,
+      description,
+      action,
+      className,
+      dataTestId,
+      ...rest
+    },
+    ref,
+  ) => (
+    <Tag
+      ref={ref}
+      className={cn(styles.banner, styles[variant], className)}
+      data-testid={dataTestId?.root}
+      {...rest}
+    >
+      <div className={styles.inner}>
+        <div className={styles.content}>
+          {icon ? (
+            <span className={styles.icon} data-testid={dataTestId?.icon}>
+              {icon}
+            </span>
+          ) : null}
+          <div className={styles.text}>
+            <p className={styles.title} data-testid={dataTestId?.title}>
+              {title}
+            </p>
+            {description ? (
+              <p
+                className={styles.description}
+                data-testid={dataTestId?.description}
+              >
+                {description}
+              </p>
+            ) : null}
+          </div>
+        </div>
+        {action ? (
+          <div className={styles.action} data-testid={dataTestId?.action}>
+            {action}
+          </div>
+        ) : null}
+      </div>
+    </Tag>
+  ),
+)

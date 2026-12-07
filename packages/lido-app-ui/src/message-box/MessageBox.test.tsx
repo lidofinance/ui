@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
@@ -36,5 +37,17 @@ describe('MessageBox', () => {
   it('omits the action wrapper by default', () => {
     render(<MessageBox dataTestId={{ action: 'act' }}>Body</MessageBox>)
     expect(screen.queryByTestId('act')).toBeNull()
+  })
+
+  it('renders the `as` element and forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+    render(
+      <MessageBox as='aside' ref={ref} data-testid='r'>
+        x
+      </MessageBox>,
+    )
+    const el = screen.getByTestId('r')
+    expect(el.tagName).toBe('ASIDE')
+    expect(ref.current).toBe(el)
   })
 })

@@ -1,10 +1,12 @@
-import type {
-  ComponentPropsWithoutRef,
-  HTMLAttributes,
-  ComponentPropsWithRef,
-  ElementType,
-  ReactElement,
-  Ref,
+import {
+  forwardRef,
+  type ComponentPropsWithoutRef,
+  type ForwardRefRenderFunction,
+  type HTMLAttributes,
+  type ComponentPropsWithRef,
+  type ElementType,
+  type ReactElement,
+  type Ref,
 } from 'react'
 
 /** Own props plus `as` and the props of the rendered element or component. */
@@ -22,6 +24,19 @@ export type PolymorphicComponent<D extends ElementType, P> = (<
   },
 ) => ReactElement | null) &
   ((
-    props: HTMLAttributes<HTMLElement> &
+    props: Omit<HTMLAttributes<HTMLElement>, keyof P> &
       P & { as?: ElementType; ref?: Ref<HTMLElement> },
   ) => ReactElement | null) & { displayName?: string }
+
+/** `forwardRef` that types the result by its `as` prop; keep the default tag in the render's `as: Tag = 'div'`. */
+export const polymorphic = <D extends ElementType, P>(
+  displayName: string,
+  render: ForwardRefRenderFunction<
+    HTMLElement,
+    Omit<HTMLAttributes<HTMLElement>, keyof P> & P & { as?: ElementType }
+  >,
+) => {
+  const component = forwardRef(render)
+  component.displayName = displayName
+  return component as unknown as PolymorphicComponent<D, P>
+}

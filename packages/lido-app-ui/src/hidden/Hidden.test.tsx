@@ -51,4 +51,16 @@ describe('Hidden', () => {
     render(<Hidden dataTestId={{ root: 'r' }}>Content</Hidden>)
     expect(screen.getByTestId('r')).toHaveTextContent('Content')
   })
+
+  it('renders the `as` element and forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+    render(
+      <Hidden as='section' ref={ref} data-testid='r'>
+        x
+      </Hidden>,
+    )
+    const el = screen.getByTestId('r')
+    expect(el.tagName).toBe('SECTION')
+    expect(ref.current).toBe(el)
+  })
 })

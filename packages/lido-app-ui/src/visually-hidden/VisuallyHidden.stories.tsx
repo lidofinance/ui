@@ -47,3 +47,21 @@ export const MutedTotal: Story = {
     },
   },
 }
+
+export const BlockContent: Story = {
+  render: () => (
+    <VisuallyHidden as='div'>
+      <h2>Staking summary</h2>
+      <p>Screen reader only heading and intro for the section below.</p>
+    </VisuallyHidden>
+  ),
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          'Renders a `span` by default; use `as="div"` around block content such as headings and paragraphs.',
+      },
+    },
+  },
+}

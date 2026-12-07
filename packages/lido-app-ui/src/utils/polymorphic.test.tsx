@@ -9,7 +9,16 @@ import {
 import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
 
-import { Grid, GridItem, Stack, type GridAlign, type StackProps } from '..'
+import {
+  Card,
+  Grid,
+  GridItem,
+  H1,
+  Stack,
+  Typography,
+  type GridAlign,
+  type StackProps,
+} from '..'
 
 describe('polymorphic layout components', () => {
   it('accepts element-specific props for the `as` element', () => {
@@ -99,5 +108,26 @@ describe('polymorphic layout components', () => {
     )
     expect(excess).toBeDefined()
     expect(Object.keys(aligns)).toHaveLength(4)
+  })
+
+  it('types content components by their `as` element', () => {
+    const ref: RefObject<HTMLAnchorElement> = createRef()
+    render(
+      <>
+        <Card as='a' href='/card' ref={ref}>
+          card
+        </Card>
+        <Typography as='label' htmlFor='f'>
+          label
+        </Typography>
+        <H1 as='span'>h1</H1>
+      </>,
+    )
+    // @ts-expect-error href belongs to anchors, not the default div
+    void (<Card href='/x' />)
+    // @ts-expect-error unknown variant
+    void (<Typography variant='nope' />)
+    expect(ref.current).toBeInstanceOf(HTMLAnchorElement)
+    expect(screen.getByText('label')).toHaveAttribute('for', 'f')
   })
 })
