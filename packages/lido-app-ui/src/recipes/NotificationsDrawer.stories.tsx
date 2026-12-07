@@ -32,6 +32,10 @@ const meta: Meta = {
   title: 'Recipes/Notifications Drawer',
   tags: ['autodocs'],
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5162-2598',
+    },
     layout: 'fullscreen',
     storyBackground: 'page',
     docs: {

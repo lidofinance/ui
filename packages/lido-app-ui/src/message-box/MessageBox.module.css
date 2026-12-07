@@ -1,8 +1,6 @@
 .box {
   --local-bg: var(--lido-app-ui-color-tint-neutral);
   --local-icon-color: var(--lido-app-ui-color-icons-secondary);
-  --local-headline-color: var(--lido-app-ui-color-text-default);
-  --local-description-color: var(--lido-app-ui-color-text-secondary);
 
   container-type: inline-size;
   display: flex;
@@ -37,6 +35,11 @@
   min-width: 0;
 }
 
+.bottom {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .action {
   flex-shrink: 0;
 }
@@ -59,39 +62,31 @@
 .headline {
   @mixin font-body-semibold;
 
-  color: var(--local-headline-color);
+  color: var(--lido-app-ui-color-text-default);
 }
 
 .description {
   @mixin font-body;
 
-  color: var(--local-description-color);
+  color: var(--lido-app-ui-color-text-secondary);
 }
 
 .info {
   --local-bg: var(--lido-app-ui-color-tint-info);
   --local-icon-color: var(--lido-app-ui-color-icons-info);
-  --local-headline-color: var(--lido-app-ui-color-text-info);
-  --local-description-color: var(--lido-app-ui-color-text-info);
 }
 
 .warning {
   --local-bg: var(--lido-app-ui-color-tint-warning);
   --local-icon-color: var(--lido-app-ui-color-icons-warning);
-  --local-headline-color: var(--lido-app-ui-color-text-warning);
-  --local-description-color: var(--lido-app-ui-color-text-warning);
 }
 
 .error {
   --local-bg: var(--lido-app-ui-color-tint-error);
   --local-icon-color: var(--lido-app-ui-color-icons-error);
-  --local-headline-color: var(--lido-app-ui-color-text-error);
-  --local-description-color: var(--lido-app-ui-color-text-error);
 }
 
 .success {
   --local-bg: var(--lido-app-ui-color-tint-success);
   --local-icon-color: var(--lido-app-ui-color-icons-success);
-  --local-headline-color: var(--lido-app-ui-color-text-success);
-  --local-description-color: var(--lido-app-ui-color-text-success);
 }

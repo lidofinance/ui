@@ -429,7 +429,7 @@
   --lido-app-ui-color-icons-success: var(--lido-app-ui-palette-green-400);
   --lido-app-ui-color-icons-warning: var(--lido-app-ui-palette-orange-400);
   --lido-app-ui-color-icons-error: var(--lido-app-ui-palette-red-400);
-  --lido-app-ui-color-icons-info: var(--lido-app-ui-palette-purple-600);
+  --lido-app-ui-color-icons-info: var(--lido-app-ui-palette-purple-400);
   --lido-app-ui-color-icons-inverse: var(--lido-app-ui-palette-black-a900);
   --lido-app-ui-color-icons-disabled: var(--lido-app-ui-palette-white-a300);
 

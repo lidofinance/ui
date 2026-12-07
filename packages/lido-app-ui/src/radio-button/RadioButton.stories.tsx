@@ -7,6 +7,12 @@ import { RadioButton } from '.'
 const meta: Meta<typeof RadioButton> = {
   title: 'Inputs & Controls/RadioButton',
   component: RadioButton,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=1725-3700',
+    },
+  },
   args: {
     label: 'Option',
   },

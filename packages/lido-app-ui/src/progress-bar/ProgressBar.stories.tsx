@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react'
 
+import { StoryContainer, StorySection } from '../../.storybook/components'
 import { Button } from '../button'
 import { StatItem } from '../stat-item'
 import { Body } from '../typography'
@@ -200,10 +201,43 @@ export const WithLegend: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={{ width: 320, display: 'grid', gap: 16 }}>
-      <ProgressBar aria-label='Usage' value={70} size='default' />
-      <ProgressBar aria-label='Usage' value={70} size='small' />
-    </div>
+    <StoryContainer gap={24} style={{ width: 320 }}>
+      <StorySection title='Default (8px)' row={false}>
+        <ProgressBar aria-label='Usage' value={70} size='default' />
+      </StorySection>
+      <StorySection title='Large (16px)' row={false}>
+        <ProgressBar aria-label='Usage' value={70} size='large' />
+      </StorySection>
+      <StorySection title='Large, segments + limit' row={false}>
+        <ProgressBar
+          aria-label='Usage'
+          max={100}
+          limit={50}
+          overLimit={false}
+          size='large'
+          segments={[
+            { value: 40, color: 'success' },
+            { value: 30, color: 'info' },
+          ]}
+        />
+      </StorySection>
+      <StorySection title='Large, over limit' row={false}>
+        <ProgressBar
+          aria-label='Usage'
+          max={100}
+          limit={60}
+          size='large'
+          segments={[{ value: 85, color: 'active' }]}
+        />
+      </StorySection>
+      <StorySection title='Small (4px, legacy)' row={false}>
+        <ProgressBar
+          aria-label='Usage (deprecated small)'
+          value={70}
+          size='small'
+        />
+      </StorySection>
+    </StoryContainer>
   ),
   parameters: { controls: { disable: true } },
 }

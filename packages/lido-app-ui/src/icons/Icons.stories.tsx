@@ -10,6 +10,10 @@ import * as wallets from './components/wallets'
 const meta: Meta = {
   title: 'Foundations/Icons',
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=1604-5610',
+    },
     layout: 'padded',
     docs: {
       description: {

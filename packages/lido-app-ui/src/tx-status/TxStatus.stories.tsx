@@ -26,6 +26,10 @@ const meta: Meta<typeof TxStatus> = {
     },
   },
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4856-999',
+    },
     layout: 'padded',
   },
 }

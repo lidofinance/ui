@@ -55,7 +55,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       loading,
       readOnly,
       disabled,
-      rows = 3,
+      rows = 2,
       className,
       id,
       value,

@@ -17,6 +17,12 @@ const items: SegmentItem[] = [
 const meta: Meta<typeof SegmentedControl> = {
   title: 'Navigation/SegmentedControl',
   component: SegmentedControl,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4008-11488',
+    },
+  },
   args: {
     items,
     value: 'supply',
@@ -50,17 +56,31 @@ export const Variants: Story = {
   render: function Render() {
     const [value, setValue] = useState('supply')
     const [disabledValue, setDisabledValue] = useState('supply')
+    const [ghostValue, setGhostValue] = useState('supply')
+    const [ghostDisabledValue, setGhostDisabledValue] = useState('supply')
 
     return (
       <StoryContainer>
-        <StorySection title='default'>
+        <StorySection title='Default'>
           <SegmentedControl items={items} value={value} onChange={setValue} />
-        </StorySection>
-        <StorySection title='with disabled item'>
           <SegmentedControl
             items={itemsWithDisabled}
             value={disabledValue}
             onChange={setDisabledValue}
+          />
+        </StorySection>
+        <StorySection title='Ghost'>
+          <SegmentedControl
+            variant='ghost'
+            items={items}
+            value={ghostValue}
+            onChange={setGhostValue}
+          />
+          <SegmentedControl
+            variant='ghost'
+            items={itemsWithDisabled}
+            value={ghostDisabledValue}
+            onChange={setGhostDisabledValue}
           />
         </StorySection>
       </StoryContainer>
@@ -71,7 +91,7 @@ export const Variants: Story = {
     docs: {
       description: {
         story:
-          'The grey track, plus a bar with an unavailable segment. A disabled item stays visible but cannot take focus.',
+          'Default has a grey track; ghost has no track or border and the active pill uses the pressed surface tone. Each variant is shown plain and with an unavailable segment, which stays visible but cannot take focus.',
       },
     },
   },

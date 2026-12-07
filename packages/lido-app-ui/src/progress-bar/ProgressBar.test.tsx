@@ -36,6 +36,11 @@ describe('ProgressBarLegendMark', () => {
 })
 
 describe('ProgressBar', () => {
+  it('applies the large class for size large', () => {
+    render(<ProgressBar value={50} size='large' />)
+    expect(screen.getByRole('progressbar')).toHaveClass(barStyles.large)
+  })
+
   it('does not hatch past the limit with overLimit=false', () => {
     const { container } = render(
       <ProgressBar value={80} max={100} limit={50} overLimit={false} />,
@@ -189,7 +194,7 @@ describe('dataTestId and refs', () => {
   it('rounds the trailing end of a single value fill', () => {
     const { container } = render(<ProgressBar value={40} />)
     expect(container.querySelector('span')?.getAttribute('style')).toContain(
-      'round 0 9999px 9999px 0',
+      'round 0 var(--local-radius) var(--local-radius) 0',
     )
   })
 })

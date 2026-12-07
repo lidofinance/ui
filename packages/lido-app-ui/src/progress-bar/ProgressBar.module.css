@@ -1,4 +1,6 @@
 .track {
+  --local-radius: var(--lido-app-ui-border-radius-pill);
+
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -11,7 +13,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: var(--lido-app-ui-border-radius-pill);
+  border-radius: var(--local-radius);
   background-color: var(--lido-app-ui-color-background-progress-track);
 }
 
@@ -21,6 +23,12 @@
 
 .small {
   height: 4px;
+}
+
+.large {
+  --local-radius: var(--lido-app-ui-border-radius-xs);
+
+  height: 16px;
 }
 
 /* Layered and revealed with clip-path: no layout work, no remounts, stripes stay fixed to the track. */
@@ -73,15 +81,15 @@
     var(--lido-app-ui-color-background-disabled) 0,
     var(--lido-app-ui-color-background-disabled) 4px,
     transparent 4px,
-    transparent 9px
+    transparent 8px
   );
 }
 
 .limitMarker {
   position: absolute;
   z-index: 1;
-  top: -4px;
-  bottom: -4px;
+  top: -5px;
+  bottom: -5px;
   left: 0;
   box-sizing: border-box;
   width: 4px;

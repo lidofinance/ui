@@ -7,6 +7,10 @@ import { cell, code, Note, Table, useTokenValue } from './storyFixtures'
 const meta: Meta = {
   title: 'Foundations/Elevation',
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5766-2700',
+    },
     layout: 'padded',
     controls: { disable: true },
     docs: {

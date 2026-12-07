@@ -1,7 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
-import { ContainerWidths, StoryContainer } from '../../.storybook/components'
+import {
+  ContainerWidths,
+  StoryContainer,
+  StorySection,
+} from '../../.storybook/components'
 import { Button } from '../button'
+import { IconArrowRight } from '../icons'
+import { TextLink } from '../text-link'
 import { MessageBox } from '.'
 
 const meta: Meta<typeof MessageBox> = {
@@ -20,6 +26,16 @@ const meta: Meta<typeof MessageBox> = {
     },
     icon: {
       control: { type: 'boolean' },
+    },
+    actionPlacement: {
+      options: ['end', 'bottom'],
+      control: { type: 'inline-radio' },
+    },
+  },
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4008-11181',
     },
   },
 }
@@ -73,11 +89,6 @@ export const WithoutHeadline: Story = {
   },
 }
 
-const design = {
-  type: 'figma',
-  url: 'https://www.figma.com/design/9q8Bp7XHM2XGipfpLI63s1/?node-id=748-119174',
-}
-
 export const WithAction: Story = {
   args: {
     variant: 'info',
@@ -107,7 +118,79 @@ export const WithAction: Story = {
       />
     </StoryContainer>
   ),
-  parameters: { design },
+}
+
+export const WithLink: Story = {
+  args: {
+    variant: 'info',
+    icon: true,
+    actionPlacement: 'bottom',
+    headline: 'Your funds are protected',
+    children:
+      'Collateral is held in an audited vault and can be withdrawn at any time.',
+    action: (
+      <TextLink href='https://lido.fi' icon={<IconArrowRight />}>
+        See details
+      </TextLink>
+    ),
+  },
+  render: (args) => (
+    <StoryContainer gap={16} style={{ maxWidth: 520 }}>
+      <MessageBox {...args} />
+    </StoryContainer>
+  ),
+}
+
+export const ActionPlacement: Story = {
+  render: () => {
+    const content = {
+      variant: 'info' as const,
+      icon: true,
+      headline: 'Your funds are protected',
+      children:
+        'Collateral is held in an audited vault and can be withdrawn at any time.',
+    }
+    const placements = ['end', 'bottom'] as const
+    return (
+      <StoryContainer style={{ maxWidth: 520 }}>
+        {placements.map((placement) => (
+          <StorySection
+            key={placement}
+            title={`actionPlacement='${placement}'`}
+            row={false}
+          >
+            <MessageBox
+              {...content}
+              actionPlacement={placement}
+              action={
+                <Button size='small' variant='primary'>
+                  View
+                </Button>
+              }
+            />
+            <MessageBox
+              {...content}
+              actionPlacement={placement}
+              action={
+                <TextLink href='https://lido.fi' icon={<IconArrowRight />}>
+                  See details
+                </TextLink>
+              }
+            />
+          </StorySection>
+        ))}
+      </StoryContainer>
+    )
+  },
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          '`end` puts the action beside the text; `bottom` stacks it under the text. Both accept a Button or a link.',
+      },
+    },
+  },
 }
 
 export const NarrowWithAction: Story = {
@@ -117,5 +200,4 @@ export const NarrowWithAction: Story = {
       <MessageBox {...args} />
     </ContainerWidths>
   ),
-  parameters: { design },
 }

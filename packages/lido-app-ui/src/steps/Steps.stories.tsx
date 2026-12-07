@@ -25,6 +25,10 @@ const meta: Meta<typeof Steps> = {
     onStepClick: { control: false },
   },
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5165-5316',
+    },
     docs: {
       description: {
         component:

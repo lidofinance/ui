@@ -1,13 +1,15 @@
 .segmentedControlCard {
   --local-stack-at-outer: calc(var(--local-count) * 216px + 4px);
-  --local-stack-at: calc(var(--local-stack-at-outer) - 10px);
+  --local-stack-at: calc(var(--local-stack-at-outer) - 8px);
 
   position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   box-sizing: border-box;
-  padding: 4px;
+
+  /* Figma inside stroke: 4px tab inset = 3px padding + 1px border */
+  padding: 3px;
   border: 1px solid var(--lido-app-ui-color-border-default);
   border-radius: var(--lido-app-ui-border-radius-lg);
   background-color: var(--lido-app-ui-color-background-default);
@@ -37,7 +39,7 @@
   }
 }
 
-/* All cards stack together below the outer threshold (default count * 216px + 4px; 10px is padding + border): flex-basis is huge below it (forcing a wrap), 0 above it */
+/* All cards stack together below the outer threshold (default count * 216px + 4px; 8px is 2 * (padding + border)): flex-basis is huge below it (forcing a wrap), 0 above it */
 .segmentedControlCard > [role='tab'] {
   flex: 1 1 calc((var(--local-stack-at) - 100%) * 999);
 }

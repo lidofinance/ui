@@ -16,6 +16,12 @@ const TOKENS: TokenIconSymbol[] = [
 const meta: Meta<typeof TokenIcon> = {
   title: 'Foundations/TokenIcon',
   component: TokenIcon,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=6071-6105',
+    },
+  },
   args: {
     token: 'stETH',
   },

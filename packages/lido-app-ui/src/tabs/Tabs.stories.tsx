@@ -17,6 +17,12 @@ const items: TabItem[] = [
 const meta: Meta<typeof Tabs> = {
   title: 'Navigation/Tabs',
   component: Tabs,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4253-35048',
+    },
+  },
   args: {
     items,
     value: 'overview',

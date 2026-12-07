@@ -12,6 +12,7 @@ export type TextLinkSize = 'body' | 'inherit'
 export type TextLinkDataTestId = {
   root?: string
   icon?: string
+  iconLeft?: string
 }
 
 type TextLinkOwnProps = {
@@ -21,6 +22,8 @@ type TextLinkOwnProps = {
   size?: TextLinkSize
   /** Trailing icon (e.g. arrow). */
   icon?: ReactNode
+  /** Leading icon (e.g. back arrow). */
+  iconLeft?: ReactNode
   /** Link: drops the href and blocks clicks and keyboard focus. Button: native `disabled`. */
   disabled?: boolean
   dataTestId?: TextLinkDataTestId
@@ -38,6 +41,7 @@ export const TextLink = forwardRef<
       variant = 'primary',
       size = 'body',
       icon,
+      iconLeft,
       disabled = false,
       className,
       children,
@@ -52,13 +56,22 @@ export const TextLink = forwardRef<
         styles.link,
         styles[variant],
         styles[size],
-        icon != null && styles.withIcon,
+        (icon != null || iconLeft != null) && styles.withIcon,
         className,
       )}
       disabled={disabled}
       data-testid={dataTestId?.root}
       {...rest}
     >
+      {iconLeft != null ? (
+        <span
+          className={styles.icon}
+          aria-hidden='true'
+          data-testid={dataTestId?.iconLeft}
+        >
+          {iconLeft}
+        </span>
+      ) : null}
       {children}
       {icon != null ? (
         <span

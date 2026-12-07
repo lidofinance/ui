@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 
+import { StoryContainer, StorySection } from '../../.storybook/components'
 import { IconLightning } from '../icons'
 import { NavLink } from './NavLink'
 
@@ -56,4 +58,57 @@ export const WithIcons: Story = {
       <NavLink href='https://lido.fi'>Swap</NavLink>
     </nav>
   ),
+}
+
+export const WithChevron: Story = {
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          'The chevron points up while the item is `active` or `aria-expanded`; use it for items that open a dropdown.',
+      },
+    },
+  },
+  render: function Render() {
+    const [open, setOpen] = useState(true)
+    return (
+      <StoryContainer gap={24}>
+        <StorySection title='Default' row>
+          <NavLink href='#' chevron>
+            More
+          </NavLink>
+        </StorySection>
+        <StorySection title='Active' row>
+          <NavLink href='#' chevron active>
+            More
+          </NavLink>
+        </StorySection>
+        <StorySection title='Expanded (click to toggle)' row>
+          <NavLink
+            href='#'
+            chevron
+            aria-expanded={open}
+            onClick={(e) => {
+              e.preventDefault()
+              setOpen((v) => !v)
+            }}
+          >
+            More
+          </NavLink>
+        </StorySection>
+        <StorySection title='In navigation' row>
+          <nav style={nav}>
+            <NavLink href='#' active>
+              Stake
+            </NavLink>
+            <NavLink href='#'>Earn</NavLink>
+            <NavLink href='#' chevron>
+              More
+            </NavLink>
+          </nav>
+        </StorySection>
+      </StoryContainer>
+    )
+  },
 }
