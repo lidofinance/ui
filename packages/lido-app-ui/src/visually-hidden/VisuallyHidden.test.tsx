@@ -9,5 +9,18 @@ describe('VisuallyHidden', () => {
     const ref = createRef<HTMLSpanElement>()
     render(<VisuallyHidden ref={ref}>10 of 15</VisuallyHidden>)
     expect(screen.getByText('10 of 15')).toBe(ref.current)
+    expect(ref.current?.tagName).toBe('SPAN')
+  })
+
+  it('renders the tag passed via `as`', () => {
+    const ref = createRef<HTMLDivElement>()
+    render(
+      <VisuallyHidden as='div' ref={ref}>
+        <h3>Question</h3>
+        <p>Answer</p>
+      </VisuallyHidden>,
+    )
+    expect(ref.current?.tagName).toBe('DIV')
+    expect(screen.getByRole('heading', { name: 'Question' })).toBeTruthy()
   })
 })
