@@ -7,7 +7,7 @@ import { expect, userEvent, within } from '@storybook/test'
 import { Button } from '../button'
 import { Counter } from '../counter'
 import {
-  IconBolt,
+  IconGear,
   IconCircleStar,
   IconComponent,
   IconDashboard,
@@ -44,7 +44,7 @@ const menu = (
       </SidebarItem>
       <SidebarItem
         href='#settings'
-        icon={<IconBolt />}
+        icon={<IconGear />}
         trailing={<Counter variant='default'>1</Counter>}
       >
         Settings
@@ -76,6 +76,10 @@ const meta: Meta<typeof Sidebar> = {
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5162-2304',
+    },
     docs: {
       story: { inline: false, iframeHeight: 720 },
       description: {

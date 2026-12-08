@@ -8,6 +8,12 @@ import { CheckboxRow } from './CheckboxRow'
 const meta: Meta<typeof CheckboxList> = {
   title: 'Inputs & Controls/CheckboxList',
   component: CheckboxList,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=6150-21569',
+    },
+  },
   argTypes: {
     header: { control: false },
   },

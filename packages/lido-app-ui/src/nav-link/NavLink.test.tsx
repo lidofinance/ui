@@ -73,6 +73,26 @@ describe('NavLink', () => {
     expect(screen.getByTestId('icon')).toBeInTheDocument()
   })
 
+  it('renders the chevron only with chevron', () => {
+    const { rerender } = render(<NavLink href='/a'>A</NavLink>)
+    expect(screen.getByRole('link').querySelector('svg')).toBeNull()
+    rerender(
+      <NavLink href='/a' chevron>
+        A
+      </NavLink>,
+    )
+    expect(screen.getByRole('link').querySelector('svg')).toBeInTheDocument()
+  })
+
+  it('applies dataTestId.chevron', () => {
+    render(
+      <NavLink href='/a' chevron dataTestId={{ chevron: 'c' }}>
+        A
+      </NavLink>,
+    )
+    expect(screen.getByTestId('c')).toBeInTheDocument()
+  })
+
   it('spreads rest props and forwards ref', () => {
     const ref = createRef<HTMLAnchorElement>()
     render(

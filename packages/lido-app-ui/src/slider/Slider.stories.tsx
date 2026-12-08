@@ -6,6 +6,12 @@ import { StoryContainer } from '../../.storybook/components'
 const meta: Meta<typeof Slider> = {
   title: 'Inputs & Controls/Slider',
   component: Slider,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4435-2206',
+    },
+  },
   args: {
     defaultValue: 40,
     minLabel: 'min label',

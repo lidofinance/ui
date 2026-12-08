@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
 import {
+  ContainerWidths,
   StoryBox,
   StoryContainer,
   StorySection,
 } from '../../.storybook/components'
+import { Button } from '../button'
+import { Card } from '../card'
 import { spaces } from '../utils'
 import { Grid } from './Grid'
 import { GridItem } from './GridItem'
@@ -18,6 +21,14 @@ const cells = (count: number) =>
     </StoryBox>
   ))
 
+const gapArgTypes = {
+  gap: {
+    type: { name: 'enum', value: [...spaces] },
+    control: 'select',
+    options: spaces,
+  },
+} satisfies Meta<typeof Grid>['argTypes']
+
 const meta: Meta<typeof Grid> = {
   title: 'Layout/Grid',
   component: Grid,
@@ -25,6 +36,8 @@ const meta: Meta<typeof Grid> = {
   argTypes: {
     columns: { control: 'object' },
     minItemWidth: { control: 'number' },
+    columnSteps: { control: 'object' },
+    dividers: { control: 'boolean' },
     rowGap: { control: 'select', options: spaces },
     columnGap: { control: 'select', options: spaces },
     align: {
@@ -88,6 +101,60 @@ export const AutoFit: Story = {
       description: {
         story:
           '`minItemWidth` fits as many columns of at least that width as the container allows.',
+      },
+    },
+  },
+}
+
+export const ColumnSteps: Story = {
+  args: { gap: 40 },
+  argTypes: gapArgTypes,
+  render: ({ gap }) => (
+    <ContainerWidths widths={[900, 600, 360]}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <Grid minItemWidth={180} columnSteps={[1, 2, 4]} gap={gap}>
+          {cells(4)}
+        </Grid>
+        <Grid minItemWidth={180} columnSteps={[1, 3]} gap={gap}>
+          {cells(3)}
+        </Grid>
+      </div>
+    </ContainerWidths>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`columnSteps` limits `minItemWidth` to the listed column counts, so 4, 2 or 1 here, never 3.',
+      },
+    },
+  },
+}
+
+export const Dividers: Story = {
+  args: { gap: 40 },
+  argTypes: gapArgTypes,
+  render: (args) => (
+    <ContainerWidths widths={[900, 600, 360]}>
+      <Grid {...args} minItemWidth={180} columnSteps={[1, 2, 4]} dividers>
+        <GridItem>
+          <Button variant='outline' fullWidth>
+            Edge action
+          </Button>
+        </GridItem>
+        {[1, 2, 3].map((n) => (
+          <GridItem key={n}>
+            <Card padding={16}>{n}</Card>
+          </GridItem>
+        ))}
+      </Grid>
+    </ContainerWidths>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`dividers` draws 1px lines between neighbours; wrap clipping children like `Card` in `GridItem`.',
       },
     },
   },

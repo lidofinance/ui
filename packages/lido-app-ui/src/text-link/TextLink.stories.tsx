@@ -1,13 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { fn } from '@storybook/test'
 
-import { StorySection } from '../../.storybook/components'
-import { IconArrowRight } from '../icons'
+import { StoryContainer, StorySection } from '../../.storybook/components'
+import { IconArrowLeft, IconArrowRight } from '../icons'
 import { TextLink, type TextLinkProps } from '.'
 
 const meta: Meta<typeof TextLink> = {
   title: 'Buttons/TextLink',
   component: TextLink,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=1775-19385',
+    },
+  },
   args: {
     children: 'View on Explorer',
     href: 'https://etherscan.io',
@@ -37,26 +43,59 @@ export const Basic: Story = {}
 
 export const Variants: Story = {
   render: () => (
-    <StorySection>
-      <TextLink href='https://lido.fi'>Same-tab link</TextLink>
-      <TextLink href='https://lido.fi' variant='secondary'>
-        Secondary link
-      </TextLink>
-      <TextLink href='https://etherscan.io'>External link</TextLink>
-      <TextLink href='https://etherscan.io' icon={<IconArrowRight />}>
-        With icon
-      </TextLink>
-      <TextLink href='https://etherscan.io' icon={<IconArrowRight />} disabled>
-        Disabled
-      </TextLink>
-    </StorySection>
+    <StoryContainer>
+      <StorySection title='Primary'>
+        <TextLink href='/'>Same-tab link</TextLink>
+        <TextLink href='https://etherscan.io'>External link</TextLink>
+      </StorySection>
+      <StorySection title='Secondary'>
+        <TextLink href='https://lido.fi' variant='secondary'>
+          Secondary link
+        </TextLink>
+      </StorySection>
+      <StorySection title='With icon'>
+        <TextLink href='https://etherscan.io' icon={<IconArrowRight />}>
+          Primary
+        </TextLink>
+        <TextLink
+          href='https://etherscan.io'
+          variant='secondary'
+          icon={<IconArrowRight />}
+        >
+          Secondary
+        </TextLink>
+      </StorySection>
+      <StorySection title='Leading icon / Back'>
+        <TextLink href='/' iconLeft={<IconArrowLeft />}>
+          Back
+        </TextLink>
+        <TextLink href='/' variant='secondary' iconLeft={<IconArrowLeft />}>
+          Back
+        </TextLink>
+      </StorySection>
+      <StorySection title='Disabled'>
+        <TextLink href='https://etherscan.io' disabled>
+          Primary
+        </TextLink>
+        <TextLink href='https://etherscan.io' variant='secondary' disabled>
+          Secondary
+        </TextLink>
+        <TextLink
+          href='https://etherscan.io'
+          icon={<IconArrowRight />}
+          disabled
+        >
+          With icon
+        </TextLink>
+      </StorySection>
+    </StoryContainer>
   ),
   parameters: {
     controls: { disable: true },
     docs: {
       description: {
         story:
-          'Same-tab, secondary, absolute URL (new tab), with a trailing icon, and disabled. The icon takes the link colour through `currentColor`.',
+          'Same-tab and absolute URL (new tab) links, secondary, trailing `icon`, leading `iconLeft` (back links) and disabled. Icons take the link colour through `currentColor`.',
       },
     },
   },

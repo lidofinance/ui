@@ -17,6 +17,10 @@ const meta: Meta = {
   title: 'Recipes/Dropdown Menu',
   tags: ['autodocs'],
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=6486-18623',
+    },
     docs: {
       description: {
         component:

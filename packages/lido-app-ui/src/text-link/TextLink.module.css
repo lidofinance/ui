@@ -34,10 +34,16 @@
 .secondary {
   --local-color: var(--lido-app-ui-color-text-secondary);
   --local-color-hover: var(--lido-app-ui-color-text-active-hover);
+  --local-icon-color: var(--lido-app-ui-color-icons-secondary);
+  --local-icon-color-hover: var(--lido-app-ui-color-icons-active-hover);
 }
 
 .link:hover {
   color: var(--local-color-hover);
+}
+
+.link:hover .icon {
+  color: var(--local-icon-color-hover, currentcolor);
 }
 
 .link:active {
@@ -55,12 +61,17 @@
   pointer-events: none;
 }
 
+.link:is(:disabled, [aria-disabled='true']) .icon {
+  color: currentcolor;
+}
+
 .icon {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
+  color: var(--local-icon-color, currentcolor);
 }
 
 .icon > * {

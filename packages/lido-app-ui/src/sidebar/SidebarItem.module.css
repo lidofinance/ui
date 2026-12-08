@@ -29,11 +29,6 @@
   --local-color: var(--lido-app-ui-color-text-active);
 }
 
-.active:not(.disabled):hover {
-  --local-bg: var(--lido-app-ui-color-background-surface-active-hover);
-  --local-color: var(--lido-app-ui-color-text-active);
-}
-
 .item:focus-visible {
   outline: 2px solid var(--lido-app-ui-color-border-active);
   outline-offset: 2px;

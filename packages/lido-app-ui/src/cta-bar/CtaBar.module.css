@@ -6,8 +6,10 @@
   box-sizing: border-box;
   width: 100%;
   max-width: 400px;
-  padding: var(--lido-app-ui-space-8) var(--lido-app-ui-space-8)
-    var(--lido-app-ui-space-8) var(--lido-app-ui-space-16);
+  padding: calc(var(--lido-app-ui-space-8) - 1px)
+    calc(var(--lido-app-ui-space-8) - 1px)
+    calc(var(--lido-app-ui-space-8) - 1px)
+    calc(var(--lido-app-ui-space-16) - 1px);
   border: 1px solid var(--lido-app-ui-color-border-default);
   border-radius: var(--lido-app-ui-border-radius-xl);
   background-color: var(--lido-app-ui-color-background-surface);

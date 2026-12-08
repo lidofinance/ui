@@ -25,6 +25,10 @@ const meta: Meta<typeof Steps> = {
     onStepClick: { control: false },
   },
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5165-5316',
+    },
     docs: {
       description: {
         component:
@@ -80,6 +84,26 @@ export const ClickablePreviousSteps: Story = {
           Next
         </Button>
       </>
+    )
+  },
+  parameters: {
+    controls: { disable: true },
+  },
+}
+
+export const LongLabels: Story = {
+  render: function Render() {
+    const steps = [
+      { label: 'Acknowledgement' },
+      { label: 'Choose operator type' },
+      { label: 'Upload keys' },
+      { label: 'Create Node Operator' },
+    ]
+    const [current, setCurrent] = useState(2)
+    return (
+      <div style={{ width: 700 }}>
+        <Steps steps={steps} current={current} onStepClick={setCurrent} />
+      </div>
     )
   },
   parameters: {

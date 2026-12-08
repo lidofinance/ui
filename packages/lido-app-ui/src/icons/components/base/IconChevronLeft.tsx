@@ -4,16 +4,9 @@ import React, { SVGProps } from 'react'
 
 export const IconChevronLeft = (props: SVGProps<SVGSVGElement>) => {
   return (
-    <svg
-      width={20}
-      height={20}
-      viewBox='0 0 20 20'
-      display='block'
-      fill='none'
-      {...props}
-    >
+    <svg width={20} height={20} viewBox='0 0 20 20' fill='none' {...props}>
       <path
-        d='m7.443 10.525-.459-.46.46-.46 5-5 .92.92-4.54 4.54 4.54 4.54-.92.92z'
+        d='m5.779 10.525-.459-.46.459-.46 5-5 .92.92-4.54 4.54 4.54 4.54-.92.92z'
         fill='currentColor'
       />
     </svg>

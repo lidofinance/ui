@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { SegmentedControl } from '.'
+import styles from './SegmentedControl.module.css'
 
 describe('SegmentedControl indicator', () => {
   it('hides the indicator while no segment matches value', () => {
@@ -118,5 +119,22 @@ describe('SegmentedControl selection', () => {
       'aria-selected',
       'true',
     )
+  })
+
+  it('applies the ghost class for variant ghost', () => {
+    const items = [{ value: 'a', label: 'A' }]
+    const { container, rerender } = render(
+      <SegmentedControl items={items} value='a' onChange={vi.fn()} />,
+    )
+    expect(container.firstElementChild).not.toHaveClass(styles.ghost)
+    rerender(
+      <SegmentedControl
+        items={items}
+        value='a'
+        onChange={vi.fn()}
+        variant='ghost'
+      />,
+    )
+    expect(container.firstElementChild).toHaveClass(styles.ghost)
   })
 })

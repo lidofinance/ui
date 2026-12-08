@@ -39,6 +39,12 @@ const items: SegmentCardItem[] = [
 const meta: Meta<typeof SegmentedControlCard> = {
   title: 'Navigation/SegmentedControlCard',
   component: SegmentedControlCard,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=1723-8677',
+    },
+  },
   args: {
     items,
     value: 'eject',

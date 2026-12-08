@@ -6,6 +6,12 @@ import { ContainerWidths, StoryContainer } from '../../.storybook/components'
 const meta: Meta<typeof Accordion> = {
   title: 'Content & Data/Accordion',
   component: Accordion,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4463-2024',
+    },
+  },
   args: {
     title: 'What is Lido?',
     border: true,

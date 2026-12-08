@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { MessageBox } from './MessageBox'
+import styles from './MessageBox.module.css'
 
 describe('MessageBox', () => {
   it('renders headline and description', () => {
@@ -49,5 +50,19 @@ describe('MessageBox', () => {
     const el = screen.getByTestId('r')
     expect(el.tagName).toBe('ASIDE')
     expect(ref.current).toBe(el)
+  })
+
+  it('places the action below the text only with actionPlacement bottom', () => {
+    const { container, rerender } = render(
+      <MessageBox action={<button>View</button>}>Body</MessageBox>,
+    )
+    const content = () => container.querySelector(`.${styles.content}`)
+    expect(content()).not.toHaveClass(styles.bottom)
+    rerender(
+      <MessageBox action={<button>View</button>} actionPlacement='bottom'>
+        Body
+      </MessageBox>,
+    )
+    expect(content()).toHaveClass(styles.bottom)
   })
 })

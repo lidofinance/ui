@@ -5,9 +5,16 @@ import { Textarea } from '.'
 const meta = {
   title: 'Inputs & Controls/Textarea',
   component: Textarea,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5308-39159',
+    },
+    layout: 'padded',
+  },
   args: {
     placeholder: 'Describe your operator',
-    rows: 3,
+    rows: 2,
     error: false,
     disabled: false,
     autosize: false,
@@ -21,7 +28,6 @@ const meta = {
     counter: { control: { type: 'boolean' } },
     loading: { control: { type: 'boolean' } },
   },
-  parameters: { layout: 'padded' },
 } satisfies Meta<typeof Textarea>
 
 export default meta

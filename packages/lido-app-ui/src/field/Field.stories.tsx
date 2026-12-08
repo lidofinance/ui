@@ -18,6 +18,10 @@ const meta: Meta<typeof Field> = {
   title: 'Inputs & Controls/Field',
   component: Field,
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4275-689',
+    },
     layout: 'padded',
     controls: { disable: true },
     docs: {

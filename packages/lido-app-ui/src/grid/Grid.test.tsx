@@ -50,6 +50,60 @@ describe('Grid', () => {
     ).toBe('repeat(auto-fit, minmax(min(10rem, 100%), 1fr))')
   })
 
+  it('builds a stepped template from columnSteps', () => {
+    const g = 'var(--local-grid-column-gap)'
+    expect(
+      renderGrid({
+        minItemWidth: 180,
+        columnSteps: [1, 3],
+      }).style.getPropertyValue('--local-columns'),
+    ).toBe(
+      `repeat(auto-fit, minmax(min(100%, max((100% - 2 * ${g}) / 3, (3 * 180px + 2 * ${g} - 100%) * 9999)), 1fr))`,
+    )
+  })
+
+  it('uses every step above 1 and a string minItemWidth as is', () => {
+    const value = renderGrid({
+      minItemWidth: '10rem',
+      columnSteps: [1, 2, 4, 2.5],
+    }).style.getPropertyValue('--local-columns')
+    expect(value).toContain('(2 * 10rem + 1 *')
+    expect(value).toContain('(4 * 10rem + 3 *')
+    expect(value).not.toContain('2.5')
+  })
+
+  it.each([[[1]], [[]]])(
+    'keeps the plain minItemWidth template for columnSteps %j',
+    (columnSteps) => {
+      expect(
+        renderGrid({ minItemWidth: 160, columnSteps }).style.getPropertyValue(
+          '--local-columns',
+        ),
+      ).toBe('repeat(auto-fit, minmax(min(160px, 100%), 1fr))')
+    },
+  )
+
+  it('ignores columnSteps without minItemWidth', () => {
+    expect(
+      renderGrid({ columns: 3, columnSteps: [1, 2] }).style.getPropertyValue(
+        '--local-columns',
+      ),
+    ).toBe('repeat(3, minmax(0, 1fr))')
+  })
+
+  it('toggles the dividers class', () => {
+    expect(renderGrid()).not.toHaveClass(/dividers/)
+    expect(renderGrid({ dividers: true })).toHaveClass(/dividers/)
+  })
+
+  it('turns a zero gap into 0px', () => {
+    const el = renderGrid({ gap: 0, columnGap: { md: 0 } })
+    const get = (name: string) => el.style.getPropertyValue(name)
+    expect(get('--local-row-gap')).toBe('0px')
+    expect(get('--local-column-gap')).toBe('0px')
+    expect(get('--local-column-gap-md')).toBe('0px')
+  })
+
   it('applies responsive vars', () => {
     const el = renderGrid({
       columns: { base: 4, md: 2, sm: 1 },

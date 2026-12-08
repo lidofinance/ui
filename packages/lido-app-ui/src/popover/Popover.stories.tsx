@@ -58,7 +58,7 @@ const meta: Meta<typeof Popover> = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5118-22',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5159-38436',
     },
     docs: { source: { type: 'code' } },
   },

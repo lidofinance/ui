@@ -35,8 +35,10 @@ type MessageBoxOwnProps = {
   /** Toggles the leading glyph, which is picked from the variant. */
   icon?: boolean
   headline?: ReactNode
-  /** Trailing control, e.g. a small `Button`; drops below the text in narrow containers. */
+  /** Trailing control, e.g. a small `Button`; drops below the text in narrow containers unless `actionPlacement='bottom'`. */
   action?: ReactNode
+  /** `end` puts the action beside the text, `bottom` always below it. */
+  actionPlacement?: 'end' | 'bottom'
   dataTestId?: MessageBoxDataTestId
 }
 
@@ -60,6 +62,7 @@ export const MessageBox = polymorphic<'div', MessageBoxOwnProps>(
       icon = true,
       headline,
       action,
+      actionPlacement = 'end',
       className,
       children,
       dataTestId,
@@ -85,7 +88,12 @@ export const MessageBox = polymorphic<'div', MessageBoxOwnProps>(
             <Icon />
           </span>
         ) : null}
-        <div className={styles.content}>
+        <div
+          className={cn(
+            styles.content,
+            actionPlacement === 'bottom' && styles.bottom,
+          )}
+        >
           <div className={styles.text}>
             {headline != null ? (
               <div

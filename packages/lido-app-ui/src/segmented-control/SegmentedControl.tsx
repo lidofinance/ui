@@ -29,6 +29,8 @@ export type SegmentedControlProps = Omit<
   items: SegmentItem[]
   value: string
   onChange: (value: string) => void
+  /** `ghost` drops the track background and border. */
+  variant?: 'default' | 'ghost'
   dataTestId?: SegmentedControlDataTestId
 }
 
@@ -38,7 +40,16 @@ export const SegmentedControl = forwardRef<
   SegmentedControlProps
 >(
   (
-    { items, value, onChange, className, dataTestId, onKeyDown, ...rest },
+    {
+      items,
+      value,
+      onChange,
+      variant = 'default',
+      className,
+      dataTestId,
+      onKeyDown,
+      ...rest
+    },
     ref,
   ) => {
     const { containerRef, activeRef, indicatorRef } = useSelectionIndicator(
@@ -67,7 +78,11 @@ export const SegmentedControl = forwardRef<
       <div
         ref={containerRef}
         role='tablist'
-        className={cn(styles.segmentedControl, className)}
+        className={cn(
+          styles.segmentedControl,
+          variant === 'ghost' && styles.ghost,
+          className,
+        )}
         data-testid={dataTestId?.root}
         {...rest}
         onKeyDown={roving.onKeyDown}

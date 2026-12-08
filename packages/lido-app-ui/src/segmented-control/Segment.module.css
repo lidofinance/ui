@@ -10,7 +10,7 @@
   border: none;
   border-radius: var(--lido-app-ui-border-radius-control);
   background-color: transparent;
-  color: var(--lido-app-ui-color-text-tertiary);
+  color: var(--lido-app-ui-color-text-secondary);
 
   @mixin font-body-semibold;
 

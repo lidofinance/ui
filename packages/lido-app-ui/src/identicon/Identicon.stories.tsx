@@ -6,6 +6,12 @@ import { Identicon } from '.'
 const meta: Meta<typeof Identicon> = {
   title: 'Content & Data/Identicon',
   component: Identicon,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4980-3782',
+    },
+  },
   args: {
     address: '0x1f9840a85d5af5bf1d1762f925bdaddc4201f984',
     size: 40,

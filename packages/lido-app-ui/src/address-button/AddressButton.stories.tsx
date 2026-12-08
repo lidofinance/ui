@@ -16,6 +16,10 @@ const meta: Meta<typeof AddressButton> = {
     type: { table: { disable: true } },
   },
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5418-1366',
+    },
     controls: { exclude: ['type'] },
     docs: {
       description: {

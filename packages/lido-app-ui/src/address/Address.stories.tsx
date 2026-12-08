@@ -22,6 +22,10 @@ const meta = {
     },
   },
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5166-5420',
+    },
     docs: {
       description: {
         component:
