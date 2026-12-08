@@ -16,8 +16,8 @@ describe('spaceToCss', () => {
     expect(spaceToCss(6)).toBe('var(--lido-app-ui-space-6, 6px)')
   })
 
-  it('emits a unitless zero', () => {
-    expect(spaceToCss(0)).toBe('0')
+  it('emits a zero with a unit so it stays valid in calc()', () => {
+    expect(spaceToCss(0)).toBe('0px')
   })
 
   it('has a token for every non-zero step', () => {
