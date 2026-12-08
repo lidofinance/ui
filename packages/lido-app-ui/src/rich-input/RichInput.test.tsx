@@ -166,6 +166,17 @@ describe('RichInput field chrome', () => {
     expect(screen.queryByRole('alert')).toBeNull()
   })
 
+  it('shows the message in place of secondaryValue', () => {
+    const { rerender } = render(
+      <RichInput error='Too much' secondaryValue='$5.00' />,
+    )
+    expect(screen.getByRole('alert')).toHaveTextContent('Too much')
+    expect(screen.queryByText('$5.00')).toBeNull()
+
+    rerender(<RichInput error secondaryValue='$5.00' />)
+    expect(screen.getByText('$5.00')).toBeInTheDocument()
+  })
+
   it('renders the description and merges a consumer aria-describedby', () => {
     render(
       <RichInput
