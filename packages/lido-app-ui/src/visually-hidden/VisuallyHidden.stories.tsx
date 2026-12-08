@@ -47,3 +47,24 @@ export const MutedTotal: Story = {
     },
   },
 }
+
+export const BlockContent: Story = {
+  render: () => (
+    <>
+      <p>The FAQ below is hidden visually but present in server HTML.</p>
+      <VisuallyHidden as='div'>
+        <h3>What is stETH?</h3>
+        <p>stETH is a token that represents staked ether in Lido.</p>
+      </VisuallyHidden>
+    </>
+  ),
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          'Use `as="div"` around block content (headings, paragraphs), e.g. an SSR-rendered FAQ. The default `span` is only valid around inline text.',
+      },
+    },
+  },
+}
