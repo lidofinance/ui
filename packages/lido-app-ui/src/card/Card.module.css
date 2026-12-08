@@ -1,4 +1,5 @@
 .card {
+  display: block;
   box-sizing: border-box;
   width: 100%;
   container-type: inline-size;
