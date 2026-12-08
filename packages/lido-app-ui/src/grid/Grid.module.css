@@ -3,8 +3,56 @@
   display: grid;
 
   @mixin responsive-prop columns, grid-template-columns, minmax(0, 1fr);
-  @mixin responsive-prop row-gap, row-gap, 0;
-  @mixin responsive-prop column-gap, column-gap, 0;
+  /* stylelint-disable length-zero-no-unit -- the unit keeps the gap valid inside calc() */
+  @mixin responsive-prop row-gap, --local-grid-row-gap, 0px;
+  @mixin responsive-prop column-gap, --local-grid-column-gap, 0px;
+  /* stylelint-enable length-zero-no-unit */
+
+  gap: var(--local-grid-row-gap) var(--local-grid-column-gap);
+}
+
+.dividers {
+  /* A nested Grid child re-declares --local-grid-*-gap; these carry this Grid's resolved gap. */
+  --local-divider-row-gap: var(--local-grid-row-gap);
+  --local-divider-column-gap: var(--local-grid-column-gap);
+
+  /* With no gap this trims 1px of the Grid's own edge. */
+  clip-path: inset(
+    calc(1px - var(--local-grid-row-gap) / 2)
+      calc(1px - var(--local-grid-column-gap) / 2)
+  );
+}
+
+:where(.dividers > *) {
+  position: relative;
+}
+
+.dividers > *::before,
+.dividers > *::after {
+  position: absolute;
+  pointer-events: none;
+  content: '';
+}
+
+.dividers > *::before {
+  top: 0;
+  bottom: 0;
+  inset-inline-start: calc(var(--local-divider-column-gap) / -2 - 0.5px);
+  border-inline-start: 1px solid var(--lido-app-ui-color-border-default);
+}
+
+.dividers > *::after {
+  top: calc(var(--local-divider-row-gap) / -2 - 0.5px);
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--lido-app-ui-color-border-default);
+}
+
+@media (forced-colors: active) {
+  .dividers > *::before,
+  .dividers > *::after {
+    border-color: CanvasText;
+  }
 }
 
 /* Zero specificity: a consumer class setting align-items on a Grid without the prop still wins. */

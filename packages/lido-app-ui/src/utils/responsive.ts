@@ -40,7 +40,7 @@ export const capitalize = (value: string) =>
   value.charAt(0).toUpperCase() + value.slice(1)
 
 export const spaceToCss = (space: Space) =>
-  space === 0 ? '0' : `var(--lido-app-ui-space-${space}, ${space}px)`
+  space === 0 ? '0px' : `var(--lido-app-ui-space-${space}, ${space}px)`
 
 const toKebab = (value: string) =>
   value.replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`)
