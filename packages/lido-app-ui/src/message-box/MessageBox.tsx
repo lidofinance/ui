@@ -1,8 +1,9 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+import type { ElementType, HTMLAttributes, ReactNode } from 'react'
 
 import { IconCheck, IconInfo, IconShield, IconWarning } from '../icons'
 import cn from 'classnames'
 
+import { polymorphic, type PolymorphicProps } from '../utils'
 import styles from './MessageBox.module.css'
 
 export type MessageBoxVariant =
@@ -28,7 +29,7 @@ export type MessageBoxDataTestId = {
   action?: string
 }
 
-export type MessageBoxProps = HTMLAttributes<HTMLDivElement> & {
+type MessageBoxOwnProps = {
   /** `default` neutral, `info` blue, `warning` orange, `error` red, `success` green. */
   variant?: MessageBoxVariant
   /** Toggles the leading glyph, which is picked from the variant. */
@@ -41,62 +42,83 @@ export type MessageBoxProps = HTMLAttributes<HTMLDivElement> & {
   dataTestId?: MessageBoxDataTestId
 }
 
-/** Inline note in a form or card, e.g. to explain a delay, a fee or a risk; `action` adds a trailing control. */
-export const MessageBox = ({
-  variant = 'default',
-  icon = true,
-  headline,
-  action,
-  actionPlacement = 'end',
-  className,
-  children,
-  dataTestId,
-  ...rest
-}: MessageBoxProps) => {
-  const Icon = variantIcons[variant]
+type MessageBoxImplProps = Omit<
+  HTMLAttributes<HTMLElement>,
+  keyof MessageBoxOwnProps
+> &
+  MessageBoxOwnProps & { as?: ElementType }
 
-  return (
-    <div
-      className={cn(styles.box, styles[variant], className)}
-      data-testid={dataTestId?.root}
-      {...rest}
-    >
-      {icon ? (
-        <span
-          className={styles.icon}
-          aria-hidden='true'
-          data-testid={dataTestId?.icon}
-        >
-          <Icon />
-        </span>
-      ) : null}
-      <div
-        className={cn(
-          styles.content,
-          actionPlacement === 'bottom' && styles.bottom,
-        )}
+export type MessageBoxProps<E extends ElementType = never> = [E] extends [never]
+  ? MessageBoxImplProps
+  : PolymorphicProps<E, MessageBoxOwnProps>
+
+/** Inline note in a form or card, e.g. to explain a delay, a fee or a risk; `action` adds a trailing control. */
+export const MessageBox = polymorphic<'div', MessageBoxOwnProps>(
+  'MessageBox',
+  (
+    {
+      as: Tag = 'div',
+      variant = 'default',
+      icon = true,
+      headline,
+      action,
+      actionPlacement = 'end',
+      className,
+      children,
+      dataTestId,
+      ...rest
+    }: MessageBoxImplProps,
+    ref,
+  ) => {
+    const Icon = variantIcons[variant]
+
+    return (
+      <Tag
+        ref={ref}
+        className={cn(styles.box, styles[variant], className)}
+        data-testid={dataTestId?.root}
+        {...rest}
       >
-        <div className={styles.text}>
-          {headline != null ? (
-            <div className={styles.headline} data-testid={dataTestId?.headline}>
-              {headline}
-            </div>
-          ) : null}
-          {children != null ? (
-            <div
-              className={styles.description}
-              data-testid={dataTestId?.description}
-            >
-              {children}
+        {icon ? (
+          <span
+            className={styles.icon}
+            aria-hidden='true'
+            data-testid={dataTestId?.icon}
+          >
+            <Icon />
+          </span>
+        ) : null}
+        <div
+          className={cn(
+            styles.content,
+            actionPlacement === 'bottom' && styles.bottom,
+          )}
+        >
+          <div className={styles.text}>
+            {headline != null ? (
+              <div
+                className={styles.headline}
+                data-testid={dataTestId?.headline}
+              >
+                {headline}
+              </div>
+            ) : null}
+            {children != null ? (
+              <div
+                className={styles.description}
+                data-testid={dataTestId?.description}
+              >
+                {children}
+              </div>
+            ) : null}
+          </div>
+          {action != null ? (
+            <div className={styles.action} data-testid={dataTestId?.action}>
+              {action}
             </div>
           ) : null}
         </div>
-        {action != null ? (
-          <div className={styles.action} data-testid={dataTestId?.action}>
-            {action}
-          </div>
-        ) : null}
-      </div>
-    </div>
-  )
-}
+      </Tag>
+    )
+  },
+)

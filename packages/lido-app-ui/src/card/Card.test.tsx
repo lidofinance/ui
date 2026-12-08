@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import '@testing-library/jest-dom'
 import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -101,5 +102,17 @@ describe('Card', () => {
     expect(content()).toHaveClass(styles.content)
     expect(content()).toContainElement(screen.getByText('child'))
     expect(screen.getByTestId('root').style.color).toBe('red')
+  })
+
+  it('renders the `as` element and forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+    render(
+      <Card as='section' ref={ref} data-testid='r'>
+        x
+      </Card>,
+    )
+    const el = screen.getByTestId('r')
+    expect(el.tagName).toBe('SECTION')
+    expect(ref.current).toBe(el)
   })
 })

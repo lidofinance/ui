@@ -1,7 +1,8 @@
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
+import type { ElementType, HTMLAttributes, ReactNode } from 'react'
 
 import cn from 'classnames'
 
+import { polymorphic, type PolymorphicProps } from '../utils'
 import { hasContent } from '../utils/hasContent'
 import styles from './EmptyState.module.css'
 
@@ -13,7 +14,7 @@ export type EmptyStateDataTestId = {
   action?: string
 }
 
-export type EmptyStateProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
+type EmptyStateOwnProps = {
   illustration?: ReactNode
   title?: ReactNode
   description?: ReactNode
@@ -23,10 +24,22 @@ export type EmptyStateProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   dataTestId?: EmptyStateDataTestId
 }
 
+type EmptyStateImplProps = Omit<
+  HTMLAttributes<HTMLElement>,
+  keyof EmptyStateOwnProps
+> &
+  EmptyStateOwnProps & { as?: ElementType }
+
+export type EmptyStateProps<E extends ElementType = never> = [E] extends [never]
+  ? EmptyStateImplProps
+  : PolymorphicProps<E, EmptyStateOwnProps>
+
 /** Centered placeholder for empty lists and zero states; every slot is optional. */
-export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
+export const EmptyState = polymorphic<'div', EmptyStateOwnProps>(
+  'EmptyState',
   (
     {
+      as: Tag = 'div',
       illustration,
       title,
       description,
@@ -35,10 +48,10 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
       className,
       dataTestId,
       ...rest
-    },
+    }: EmptyStateImplProps,
     ref,
   ) => (
-    <div
+    <Tag
       ref={ref}
       className={cn(styles.root, fill && styles.fill, className)}
       data-testid={dataTestId?.root}
@@ -72,8 +85,6 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
           </div>
         ) : null}
       </div>
-    </div>
+    </Tag>
   ),
 )
-
-EmptyState.displayName = 'EmptyState'

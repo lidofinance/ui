@@ -67,4 +67,12 @@ describe('EmptyState', () => {
     expect(screen.getByTestId('t').textContent).toBe('T')
     expect(screen.getByTestId('d').textContent).toBe('D')
   })
+
+  it('renders the `as` element and forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+    render(<EmptyState as='section' ref={ref} data-testid='r' />)
+    const el = screen.getByTestId('r')
+    expect(el.tagName).toBe('SECTION')
+    expect(ref.current).toBe(el)
+  })
 })

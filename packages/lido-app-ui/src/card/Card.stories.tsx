@@ -246,3 +246,30 @@ export const NarrowContainers: Story = {
     },
   },
 }
+
+export const AsListItems: Story = {
+  render: () => (
+    <ul
+      style={{
+        listStyle: 'none',
+        margin: 0,
+        padding: 0,
+        display: 'grid',
+        gap: 16,
+        width: 360,
+      }}
+    >
+      <Card as='li'>First</Card>
+      <Card as='li'>Second</Card>
+    </ul>
+  ),
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          '`as` swaps the root tag (`li`, `article`, `section`, `a`...) and props follow the element.',
+      },
+    },
+  },
+}

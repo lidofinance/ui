@@ -1,4 +1,4 @@
-import { forwardRef, type ElementType, type HTMLAttributes } from 'react'
+import type { ElementType, HTMLAttributes } from 'react'
 
 import cn from 'classnames'
 
@@ -6,7 +6,7 @@ import {
   mergeResponsive,
   responsiveVars,
   spaceToCss,
-  type PolymorphicComponent,
+  polymorphic,
   type PolymorphicProps,
   type Responsive,
   type Space,
@@ -66,7 +66,7 @@ type StackOwnProps = {
   dataTestId?: StackDataTestId
 }
 
-type StackImplProps = HTMLAttributes<HTMLElement> &
+type StackImplProps = Omit<HTMLAttributes<HTMLElement>, keyof StackOwnProps> &
   StackOwnProps & { as?: ElementType }
 
 export type StackProps<E extends ElementType = never> = [E] extends [never]
@@ -74,7 +74,8 @@ export type StackProps<E extends ElementType = never> = [E] extends [never]
   : PolymorphicProps<E, StackOwnProps>
 
 /** Flex container; `direction`, `gap` (plus `rowGap`/`columnGap`), `align`, `justify` and `wrap` take a value or a desktop-first per-breakpoint object like `{ base: 'row', smDown: 'column' }`, where `smDown` applies at `breakpointWidths.sm` (600px) and below. */
-export const Stack = forwardRef<HTMLElement, StackImplProps>(
+export const Stack = polymorphic<'div', StackOwnProps>(
+  'Stack',
   (
     {
       as: Component = 'div',
@@ -91,7 +92,7 @@ export const Stack = forwardRef<HTMLElement, StackImplProps>(
       style,
       dataTestId,
       ...rest
-    },
+    }: StackImplProps,
     ref,
   ) => (
     <Component
@@ -119,6 +120,4 @@ export const Stack = forwardRef<HTMLElement, StackImplProps>(
       {...rest}
     />
   ),
-) as PolymorphicComponent<'div', StackOwnProps>
-
-Stack.displayName = 'Stack'
+)

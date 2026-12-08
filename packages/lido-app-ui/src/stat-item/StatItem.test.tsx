@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import '@testing-library/jest-dom'
 import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -68,5 +69,13 @@ describe('StatItem loading', () => {
   it('keeps the label while loading', () => {
     render(<StatItem label='APR' value='3%' loading />)
     expect(screen.getByText('APR')).toBeInTheDocument()
+  })
+
+  it('renders the `as` element and forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+    render(<StatItem as='li' ref={ref} label='L' value='V' data-testid='r' />)
+    const el = screen.getByTestId('r')
+    expect(el.tagName).toBe('LI')
+    expect(ref.current).toBe(el)
   })
 })

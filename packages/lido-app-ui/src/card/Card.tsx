@@ -1,9 +1,14 @@
-import type { HTMLAttributes } from 'react'
+import type { ElementType, HTMLAttributes } from 'react'
 
 import cn from 'classnames'
 
 import { alignToCss, type StackAlign } from '../stack/Stack'
-import { spaceToCss, type Space } from '../utils'
+import {
+  polymorphic,
+  spaceToCss,
+  type PolymorphicProps,
+  type Space,
+} from '../utils'
 import styles from './Card.module.css'
 
 export type CardDataTestId = {
@@ -15,7 +20,7 @@ export type CardAlign = Exclude<StackAlign, 'baseline'>
 /** Corner radius token: `lg` 20px, `xl` 32px. */
 export type CardRadius = 'lg' | 'xl'
 
-export type CardProps = HTMLAttributes<HTMLDivElement> & {
+type CardOwnProps = {
   /** Cross-axis alignment of children; `stretch` makes tables and full-width buttons fill the card. */
   align?: CardAlign
   /** Uniform padding from the spacing scale in px; `0` makes a flush card. Defaults to 32, or 20 in a narrow container. */
@@ -29,39 +34,54 @@ export type CardProps = HTMLAttributes<HTMLDivElement> & {
   dataTestId?: CardDataTestId
 }
 
+type CardImplProps = Omit<HTMLAttributes<HTMLElement>, keyof CardOwnProps> &
+  CardOwnProps & { as?: ElementType }
+
+export type CardProps<E extends ElementType = never> = [E] extends [never]
+  ? CardImplProps
+  : PolymorphicProps<E, CardOwnProps>
+
 /** Rounded surface that fills the width its parent gives it and tightens its padding in narrow containers; needs a definite-width parent. */
-export const Card = ({
-  align,
-  padding,
-  gap,
-  radius = 'lg',
-  clip = false,
-  className,
-  style,
-  children,
-  dataTestId,
-  ...rest
-}: CardProps) => (
-  <div
-    className={cn(
-      styles.card,
-      radius === 'xl' && styles.radiusXl,
-      clip && styles.clip,
+export const Card = polymorphic<'div', CardOwnProps>(
+  'Card',
+  (
+    {
+      as: Tag = 'div',
+      align,
+      padding,
+      gap,
+      radius = 'lg',
+      clip = false,
       className,
-    )}
-    style={style}
-    data-testid={dataTestId?.root}
-    {...rest}
-  >
-    <div
-      className={styles.content}
-      style={{
-        ...(align && { alignItems: alignToCss(align) }),
-        ...(padding !== undefined && { padding: spaceToCss(padding) }),
-        ...(gap !== undefined && { gap: spaceToCss(gap) }),
-      }}
+      style,
+      children,
+      dataTestId,
+      ...rest
+    }: CardImplProps,
+    ref,
+  ) => (
+    <Tag
+      ref={ref}
+      className={cn(
+        styles.card,
+        radius === 'xl' && styles.radiusXl,
+        clip && styles.clip,
+        className,
+      )}
+      style={style}
+      data-testid={dataTestId?.root}
+      {...rest}
     >
-      {children}
-    </div>
-  </div>
+      <div
+        className={styles.content}
+        style={{
+          ...(align && { alignItems: alignToCss(align) }),
+          ...(padding !== undefined && { padding: spaceToCss(padding) }),
+          ...(gap !== undefined && { gap: spaceToCss(gap) }),
+        }}
+      >
+        {children}
+      </div>
+    </Tag>
+  ),
 )

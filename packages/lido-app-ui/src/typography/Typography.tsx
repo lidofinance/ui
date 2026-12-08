@@ -2,6 +2,7 @@ import type { ElementType, HTMLAttributes } from 'react'
 
 import cn from 'classnames'
 
+import { polymorphic, type PolymorphicProps } from '../utils'
 import styles from './Typography.module.css'
 
 export const typographyColors = [
@@ -48,7 +49,7 @@ export type TypographyDataTestId = {
   root?: string
 }
 
-export type TypographyProps = Omit<HTMLAttributes<HTMLElement>, 'color'> & {
+type TypographyOwnProps = {
   /** Type style; also decides the default tag. `inherit` keeps the parent's font and only applies color/weight. */
   variant?: TypographyVariant | DeprecatedTypographyVariant
   /** Overrides the variant's font weight. */
@@ -57,10 +58,21 @@ export type TypographyProps = Omit<HTMLAttributes<HTMLElement>, 'color'> & {
   color?: TypographyColor
   /** Single line with an ellipsis on overflow. */
   truncate?: boolean
-  /** Overrides the rendered tag without changing the style. */
-  as?: ElementType
   dataTestId?: TypographyDataTestId
 }
+
+type TypographyImplProps = Omit<
+  HTMLAttributes<HTMLElement>,
+  keyof TypographyOwnProps
+> &
+  TypographyOwnProps & {
+    /** Overrides the rendered tag or component without changing the style. */
+    as?: ElementType
+  }
+
+export type TypographyProps<E extends ElementType = never> = [E] extends [never]
+  ? TypographyImplProps
+  : PolymorphicProps<E, TypographyOwnProps>
 
 const resolveVariant = (
   variant: TypographyVariant | DeprecatedTypographyVariant,
@@ -84,68 +96,69 @@ const variantTag: Record<TypographyVariant, ElementType> = {
 }
 
 /** Typed text in Manrope; use the shortcuts (`H1`, `Body`, ...) in app code and `Typography` when the variant is dynamic. The same styles ship as PostCSS mixins from `@lidofinance/lido-app-ui/styles`. */
-export const Typography = ({
-  variant = 'body',
-  weight,
-  color,
-  truncate = false,
-  as,
-  className,
-  children,
-  dataTestId,
-  ...rest
-}: TypographyProps) => {
-  const resolved = resolveVariant(variant)
-  const Component = as ?? variantTag[resolved]
+export const Typography = polymorphic<'p', TypographyOwnProps>(
+  'Typography',
+  (
+    {
+      variant = 'body',
+      weight,
+      color,
+      truncate = false,
+      as,
+      className,
+      children,
+      dataTestId,
+      ...rest
+    }: TypographyImplProps,
+    ref,
+  ) => {
+    const resolved = resolveVariant(variant)
+    const Component = as ?? variantTag[resolved]
 
-  return (
-    <Component
-      className={cn(
-        styles.root,
-        styles[resolved],
-        color && styles[`color-${color}`],
-        weight && styles[`weight-${weight}`],
-        truncate && styles.truncate,
-        className,
-      )}
-      data-testid={dataTestId?.root}
-      {...rest}
-    >
-      {children}
-    </Component>
-  )
-}
-
-type ShorthandProps = Omit<TypographyProps, 'variant'>
-
-export const H1 = (props: ShorthandProps) => (
-  <Typography {...props} variant='h1' />
+    return (
+      <Component
+        ref={ref}
+        className={cn(
+          styles.root,
+          styles[resolved],
+          color && styles[`color-${color}`],
+          weight && styles[`weight-${weight}`],
+          truncate && styles.truncate,
+          className,
+        )}
+        data-testid={dataTestId?.root}
+        {...rest}
+      >
+        {children}
+      </Component>
+    )
+  },
 )
 
-export const H2 = (props: ShorthandProps) => (
-  <Typography {...props} variant='h2' />
-)
+type ShortcutOwnProps = Omit<TypographyOwnProps, 'variant'>
 
-export const H3 = (props: ShorthandProps) => (
-  <Typography {...props} variant='h3' />
-)
+const shortcut = <D extends ElementType>(
+  name: string,
+  variant: TypographyVariant,
+) =>
+  polymorphic<D, ShortcutOwnProps>(name, (props, ref) => (
+    <Typography {...props} ref={ref} variant={variant} />
+  ))
 
-export const BodyLarge = (props: ShorthandProps) => (
-  <Typography {...props} variant='bodyLarge' />
-)
+export const H1 = shortcut<'h1'>('H1', 'h1')
 
-export const Body = (props: ShorthandProps) => (
-  <Typography {...props} variant='body' />
-)
+export const H2 = shortcut<'h2'>('H2', 'h2')
 
-export const Description = (props: ShorthandProps) => (
-  <Typography {...props} variant='description' />
-)
+export const H3 = shortcut<'h3'>('H3', 'h3')
+
+export const BodyLarge = shortcut<'p'>('BodyLarge', 'bodyLarge')
+
+export const Body = shortcut<'p'>('Body', 'body')
+
+export const Description = shortcut<'p'>('Description', 'description')
 
 /** Uppercase 12px overline; for plain 12px secondary text use `Description` with `color='secondary'`. */
-export const Caption = (props: ShorthandProps) => (
-  <Typography {...props} variant='caption' />
-)
+export const Caption = shortcut<'p'>('Caption', 'caption')
 
 /** @deprecated use Caption */
 export const GroupName = Caption

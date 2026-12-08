@@ -1,7 +1,10 @@
 .card {
+  display: block;
   box-sizing: border-box;
   width: 100%;
   container-type: inline-size;
+  color: inherit;
+  text-decoration: none;
   border-radius: var(--lido-app-ui-border-radius-lg);
   background-color: var(--lido-app-ui-color-background-surface);
 }

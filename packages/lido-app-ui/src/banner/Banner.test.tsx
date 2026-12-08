@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
@@ -42,5 +43,13 @@ describe('Banner', () => {
   it('applies the variant class on the root', () => {
     render(<Banner title='T' variant='warning' data-testid='root' />)
     expect(screen.getByTestId('root')).toHaveClass(styles.warning)
+  })
+
+  it('renders the `as` element and forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+    render(<Banner as='section' ref={ref} title='T' data-testid='r' />)
+    const el = screen.getByTestId('r')
+    expect(el.tagName).toBe('SECTION')
+    expect(ref.current).toBe(el)
   })
 })

@@ -1,9 +1,12 @@
+import { createRef } from 'react'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { TEXT } from '../colors/colorTokens'
 import {
   Caption,
+  H1,
+  H2,
   GroupName,
   Typography,
   typographyColors,
@@ -129,5 +132,28 @@ describe('Typography', () => {
   it('has no truncate class by default', () => {
     const el = renderTypography(<Typography>T</Typography>)
     expect(el).not.toHaveClass(styles.truncate)
+  })
+
+  it('renders the `as` element and forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+    render(
+      <Typography as='section' ref={ref} data-testid='r'>
+        x
+      </Typography>,
+    )
+    const el = screen.getByTestId('r')
+    expect(el.tagName).toBe('SECTION')
+    expect(ref.current).toBe(el)
+  })
+
+  it('supports `as` on the shortcuts and keeps their default tag', () => {
+    render(
+      <>
+        <H1 as='div'>a</H1>
+        <H2>b</H2>
+      </>,
+    )
+    expect(screen.getByText('a').tagName).toBe('DIV')
+    expect(screen.getByText('b').tagName).toBe('H2')
   })
 })

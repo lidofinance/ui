@@ -1,4 +1,4 @@
-import { forwardRef, type ElementType, type HTMLAttributes } from 'react'
+import type { ElementType, HTMLAttributes } from 'react'
 
 import cn from 'classnames'
 
@@ -6,7 +6,7 @@ import {
   mergeResponsive,
   responsiveVars,
   spaceToCss,
-  type PolymorphicComponent,
+  polymorphic,
   type PolymorphicProps,
   type Responsive,
   type Space,
@@ -38,7 +38,7 @@ type GridOwnProps = {
   dataTestId?: GridDataTestId
 }
 
-type GridImplProps = HTMLAttributes<HTMLElement> &
+type GridImplProps = Omit<HTMLAttributes<HTMLElement>, keyof GridOwnProps> &
   GridOwnProps & { as?: ElementType }
 
 export type GridProps<E extends ElementType = never> = [E] extends [never]
@@ -60,7 +60,8 @@ const stepBasis = (steps: number[], minWidth: string) => {
 }
 
 /** CSS grid container; `columns`, `gap` and `align` take a value or a desktop-first per-breakpoint object like `{ base: 4, mdDown: 2 }`. Use `minItemWidth` to adapt to the container width instead of the viewport. */
-export const Grid = forwardRef<HTMLElement, GridImplProps>(
+export const Grid = polymorphic<'div', GridOwnProps>(
+  'Grid',
   (
     {
       as: Component = 'div',
@@ -76,7 +77,7 @@ export const Grid = forwardRef<HTMLElement, GridImplProps>(
       style,
       dataTestId,
       ...rest
-    },
+    }: GridImplProps,
     ref,
   ) => {
     let template = columns
@@ -111,6 +112,4 @@ export const Grid = forwardRef<HTMLElement, GridImplProps>(
       />
     )
   },
-) as PolymorphicComponent<'div', GridOwnProps>
-
-Grid.displayName = 'Grid'
+)
