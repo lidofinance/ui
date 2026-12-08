@@ -12,6 +12,7 @@ import {
 import cn from 'classnames'
 import {
   Field,
+  FieldError,
   getFieldDescribedBy,
   resolveFieldError,
   type FieldDataTestId,
@@ -51,13 +52,13 @@ export type RichInputProps = InputHTMLAttributes<HTMLInputElement> & {
   /** Info icon next to the label. */
   tooltip?: ReactNode
   description?: ReactNode
-  /** Fiat equivalent, bottom left. */
+  /** Fiat equivalent, bottom left; replaced by the error message while there is one. */
   secondaryValue?: ReactNode
   /** Wallet balance, bottom right. */
   balance?: ReactNode
   /** Slot for a `TokenSelector`. */
   tokenSelector?: ReactNode
-  /** Marks the card invalid; a node is also shown as the message. */
+  /** Marks the card invalid; a node is also shown as the message inside the card, in place of `secondaryValue`. */
   error?: ReactNode | boolean
   showMaxButton?: boolean
   onMaxClick?: MouseEventHandler<HTMLButtonElement>
@@ -122,10 +123,15 @@ export const RichInput = forwardRef<HTMLInputElement, RichInputProps>(
 
     const setRefs = useMergedRef(inputRef, ref)
 
-    const { hasError } = resolveFieldError(error)
+    const {
+      hasError,
+      message: errorMessage,
+      hasMessage: hasErrorMessage,
+    } = resolveFieldError(error)
     const showMax = showMaxButton && !disabled && !locked && !loading
-    const showSecondary = secondaryValue != null && !loading
-    const hasBottomRow = showSecondary || balance != null || showMax
+    const showSecondary = secondaryValue != null && !loading && !hasErrorMessage
+    const hasBottomRow =
+      hasErrorMessage || showSecondary || balance != null || showMax
 
     const maxTag = (
       <Tag
@@ -172,7 +178,6 @@ export const RichInput = forwardRef<HTMLInputElement, RichInputProps>(
       <Field
         id={inputId}
         description={description}
-        error={error}
         fit
         className={className}
         dataTestId={dataTestId}
@@ -267,8 +272,17 @@ export const RichInput = forwardRef<HTMLInputElement, RichInputProps>(
             ) : null}
           </div>
           {hasBottomRow ? (
-            <div className={styles.bottomRow}>
-              {showSecondary ? (
+            <div
+              className={cn(
+                styles.bottomRow,
+                hasErrorMessage && styles.bottomRowWithError,
+              )}
+            >
+              {hasErrorMessage ? (
+                <FieldError id={inputId} dataTestId={dataTestId?.error}>
+                  {errorMessage}
+                </FieldError>
+              ) : showSecondary ? (
                 <span
                   data-testid={dataTestId?.secondaryValue}
                   className={styles.secondary}

@@ -34,6 +34,9 @@ const meta: Meta<typeof RichInput> = {
     loading: {
       control: { type: 'boolean' },
     },
+    error: {
+      control: { type: 'text' },
+    },
     decimals: {
       control: { type: 'number', min: 0 },
     },
@@ -114,6 +117,7 @@ export const States: Story = {
         label='Error'
         defaultValue='99'
         error='Amount exceeds your balance'
+        secondaryValue='$13,104.00'
         balance='14.2142 stETH'
         tokenSelector={tokenSelector}
       />
@@ -192,6 +196,65 @@ export const States: Story = {
       description: {
         story:
           'The Max tooltip opens bottom-left because the field usually sits inside a Modal, which clips anything above it.',
+      },
+    },
+  },
+}
+
+const longError =
+  'An error has occurred while processing your request. Please ensure that the amount entered is valid and within the acceptable range. If the issue persists, consider checking your network connection or refreshing the page.'
+
+export const Errors: Story = {
+  render: () => (
+    <StoryContainer gap={24}>
+      <div style={{ maxWidth: 460 }}>
+        <RichInput
+          label='Short message'
+          defaultValue='2.4213'
+          error='Error text'
+          secondaryValue='$6,588.12'
+          balance='1.2142 stETH'
+          tokenSelector={tokenSelector}
+        />
+      </div>
+      <div style={{ maxWidth: 460 }}>
+        <RichInput
+          label='Long message'
+          defaultValue='2.4213'
+          error={longError}
+          secondaryValue='$6,588.12'
+          balance='1.2142 stETH'
+          tokenSelector={tokenSelector}
+        />
+      </div>
+      <div style={{ maxWidth: 300 }}>
+        <RichInput
+          label='Short message, narrow'
+          defaultValue='2.4213'
+          error='Error text'
+          secondaryValue='$6,588.12'
+          balance='1.2142 stETH'
+          tokenSelector={tokenSelector}
+        />
+      </div>
+      <div style={{ maxWidth: 460 }}>
+        <RichInput
+          label='No message'
+          defaultValue='2.4213'
+          error
+          secondaryValue='$6,588.12'
+          balance='1.2142 stETH'
+          tokenSelector={tokenSelector}
+        />
+      </div>
+    </StoryContainer>
+  ),
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          'The message replaces the fiat value inside the card. If it fits beside the balance it stays on one line; otherwise the balance and Max move up and the message wraps below them. The layout follows the card width, so there is nothing to choose. `error` without text only turns the border red and keeps the fiat value.',
       },
     },
   },
