@@ -91,6 +91,26 @@ export const ClickablePreviousSteps: Story = {
   },
 }
 
+export const LongLabels: Story = {
+  render: function Render() {
+    const steps = [
+      { label: 'Acknowledgement' },
+      { label: 'Choose operator type' },
+      { label: 'Upload keys' },
+      { label: 'Create Node Operator' },
+    ]
+    const [current, setCurrent] = useState(2)
+    return (
+      <div style={{ width: 700 }}>
+        <Steps steps={steps} current={current} onStepClick={setCurrent} />
+      </div>
+    )
+  },
+  parameters: {
+    controls: { disable: true },
+  },
+}
+
 export const NarrowContainer: Story = {
   args: { current: 1 },
   render: function Render(args) {

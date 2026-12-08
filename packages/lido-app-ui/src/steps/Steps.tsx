@@ -1,8 +1,21 @@
-import { forwardRef, useId, type HTMLAttributes, type ReactNode } from 'react'
+import {
+  forwardRef,
+  useId,
+  useRef,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react'
 
 import cn from 'classnames'
 
+import {
+  useEdgeFade,
+  useIsomorphicLayoutEffect,
+  useResizeObserver,
+  useScrollableRegion,
+} from '../hooks'
 import { IconCheck } from '../icons'
+import { scrollIntoCenter } from '../utils/dom'
 import styles from './Steps.module.css'
 
 export type StepsStep = {
@@ -35,7 +48,10 @@ export type StepsProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
 
 type Status = 'done' | 'current' | 'upcoming'
 
-/** Wizard progress list; row when the container fits all steps, column otherwise. */
+const isVisibleRow = (list: HTMLElement) =>
+  list.clientWidth > 0 && getComputedStyle(list).flexDirection !== 'column'
+
+/** Wizard progress list; row when the container fits all steps, column otherwise; an overflowing row scrolls with an edge fade. */
 export const Steps = forwardRef<HTMLDivElement, StepsProps>(
   (
     {
@@ -53,6 +69,33 @@ export const Steps = forwardRef<HTMLDivElement, StepsProps>(
     ref,
   ) => {
     const baseId = useId()
+    const listRef = useRef<HTMLOListElement>(null)
+
+    const { sync } = useEdgeFade(listRef)
+    const listTabIndex = useScrollableRegion(listRef)
+
+    useIsomorphicLayoutEffect(sync, [steps, current, sync])
+
+    const isRowRef = useRef(false)
+
+    const centerCurrent = (list: HTMLOListElement) => {
+      isRowRef.current = isVisibleRow(list)
+      if (!isRowRef.current) return
+      const item = list.children[Math.min(current, steps.length - 1)]
+      scrollIntoCenter(list, item?.firstElementChild as HTMLElement | null)
+    }
+
+    useIsomorphicLayoutEffect(() => {
+      if (listRef.current) centerCurrent(listRef.current)
+    }, [current, steps.length])
+
+    // Re-center only when the list becomes a visible row, so manual scrolling sticks.
+    useResizeObserver(listRef, () => {
+      const list = listRef.current
+      if (!list) return
+      if (isRowRef.current) isRowRef.current = isVisibleRow(list)
+      else centerCurrent(list)
+    })
 
     return (
       <div
@@ -62,7 +105,9 @@ export const Steps = forwardRef<HTMLDivElement, StepsProps>(
         {...rest}
       >
         <ol
+          ref={listRef}
           className={styles.list}
+          tabIndex={listTabIndex}
           data-orientation={orientation}
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledby}
