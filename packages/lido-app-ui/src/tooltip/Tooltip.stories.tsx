@@ -41,6 +41,10 @@ const meta: Meta<typeof Tooltip> = {
     closeDelay: { control: { type: 'number' } },
   },
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=1775-6421',
+    },
     layout: 'centered',
   },
 }

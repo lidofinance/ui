@@ -5,6 +5,12 @@ import { Checkbox } from '.'
 const meta: Meta<typeof Checkbox> = {
   title: 'Inputs & Controls/Checkbox',
   component: Checkbox,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=1725-3621',
+    },
+  },
   args: {
     label: 'I have read and agree to the Terms of Use',
   },

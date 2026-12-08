@@ -11,6 +11,12 @@ import { Skeleton } from './Skeleton'
 const meta: Meta<typeof Skeleton> = {
   title: 'Content & Data/Skeleton',
   component: Skeleton,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5214-6023',
+    },
+  },
   args: { variant: 'block', width: 160 },
   argTypes: {
     width: { control: 'text' },

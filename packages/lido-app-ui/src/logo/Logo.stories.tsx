@@ -7,6 +7,12 @@ import { Logo } from './Logo'
 const meta: Meta<typeof Logo> = {
   title: 'Navigation/Logo',
   component: Logo,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5111-475',
+    },
+  },
   argTypes: {
     variant: { control: 'select', options: ['full', 'compact', 'auto'] },
     product: { control: 'text' },

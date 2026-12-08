@@ -7,6 +7,12 @@ import { Breadcrumbs } from './Breadcrumbs'
 const meta: Meta<typeof Breadcrumbs> = {
   title: 'Navigation/Breadcrumbs',
   component: Breadcrumbs,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4971-2795',
+    },
+  },
 }
 
 export default meta

@@ -34,6 +34,10 @@
   cursor: not-allowed;
 }
 
+.button[aria-busy='true']:is(:disabled, [aria-disabled='true']):not(.loading) {
+  --local-spinner-color: var(--lido-app-ui-color-icons-default);
+}
+
 .button.loading:disabled {
   cursor: wait;
 }
@@ -126,7 +130,7 @@
   --local-border-width: 1px;
   --local-border-color: var(--lido-app-ui-color-border-default);
   --local-color: var(--lido-app-ui-color-text-default);
-  --local-spinner-color: var(--lido-app-ui-color-icons-secondary);
+  --local-spinner-color: var(--lido-app-ui-color-icons-default);
 }
 
 .outline:not(:disabled, [aria-disabled='true']):hover {
@@ -141,7 +145,7 @@
   --local-border-width: 1px;
   --local-border-color: var(--lido-app-ui-color-border-default);
   --local-color: var(--lido-app-ui-color-text-tertiary);
-  --local-spinner-color: var(--lido-app-ui-color-icons-tertiary);
+  --local-spinner-color: var(--lido-app-ui-color-icons-default);
 }
 
 .subtle:not(:disabled, [aria-disabled='true']):hover {
@@ -156,7 +160,7 @@
 
 .ghost {
   --local-color: var(--lido-app-ui-color-text-default);
-  --local-spinner-color: var(--lido-app-ui-color-icons-secondary);
+  --local-spinner-color: var(--lido-app-ui-color-icons-default);
 }
 
 .ghost:not(:disabled, [aria-disabled='true']):hover {

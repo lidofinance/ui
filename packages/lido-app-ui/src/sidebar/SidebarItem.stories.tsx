@@ -29,6 +29,10 @@ const meta: Meta<LinkItemProps> = {
     disabled: { control: { type: 'boolean' } },
   },
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5358-3955',
+    },
     docs: {
       description: {
         component:

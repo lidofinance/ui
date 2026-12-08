@@ -8,6 +8,12 @@ import { StatItem } from '.'
 const meta: Meta<typeof StatItem> = {
   title: 'Content & Data/StatItem',
   component: StatItem,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4856-8823',
+    },
+  },
   args: {
     label: 'Total supplied',
     value: '1,204,882',

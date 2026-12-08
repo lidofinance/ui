@@ -18,6 +18,10 @@ const meta: Meta<typeof ThemeSwitcher> = {
     type: { table: { disable: true } },
   },
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5777-6720',
+    },
     themeSwitcher: false,
   },
 }

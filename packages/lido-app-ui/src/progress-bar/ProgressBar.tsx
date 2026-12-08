@@ -25,7 +25,7 @@ export type ProgressBarSegment = {
   color?: ProgressBarColor
 }
 
-export type ProgressBarSize = 'default' | 'small'
+export type ProgressBarSize = 'default' | 'large' | 'small'
 
 export type ProgressBarDataTestId = { root?: string }
 
@@ -39,6 +39,7 @@ export type ProgressBarProps = Omit<
   limit?: number
   /** Hatching past `limit`: unset hatches beyond `limit`, `true` hatches the whole bar, `false` never hatches (marker kept). */
   overLimit?: boolean
+  /** `small` (4px) is not in the design system; kept for compatibility. */
   size?: ProgressBarSize
   dataTestId?: ProgressBarDataTestId
 }
@@ -52,7 +53,9 @@ const clip = (
 ) => {
   const left = (from / max) * 100
   const right = 100 - (Math.max(to, from) / max) * 100
-  const round = roundEnd ? ' round 0 9999px 9999px 0' : ''
+  const round = roundEnd
+    ? ' round 0 var(--local-radius) var(--local-radius) 0'
+    : ''
   return `inset(0 ${right}% 0 calc(${left}% + ${gap})${round})`
 }
 

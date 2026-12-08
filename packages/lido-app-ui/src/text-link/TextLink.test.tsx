@@ -90,6 +90,20 @@ describe('TextLink', () => {
   })
 })
 
+describe('TextLink iconLeft', () => {
+  it('renders before children with dataTestId.iconLeft', () => {
+    render(
+      <TextLink href='/a' iconLeft={<svg />} dataTestId={{ iconLeft: 'il' }}>
+        A
+      </TextLink>,
+    )
+    const icon = screen.getByTestId('il')
+    const link = screen.getByRole('link', { name: 'A' })
+    expect(link.firstElementChild).toBe(icon)
+    expect(link).toHaveClass(styles.withIcon)
+  })
+})
+
 describe('TextLink with LinkProvider', () => {
   it('routes internal links and keeps consumer onClick', () => {
     const onClick = vi.fn((e: React.MouseEvent) => e.preventDefault())

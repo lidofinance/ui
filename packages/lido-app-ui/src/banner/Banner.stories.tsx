@@ -39,6 +39,10 @@ const meta: Meta<typeof Banner> = {
     ),
   ],
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4008-12122',
+    },
     layout: 'padded',
   },
 }

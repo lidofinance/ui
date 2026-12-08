@@ -9,6 +9,12 @@ import { IconArrowNarrowUpRight, IconInfo } from '../icons'
 const meta: Meta<typeof Button> = {
   title: 'Buttons/Button',
   component: Button,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4007-9658',
+    },
+  },
   args: {
     children: 'Button',
   },
@@ -111,7 +117,7 @@ export const States: Story = {
     docs: {
       description: {
         story:
-          'Loading keeps the default look and swaps the leading icon slot for a spinner; the button is inert. Disabled dims the label and drops the fill, and disabled with loading shows that look with a dimmed spinner.',
+          'Each section is one variant: default, loading, disabled and disabled with loading, in medium then small. Loading keeps the default look and swaps the leading icon slot for a spinner; the button is inert. Disabled dims the label and drops the fill, and disabled with loading shows that look with a dimmed spinner.',
       },
     },
   },

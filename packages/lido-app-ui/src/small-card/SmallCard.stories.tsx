@@ -34,6 +34,10 @@ const meta: Meta<typeof SmallCard> = {
       ),
   ],
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=1886-24215',
+    },
     storyBackground: 'page',
     layout: 'padded',
   },

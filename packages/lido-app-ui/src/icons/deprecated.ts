@@ -1,6 +1,7 @@
 import {
   Bitget,
   IconBurger,
+  IconGear,
   IconLoaderCircle,
   IconLogOut,
   IconNumber2,
@@ -32,3 +33,6 @@ export const IconSpinner = IconLoaderCircle
 
 /** @deprecated use IconNumber0…IconNumber9 */
 export const IconNumber = IconNumber2
+
+/** @deprecated use IconGear */
+export const IconBolt = IconGear

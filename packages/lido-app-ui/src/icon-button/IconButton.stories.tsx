@@ -8,6 +8,12 @@ import { IconBell, IconCross, IconEtherscan } from '../icons'
 const meta: Meta<typeof IconButton> = {
   title: 'Buttons/IconButton',
   component: IconButton,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=1849-12758',
+    },
+  },
   args: {
     icon: <IconCross />,
     'aria-label': 'Close',

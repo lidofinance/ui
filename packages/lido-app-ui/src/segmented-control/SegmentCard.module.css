@@ -11,7 +11,7 @@
   align-items: center;
   gap: 8px;
   box-sizing: border-box;
-  padding: 12px;
+  padding: 11px;
   border: 1px solid transparent;
   border-radius: var(--lido-app-ui-border-radius-card);
   background-color: var(--lido-app-ui-color-background-default);

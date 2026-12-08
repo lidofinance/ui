@@ -2,7 +2,7 @@ import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from 'react'
 
 import cn from 'classnames'
 
-import { IconLink } from '../icons'
+import { IconChevronDown, IconLink } from '../icons'
 import {
   Anchor,
   opensInNewTab,
@@ -14,6 +14,7 @@ export type NavLinkDataTestId = {
   root?: string
   icon?: string
   externalIcon?: string
+  chevron?: string
 }
 
 export type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -21,6 +22,8 @@ export type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   active?: boolean
   /** Leading icon. */
   icon?: ReactNode
+  /** Trailing chevron for items that open a menu; points up when `active` or `aria-expanded`. */
+  chevron?: boolean
   /** @deprecated Absolute http(s) URLs open in a new tab with the arrow automatically; pass `target` to override. */
   external?: boolean
   /** @deprecated Set router options inside your `LinkProvider` component. */
@@ -34,6 +37,7 @@ export const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
     {
       active = false,
       icon,
+      chevron = false,
       external,
       className,
       children,
@@ -62,6 +66,15 @@ export const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
           </span>
         ) : null}
         {children}
+        {chevron ? (
+          <span
+            className={styles.chevron}
+            aria-hidden='true'
+            data-testid={dataTestId?.chevron}
+          >
+            <IconChevronDown />
+          </span>
+        ) : null}
         {newTab ? (
           <span
             className={styles.icon}

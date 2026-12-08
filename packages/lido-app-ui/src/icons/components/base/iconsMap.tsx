@@ -12,7 +12,6 @@ import { IconArrowUp } from './IconArrowUp'
 import { IconBalloon } from './IconBalloon'
 import { IconBalloons } from './IconBalloons'
 import { IconBell } from './IconBell'
-import { IconBolt } from './IconBolt'
 import { IconBox } from './IconBox'
 import { IconBurger } from './IconBurger'
 import { IconCalendar } from './IconCalendar'
@@ -37,7 +36,9 @@ import { IconEtherscan } from './IconEtherscan'
 import { IconExclamation } from './IconExclamation'
 import { IconFilter } from './IconFilter'
 import { IconFreeze } from './IconFreeze'
+import { IconGear } from './IconGear'
 import { IconGem } from './IconGem'
+import { IconHexagon } from './IconHexagon'
 import { IconHourglass } from './IconHourglass'
 import { IconInfo } from './IconInfo'
 import { IconInfoFilled } from './IconInfoFilled'
@@ -93,7 +94,6 @@ export const BASE_ICONS_MAP = {
   IconBalloon,
   IconBalloons,
   IconBell,
-  IconBolt,
   IconBox,
   IconBurger,
   IconCalendar,
@@ -118,7 +118,9 @@ export const BASE_ICONS_MAP = {
   IconExclamation,
   IconFilter,
   IconFreeze,
+  IconGear,
   IconGem,
+  IconHexagon,
   IconHourglass,
   IconInfo,
   IconInfoFilled,

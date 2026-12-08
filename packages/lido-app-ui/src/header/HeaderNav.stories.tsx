@@ -10,6 +10,10 @@ const meta: Meta<typeof HeaderNav> = {
   title: 'Navigation/HeaderNav',
   component: HeaderNav,
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=5367-4075',
+    },
     layout: 'fullscreen',
     controls: { disable: true },
   },

@@ -3,17 +3,27 @@
 }
 
 .list {
+  /* stylelint-disable-next-line value-keyword-case */
+  composes: scrollFade from '../utils/ScrollFade.module.css';
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  margin: 0;
-  padding: 0;
+
+  /* Room for step focus rings, which overflow clipping would cut. */
+  margin: -4px;
+  padding: 4px;
   list-style: none;
+}
+
+.list:focus-visible {
+  outline: 2px solid var(--lido-app-ui-color-border-active);
+  outline-offset: -2px;
 }
 
 .step {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
 }
 

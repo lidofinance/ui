@@ -16,6 +16,10 @@ const meta: Meta<typeof DataList> = {
     flush: { control: { type: 'boolean' } },
   },
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4609-573',
+    },
     layout: 'padded',
     controls: { exclude: ['className'] },
   },

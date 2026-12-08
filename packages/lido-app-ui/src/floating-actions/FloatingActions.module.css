@@ -78,6 +78,11 @@
   box-shadow: var(--lido-app-ui-shadow-default);
 }
 
+/* pressed matches hover; [class] outranks the shared surface :active rule */
+.button > [class]:not(:disabled, [aria-disabled='true']):active {
+  --local-bg: var(--lido-app-ui-color-background-surface-hover);
+}
+
 /* by default the bar is a tablet/mobile pattern: above 1024px only the button stays, in its Fab spot */
 @media (--lido-app-ui-breakpoint-lg-up) {
   .root:not(.barOnAllScreens) .bar {

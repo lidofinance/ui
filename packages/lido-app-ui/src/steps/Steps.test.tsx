@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 
 import { Steps } from './Steps'
@@ -97,5 +97,57 @@ describe('Steps labels', () => {
     )
     expect(screen.getByText('(abgeschlossen)')).toBeTruthy()
     expect(screen.queryByText('(completed)')).toBeNull()
+  })
+})
+
+describe('Steps overflow', () => {
+  const stub = (el: HTMLElement, prop: string, value: number) =>
+    Object.defineProperty(el, prop, { value, configurable: true })
+
+  it('sets data-fade-end when the list overflows', () => {
+    render(<Steps steps={steps} current={0} orientation='horizontal' />)
+    const list = screen.getByRole('list')
+    stub(list, 'scrollWidth', 500)
+    stub(list, 'clientWidth', 200)
+    fireEvent.scroll(list)
+    expect(list).toHaveAttribute('data-fade-end')
+  })
+
+  afterEach(() => vi.restoreAllMocks())
+
+  // Item i spans [100 + 100i, 140 + 100i] in a 100px list, so centering it sets scrollLeft to 70 + 100i.
+  const setup = (current: number) => {
+    const { rerender } = render(
+      <Steps steps={steps} current={0} orientation='horizontal' />,
+    )
+    const list = screen.getByRole('list')
+    stub(list, 'clientWidth', 100)
+    const rect = (left: number, width: number) => ({ left, width }) as DOMRect
+    list.getBoundingClientRect = () => rect(0, 100)
+    Array.from(list.children).forEach((li, i) => {
+      const item = li.firstElementChild as HTMLElement
+      item.getBoundingClientRect = () => rect(100 + i * 100, 40)
+    })
+    rerender(<Steps steps={steps} current={current} orientation='horizontal' />)
+    return list
+  }
+
+  it('scrolls the list to the current step', () => {
+    expect(setup(1).scrollLeft).toBe(170)
+  })
+
+  it('centers the last step when current is past the end', () => {
+    expect(setup(steps.length + 5).scrollLeft).toBe(270)
+  })
+
+  it('does not scroll in column layout', () => {
+    const real = window.getComputedStyle
+    vi.spyOn(window, 'getComputedStyle').mockImplementation((el, pseudo) => {
+      const style = real(el, pseudo)
+      return el.tagName === 'OL'
+        ? ({ ...style, flexDirection: 'column' } as CSSStyleDeclaration)
+        : style
+    })
+    expect(setup(1).scrollLeft).toBe(0)
   })
 })

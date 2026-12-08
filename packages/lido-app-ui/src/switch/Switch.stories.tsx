@@ -6,6 +6,12 @@ import { StoryContainer } from '../../.storybook/components'
 const meta: Meta<typeof Switch> = {
   title: 'Inputs & Controls/Switch',
   component: Switch,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=1725-3658',
+    },
+  },
   args: {
     label: 'Enable notifications',
   },

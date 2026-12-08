@@ -16,6 +16,12 @@ const meta: Meta<typeof Counter> = {
       control: { type: 'select' },
     },
   },
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1SFw8VIyvedXmg9s4vCinh/Interface-Design-System?node-id=4160-1221',
+    },
+  },
 }
 
 export default meta

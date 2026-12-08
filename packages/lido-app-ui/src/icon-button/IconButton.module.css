@@ -25,6 +25,11 @@
   cursor: not-allowed;
 }
 
+.button.loading,
+.button[aria-busy='true']:is(:disabled, [aria-disabled='true']) {
+  color: var(--lido-app-ui-color-icons-default);
+}
+
 .button.loading {
   cursor: wait;
 }
@@ -74,4 +79,8 @@
 .outline:is(:disabled, [aria-disabled='true']):not(.loading) {
   --local-border-width: 0px;
   --local-bg: var(--lido-app-ui-color-background-disabled);
+}
+
+.surface:is(:disabled, [aria-disabled='true']):not([aria-busy='true']) {
+  --local-bg: transparent;
 }
