@@ -27,14 +27,18 @@ const stylesheet = `// once, at the app root, before your own styles
 import '@lidofinance/lido-app-ui/index.css'
 // index.css already contains the shared-ui layer, tokens, Manrope and every component's styles`
 
-const provider = `import { CookieThemeProvider, ThemeSwitcher } from '@lidofinance/lido-app-ui'
+const provider = `import { CookieThemeProvider, ThemeScript, ThemeSwitcher } from '@lidofinance/lido-app-ui'
 
 // ThemeProvider (static theme) is exported too, but ThemeSwitcher needs CookieThemeProvider.
 // In SSR pass the request cookie value as initialThemeName.
 <CookieThemeProvider>
   <ThemeSwitcher />
   {children}
-</CookieThemeProvider>`
+</CookieThemeProvider>
+
+// In SSR apps also render ThemeScript in the document <head>, otherwise the page
+// paints light and flips after hydration. See Foundations/ThemeScript for the CSP hash.
+<ThemeScript />`
 
 const bodyColor = `/* Main sets the text color for page content; set it on body too for the header and portalled overlays, plus the font */
 body {
