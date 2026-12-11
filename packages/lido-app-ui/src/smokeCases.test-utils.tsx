@@ -66,6 +66,7 @@ import { Switch } from './switch'
 import { Tab, Tabs } from './tabs'
 import { Tag } from './tag'
 import { TextLink } from './text-link'
+import { ThemeScript } from './theme-script'
 import { ThemeSwitcher } from './theme-switcher'
 import { TokenAmount } from './token-amount'
 import { TokenChainSelector } from './token-chain-selector'
@@ -379,6 +380,7 @@ export const smokeCases: Array<[string, () => JSX.Element]> = [
     () => <TextLink onClick={() => {}}>Show more</TextLink>,
   ],
   ['TextLink', () => <TextLink href='https://lido.fi'>Link</TextLink>],
+  ['ThemeScript', () => <ThemeScript />],
   ['ThemeSwitcher', () => <ThemeSwitcher />],
   ['TokenAmount', () => <TokenAmount symbol='stETH' amount='1.0' />],
   [

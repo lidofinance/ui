@@ -30,6 +30,8 @@ function Widget() {
 
 Theme providers (`ThemeProvider`, `CookieThemeProvider`) are re-exported from `@lidofinance/lido-shared-ui`. The color tokens follow the `data-lido-theme` attribute they set, so switching to the dark theme restyles these components. `ThemeSwitcher` is the app-ui-styled theme toggle, since the shared `ThemeToggler` relies on `--lido-ui-*` tokens that app-ui doesn't define. `ThemeSwitcher` needs `CookieThemeProvider`; the static `ThemeProvider` has no toggle, so the switcher renders but clicking does nothing. In SSR apps pass the request cookie as `initialThemeName` so the label is right on first paint (the icon already follows `data-lido-theme` in CSS).
 
+The tokens switch on `data-lido-theme` only (no `prefers-color-scheme` fallback), so a server-rendered page paints light until the provider hydrates. Render `<ThemeScript />` in the document `<head>` to set the attribute before the first paint (`?theme=`, then the theme cookie, then the system theme). Under a CSP add `THEME_SCRIPT_HASH` to `script-src`, or pass `nonce` to `ThemeScript`; `THEME_SCRIPT` is the script source as a string.
+
 Set `color: var(--lido-app-ui-color-text-default)` and `font-family: var(--lido-app-ui-font-family)` on `body`: app-ui sets no default text color.
 
 Optional mono font: `--lido-app-ui-font-family-mono` (system stack by default) is for keys and hashes (the Operators design renders them in Manrope, so this is opt-in). To use a webfont, load it yourself and override the token on `:root`. See the Foundations/Setup story for the full setup.
