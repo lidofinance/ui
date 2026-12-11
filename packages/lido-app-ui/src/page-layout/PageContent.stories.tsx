@@ -18,13 +18,17 @@ const meta: Meta<typeof PageContent> = {
       options: ['default', 'narrow'],
       description: 'default caps content at 1000px, narrow at 600px',
     },
+    maxWidth: {
+      control: { type: 'number' },
+      description: 'Custom width cap in px, overrides `variant`',
+    },
   },
   parameters: {
     layout: 'fullscreen',
     docs: {
       description: {
         component:
-          'Page body wrapper: side gutters 32 / 12 (≤sm), centered, max width 1000px, children stacked with a 52px gap. Gutters come from `--lido-app-ui-page-gutter`. PageContent grows (`flex: 1 0 auto`) inside a flex column, so a trailing `Disclaimer` sticks to the bottom of short pages.',
+          'Page body wrapper: side gutters 32 / 12 (≤sm), centered, max width 1000px, children stacked with a 52px gap. Gutters come from `--lido-app-ui-page-gutter`. PageContent grows (`flex: 1 0 auto`) inside a flex column, so a trailing `Disclaimer` sticks to the bottom of short pages. For a page whose design needs another width or rhythm, pass `maxWidth` and per-breakpoint `gap` / `paddingTop` instead of overriding the class.',
       },
     },
   },
@@ -50,6 +54,23 @@ export const Basic: Story = {
 
 export const Narrow: Story = {
   args: { variant: 'narrow' },
+  render: Basic.render,
+}
+
+export const CustomWidthAndGap: Story = {
+  args: {
+    maxWidth: 520,
+    gap: { base: 32, smDown: 20 },
+    paddingTop: { base: 32, smDown: 24 },
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Single-column widget page: content capped at 520px with a 32px gap and top padding (20px / 24px at `sm` and below).',
+      },
+    },
+  },
   render: Basic.render,
 }
 

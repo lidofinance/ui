@@ -4,12 +4,14 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 52px;
   width: 100%;
   max-width: calc(var(--local-max) + 2 * var(--lido-app-ui-page-gutter));
   flex: 1 0 auto;
   margin: 0 auto;
   padding: 24px var(--lido-app-ui-page-gutter) 32px;
+
+  @mixin responsive-prop content-gap, gap, 52px;
+  @mixin responsive-prop content-padding-top, padding-top, 24px;
 }
 
 .narrow {
