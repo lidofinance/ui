@@ -1,4 +1,4 @@
-FROM node:24.13-alpine
+FROM dhi.io/node:24.22.3-alpine3.24-dev@sha256:7d604b901f18f4e8660af65dab69ce256fb4080e95309e00a105b931271babfd AS build
 
 WORKDIR /app
 
@@ -13,7 +13,7 @@ RUN corepack enable && \
 
 # Serves the assembled static output; baked into the image (not under /app,
 # so it survives the docker-compose bind mount described below).
-RUN npm install -g serve@14.2.6
+RUN npm install --prefix /opt/static-server serve@14.2.6
 
 # Built at image-build time and written outside /app (/srv/storybooks) so
 # the output survives the deployment docker-compose.yml bind-mounting the
@@ -30,7 +30,12 @@ RUN yarn turbo run build-storybook && \
     cp .github/pages/index.html /srv/storybooks/index.html && \
     echo '{"cleanUrls": ["/", "/*"]}' > /srv/storybooks/serve.json
 
+FROM dhi.io/node:24.22.3-alpine3.24@sha256:4544851709621aa77a18134101ef4cd6af39233cf57bdfe2adcc17e2e72866db
+COPY --from=build /srv/storybooks /srv/storybooks
+COPY --from=build /opt/static-server /opt/static-server
+
 EXPOSE 5555
 
-CMD ["serve", "-l", "5555", "/srv/storybooks"]
+ENTRYPOINT ["node"]
+CMD ["/opt/static-server/node_modules/serve/build/main.js", "-l", "5555", "/srv/storybooks"]
 
