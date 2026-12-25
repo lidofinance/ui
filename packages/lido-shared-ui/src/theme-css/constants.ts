@@ -5,6 +5,10 @@ export enum ThemeName {
 
 export const DEFAULT_THEME_NAME = ThemeName.light
 
+// Type guard for theme names
+export const isThemeName = (value: unknown): value is ThemeName =>
+  value === ThemeName.light || value === ThemeName.dark
+
 export const themeCookieKey = 'lido-theme-manual'
 
 export const themeCookieMaxAge = 365 * 24 * 3600 // 365 days in seconds

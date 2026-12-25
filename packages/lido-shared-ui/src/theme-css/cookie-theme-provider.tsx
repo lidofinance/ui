@@ -10,6 +10,7 @@ import {
 } from 'react'
 import {
   DEFAULT_THEME_NAME,
+  isThemeName,
   prefersDarkThemeMediaQuery,
   ThemeName,
 } from './constants'
@@ -49,10 +50,17 @@ export const CookieThemeProvider: FC<
 > = memo(
   ({
     children,
-    initialThemeName,
+    initialThemeName: initialThemeNameProp,
     // overrideThemeName is mainly used for storybook
-    overrideThemeName,
+    overrideThemeName: overrideThemeNameProp,
   }) => {
+    // only known theme names are accepted
+    const initialThemeName = isThemeName(initialThemeNameProp)
+      ? initialThemeNameProp
+      : undefined
+    const overrideThemeName = isThemeName(overrideThemeNameProp)
+      ? overrideThemeNameProp
+      : undefined
     const parentTheme = useContext(ThemeToggleContext)
     // we do not want to do nested injections, and we're checking
     // if context we inject in this component is already provided
@@ -109,11 +117,7 @@ export const CookieThemeProvider: FC<
       const checkCookieThemeWasChanged = () => {
         const themeNameCookie = getThemeNameFromCookies()
 
-        if (
-          themeNameCookie &&
-          (themeNameCookie === ThemeName.dark ||
-            themeNameCookie === ThemeName.light)
-        ) {
+        if (themeNameCookie) {
           setThemeName(themeNameCookie)
         }
       }
