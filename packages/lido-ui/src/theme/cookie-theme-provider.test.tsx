@@ -59,7 +59,7 @@ describe('CookieThemeProvider', () => {
   })
 
   it.each(['x', 'constructor', '__proto__'])(
-    'keeps rendering when the theme cookie is %s',
+    'uses the default theme when the theme cookie is %s',
     (value) => {
       setCookie(value)
       renderApp()
@@ -80,9 +80,8 @@ describe('CookieThemeProvider', () => {
     expect(screen.getByTestId('theme-name').textContent).toBe('dark')
   })
 
-  // apps read the cookie on the server and pass it straight into the provider
   it.each(['initialThemeName', 'overrideThemeName'] as const)(
-    'keeps rendering when %s is not a known theme',
+    'uses the default theme when %s is not a known theme',
     (prop) => {
       renderApp({ [prop]: 'x' as ThemeName })
 

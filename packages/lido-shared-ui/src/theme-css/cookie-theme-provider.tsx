@@ -54,8 +54,7 @@ export const CookieThemeProvider: FC<
     // overrideThemeName is mainly used for storybook
     overrideThemeName: overrideThemeNameProp,
   }) => {
-    // apps tend to pass the cookie value read on the server straight into these props,
-    // so they are validated the same way as the cookie itself
+    // only known theme names are accepted
     const initialThemeName = isThemeName(initialThemeNameProp)
       ? initialThemeNameProp
       : undefined

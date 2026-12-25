@@ -5,8 +5,7 @@ export enum ThemeName {
 
 export const DEFAULT_THEME_NAME = ThemeName.light
 
-// The theme cookie is shared by every site under the top-level domain, so any of them can write it:
-// treat it (and anything derived from it) as untrusted input.
+// Type guard for theme names
 export const isThemeName = (value: unknown): value is ThemeName =>
   value === ThemeName.light || value === ThemeName.dark
 
