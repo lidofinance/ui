@@ -1,6 +1,6 @@
 // TODO: use /packages/utils/cookies-client-side.ts
 
-import { themeCookieKey, ThemeName } from '../constants'
+import { isThemeName, themeCookieKey, ThemeName } from '../constants'
 
 // we're using all-same regex in element-theme-script.tsx.
 // Sadly, we cannot re-use it as this script is supposed to be inlined in document head
@@ -11,5 +11,8 @@ export const getThemeNameFromCookies = (): ThemeName | null => {
     return null
   }
 
-  return (document.cookie.match(cookieThemeMatcher)?.[2] as ThemeName) ?? null
+  const value = document.cookie.match(cookieThemeMatcher)?.[2]
+
+  // anything but a known theme name is treated as "no cookie"
+  return isThemeName(value) ? value : null
 }

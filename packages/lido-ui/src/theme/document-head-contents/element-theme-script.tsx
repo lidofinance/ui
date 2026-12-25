@@ -41,9 +41,9 @@ const themeScriptValueString = function (key: string) {
   const match = window.matchMedia('(prefers-color-scheme: dark)')
   const setTheme = () => {
     const cookieMatcher = new RegExp(`(^| )${key}=([^;]+)`)
-    const themeCookie =
-      (document.cookie.match(cookieMatcher)?.[2] as ThemeName) ?? null
-    if (themeCookie) {
+    const themeCookie = document.cookie.match(cookieMatcher)?.[2]
+    // only known theme names: the cookie can be written by any site under the top-level domain
+    if (themeCookie === 'light' || themeCookie === 'dark') {
       document.documentElement.dataset.lidoTheme = themeCookie
     } else {
       delete document.documentElement.dataset.lidoTheme

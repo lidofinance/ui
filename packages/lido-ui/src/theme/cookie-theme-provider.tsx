@@ -11,6 +11,7 @@ import {
 import { ThemeProvider as StyledThemeProvider } from '../utils/styled-components-wrapper.js'
 import {
   DEFAULT_THEME_NAME,
+  isThemeName,
   prefersDarkThemeMediaQuery,
   ThemeName,
 } from './constants.js'
@@ -48,10 +49,18 @@ export const CookieThemeProvider: FC<
 > = memo(
   ({
     children,
-    initialThemeName,
+    initialThemeName: initialThemeNameProp,
     // overrideThemeName is mainly used for storybook
-    overrideThemeName,
+    overrideThemeName: overrideThemeNameProp,
   }) => {
+    // apps tend to pass the cookie value read on the server straight into these props,
+    // so they are validated the same way as the cookie itself
+    const initialThemeName = isThemeName(initialThemeNameProp)
+      ? initialThemeNameProp
+      : undefined
+    const overrideThemeName = isThemeName(overrideThemeNameProp)
+      ? overrideThemeNameProp
+      : undefined
     const parentTheme = useContext(ThemeToggleContext)
     // we do not want to do nested injections, and we're checking
     // if context we inject in this component is already provided
@@ -67,7 +76,9 @@ export const CookieThemeProvider: FC<
     // If user needs custom theme, not "cookie theme", he should use ThemeProvider instead.
     const themeName = parentTheme.themeName || internalThemeName
 
-    const theme = themeMap[themeName]
+    // never hand `undefined` to styled-components: every styled component would throw on it
+    const theme =
+      themeMap[isThemeName(themeName) ? themeName : DEFAULT_THEME_NAME]
 
     // This logic is really hydrating everything, since we started with server-rendered default prop.
     // It also follows cookie value change.
@@ -111,11 +122,7 @@ export const CookieThemeProvider: FC<
       const checkCookieThemeWasChanged = () => {
         const themeNameCookie = getThemeNameFromCookies()
 
-        if (
-          themeNameCookie &&
-          (themeNameCookie === ThemeName.dark ||
-            themeNameCookie === ThemeName.light)
-        ) {
+        if (themeNameCookie) {
           setThemeName(themeNameCookie)
         }
       }
