@@ -1,5 +1,4 @@
 import { render, screen, fireEvent } from '@testing-library/react'
-import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Button } from '../button/index.js'
@@ -100,11 +99,9 @@ describe('ScriptThemeValue', () => {
       matches: false,
       addEventListener: () => undefined,
     }))
-    const html = renderToStaticMarkup(<ScriptThemeValue />)
-    const code = html.replace(/^<script>|<\/script>$/g, '')
-    const textarea = document.createElement('textarea')
-    textarea.innerHTML = code
-    new Function(textarea.value)()
+    // the component is a plain <script dangerouslySetInnerHTML>, so its code is read from the props
+    const code: string = ScriptThemeValue().props.dangerouslySetInnerHTML.__html
+    new Function(code)()
   }
 
   it('applies a valid theme cookie', () => {
